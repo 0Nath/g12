@@ -1,5 +1,5 @@
 Membres:
-Robin Lenglet
-Ethan Delmas
-Adam Ydjedd
-Nathan Firmin
+1. Robin Lenglet
+2. Ethan Delmas
+3. Adam Ydjedd
+4. Nathan Firmin
