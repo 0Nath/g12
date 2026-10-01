@@ -33,7 +33,19 @@ class Pushpop:
 
     def _commandpushlatt(self, command):
         """No comment"""
-        return f"""\t//A faire {command}
+        p = command['parameter']
+        s = command['segment']
+        return f"""\t//push {s} {p}
+        @{p}
+        D=A
+        @{s}
+        A=M
+        D=M+D
+        @SP
+        M=M+1
+        A=M-1
+        M=D
+        
 """
 
     def _commandpushconstant(self, command): # Charge e=le parametre sur SP
@@ -53,10 +65,7 @@ class Pushpop:
         nom = self.nomClass
         p = command['parameter']
         return f"""\t//push static {command}
-        @{p}
-        D=A
-        @{nom}
-        A=M+D
+        @{nom}.{p}
         D=M
         @SP
         M=M+1
@@ -69,10 +78,7 @@ class Pushpop:
         """No comment"""
         p = command['parameter']
         return f"""\t//push temp {p}
-        @{p}
-        D=A
-        @{self.temp}
-        A=A+D
+        @{self.temp + int(p)}
         D=M
         @SP
         M=M+1
@@ -110,5 +116,15 @@ class Pushpop:
 
     def _commandpoptemp(self, command):
         """No comment"""
-        return f"""\t//A faire {command}
-"""
+        p = command['parameter']
+        return f"""\t//pop temp {p}
+                @SP
+                AM=M-1
+                D=M
+                @{self.temp + int(p)}
+                
+                
+        
+
+
+        """

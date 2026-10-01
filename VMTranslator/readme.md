@@ -20,7 +20,7 @@ push static i: push au nom de fichier+i. ex dans le fichier 120.vm: push static 
 
 push temp i: temp[0] = 5 (taille de 8) (fait)
 
-push latt i: charge la valeur a i+latt sur SP
+push latt i: charge la valeur a i+latt sur SP (fait)
 
 push pointer: on fait pas??
 
