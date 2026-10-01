@@ -14,11 +14,13 @@ class Function:
             case 'Call':
                 return self._commandcall(command)
             case 'Function':
+                print("aaaa")
                 return self._commandfunction(command)
             case 'return':
                 return self._commandreturn(command)
             case _:
-                print(f'SyntaxError : {command}')
+
+                print(f'SyntaxError in function.py: {command}')
                 exit()
 
     def _commandcall(self, command):

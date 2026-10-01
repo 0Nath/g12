@@ -100,7 +100,7 @@ class Pushpop:
             case 'temp'|'pointer':
                 return self._commandpoptemp(command)
             case _:
-                print(f'SyntaxError : {command}')
+                print(f'SyntaxError in pushpop.py: {command}')
                 exit()
 
     def _commandpoplatt(self, command):
@@ -130,7 +130,7 @@ class Pushpop:
 
         nom = self.nomClass
         p = command['parameter']
-        return f"""\t//pop static {command}
+        return f"""\t//pop static {p}
         @SP
         M=M-1
         D=M

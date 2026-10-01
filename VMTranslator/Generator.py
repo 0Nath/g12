@@ -54,7 +54,7 @@ class Generator:
                 case 'Function'|'Call'|'return':
                     return self.function.asm(command)
                 case _:
-                    print(f'SyntaxError : {command}')
+                    print(f'SyntaxError in Generator.py: {command}')
                     exit()
 
 if __name__ == '__main__':

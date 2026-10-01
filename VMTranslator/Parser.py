@@ -53,7 +53,7 @@ class Parser:
                 case 'return':
                     return self._commandreturn()
                 case _:
-                    print(f'SyntaxError : {command}')
+                    print(f'SyntaxError in parser.py: {command}')
                     exit()
 
     def _commandarithmetic(self):

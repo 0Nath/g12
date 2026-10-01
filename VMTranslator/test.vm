@@ -1,1 +1,2 @@
-push constant 7
+Function test
+    push constant 7
