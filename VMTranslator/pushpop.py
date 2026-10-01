@@ -116,7 +116,7 @@ class Pushpop:
         @SP
         M=D  
         @SP
-        AM = M-1
+        AM=M-1
         D=M
         @SP
         A=M
@@ -127,8 +127,16 @@ class Pushpop:
 """
 
     def _commandpopstatic(self, command):
-        """No comment"""
-        return f"""\t//A faire {command}
+
+        nom = self.nomClass
+        p = command['parameter']
+        return f"""\t//pop static {command}
+        @SP
+        M=M-1
+        D=M
+        @{nom}.{p}
+        A=M
+        M=D
 """
 
     def _commandpoptemp(self, command):
