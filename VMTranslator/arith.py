@@ -19,17 +19,63 @@ class Arithmetic:
                 exit()
 
     def _commandadd(self,command):
-        """No comment"""
+        match  command:
+            case "add":
+                operation="+"
+            case "sub":
+                operation="-"
+            case "or":
+                operation="&"
+            case "and":
+                operation="|"
         return f"""\t//A faire {command}
+        @SP
+        AM=M-1
+        D=M
+        A=A-1
+        M=D{operation}M
 """
 
     def _commandneg(self,command):
-        """No comment"""
+        match  command:
+            case "neg":
+                operation="-"
+            case "not":
+                operation="!"
         return f"""\t//A faire {command}
+        @SP
+        A=M-1
+        M={operation}M
 """
 
     def _commandeq(self,command):
-        """No comment"""
+        etiquette=self.nextEtiquette
+        etiquette2=self.nextEtiquette
+        match  command:
+            case "eq":
+                operation="JEQ"
+            case "neq":
+                operation="JNE"
+            case "lt":
+                operation="JLT"
+            case "gt":
+                operation="JGT"
         return f"""\t//A faire {command}
+        AM=M-1
+        D=M
+        A=A-1
+        D=D-M
+        @{etiquette}
+        D;{command}
+        @SP
+        A=M-1
+        M=0
+        @{etiquette2}
+        0;JMP
+        ({etiquette})
+        @SP
+        A=M-1
+        M=-1
+        ({etiquette2})
 """
 
