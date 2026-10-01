@@ -19,7 +19,7 @@ class Arithmetic:
                 exit()
 
     def _commandadd(self,command):
-        match  command:
+        match  command['type']:
             case "add":
                 operation="+"
             case "sub":
@@ -37,7 +37,7 @@ class Arithmetic:
 """
 
     def _commandneg(self,command):
-        match  command:
+        match  command['type']:
             case "neg":
                 operation="-"
             case "not":
@@ -51,7 +51,7 @@ class Arithmetic:
     def _commandeq(self,command):
         etiquette=self.nextEtiquette
         etiquette2=self.nextEtiquette
-        match  command:
+        match  command['type']:
             case "eq":
                 operation="JEQ"
             case "neq":
