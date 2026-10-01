@@ -14,7 +14,6 @@ class Function:
             case 'Call':
                 return self._commandcall(command)
             case 'Function':
-                print("aaaa")
                 return self._commandfunction(command)
             case 'return':
                 return self._commandreturn(command)
