@@ -17,12 +17,12 @@ class Branching:
 
     def _commandlabel(self, command):
         """No comment"""
-        return f"""\t//A faire {command}
+        return f"""\t({command["label"]})
 """
 
     def _commandgoto(self, command):
         """No comment"""
-        return f"""\t//A faire {command}
+        return f"""\t//go to {command}  
 """
 
     def _commandifgoto(self, command):
