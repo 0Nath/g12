@@ -1,2 +1,4 @@
-Function test
+Function test 0
     push constant 7
+
+Call test 2

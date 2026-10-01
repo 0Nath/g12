@@ -2,6 +2,7 @@ class Function:
     def __init__(self,nomClass):
         self.cpt = 0
         self.nomClass = nomClass
+        self.returncpt = -1
 
     def nextEtiquette(self):
         self.cpt += 1
@@ -24,7 +25,31 @@ class Function:
 
     def _commandcall(self, command):
         """No comment"""
+        self.returncpt += 1
+        addr = f"returnaddr{self.returncpt}"
+        nargs = command['parameter']
+        f = command['function']
         return f"""\t//A faire {command}
+        {self.push(addr)}
+        {self.push("LCL")}
+        {self.push("ARG")}
+        {self.push("THIS")}
+        {self.push("THAT")}
+        @SP
+        D=A
+        @{nargs}
+        D=D-A
+        @5
+        D=D-A
+        @ARG
+        M=D
+        @SP
+        D=A
+        @LCL
+        M=D
+        @{f}
+        0;JMP
+        ({addr})
 """
 
     def _commandfunction(self, command):
@@ -36,3 +61,13 @@ class Function:
         """No comment"""
         return f"""\t//A faire {command}
 """
+
+    def push(self,element):
+        return f"""
+            @{element}
+            D=A
+            @SP
+            AM=M+1
+            A=M-1
+            M=D
+        """
