@@ -108,21 +108,22 @@ class Pushpop:
 
         p = command['parameter']
         s = command['segment']
-        return f"""\t//push {s} {p}
-        @SP
-        M=M+1
-        A=M-1
-        D=M
-        
+        return f"""\t//pop {s} {p}
         @{p}
         D=A
         @{s}
-        A=M
-        D=M+D
+        D=A+D
         @SP
-        M=M+1
-        A=M-1
+        M=D  
+        @SP
+        AM = M-1
+        D=M
+        @SP
+        A=M
         M=D
+
+        
+        
 """
 
     def _commandpopstatic(self, command):
