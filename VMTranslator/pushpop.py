@@ -147,6 +147,7 @@ class Pushpop:
                 AM=M-1
                 D=M
                 @{self.temp + int(p)}
+                M=D
                 
                 
         
