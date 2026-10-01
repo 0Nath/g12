@@ -106,7 +106,23 @@ class Pushpop:
     def _commandpoplatt(self, command):
         """No comment"""
 
-        return f"""\t//{command}
+        p = command['parameter']
+        s = command['segment']
+        return f"""\t//push {s} {p}
+        @SP
+        M=M+1
+        A=M-1
+        D=M
+        
+        @{p}
+        D=A
+        @{s}
+        A=M
+        D=M+D
+        @SP
+        M=M+1
+        A=M-1
+        M=D
 """
 
     def _commandpopstatic(self, command):
