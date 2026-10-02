@@ -1,8 +1,8 @@
 class Pushpop:
     def __init__(self, nomClass):
         self.nomClass = nomClass
-        self.dicolocal = {'local':'LCL','argument':'ARG','this':'THIS','that':'THAT'}
-        self.temp = 5
+        self.dicolocal = {'local':'LCL','argument':'ARG','this':'THIS','that':'THAT' }
+        self.base = {'temp': 5, 'pointer': 3}
 
     def asm(self,command):
         type = command['type']
@@ -39,11 +39,11 @@ class Pushpop:
         @{p}
         D=A
         @{self.dicolocal[s]}
-        A=M+D
+        A=D+M
         D=M
         @SP
-        M=M+1
-        A=M-1
+        AM=M+1
+        A=A-1
         M=D
 """
 
@@ -53,8 +53,8 @@ class Pushpop:
         @{p}
         D=A
         @SP
-        M=M+1
-        A=M-1
+        AM=M+1
+        A=A-1
         M=D
         
 """
@@ -63,12 +63,12 @@ class Pushpop:
         """No comment"""
         nom = self.nomClass
         p = command['parameter']
-        return f"""\t//push static {command}
+        return f"""\t//push static {p}
         @{nom}.{p}
         D=M
         @SP
-        M=M+1
-        A=M-1
+        AM=M+1
+        A=A-1
         M=D
         
 """
@@ -76,12 +76,13 @@ class Pushpop:
     def _commandpushtemp(self, command): #charge ram[self.temp+p] sur sp
         """No comment"""
         p = command['parameter']
+        s = command['segment']
         return f"""\t//push temp {p}
-        @{self.temp + int(p)}
+        @{self.base[s] + int(p)}
         D=M
         @SP
-        M=M+1
-        A=M-1
+        AM=M+1
+        A=A-1
         M=D
         
 """
@@ -108,22 +109,19 @@ class Pushpop:
         p = command['parameter']
         s = command['segment']
         return f"""\t//pop {s} {p}
-        @{p}
-        D=A
-        @{self.dicolocal[s]}
-        D=M+D
-        @SP
-        M=D  
-        @SP
-        AM=M-1
-        D=M
-        @SP
-        A=M
-        M=D
-
-        
-        
-"""
+                @{p}
+                D=A
+                @{self.dicolocal[s]}
+                D=D+M
+                @R13
+                M=D
+                @SP
+                AM=M-1
+                D=M
+                @R13
+                A=M
+                M=D
+        """
 
     def _commandpopstatic(self, command):
 
@@ -131,25 +129,22 @@ class Pushpop:
         p = command['parameter']
         return f"""\t//pop static {p}
         @SP
-        M=M-1
+        AM=M-1
         D=M
         @{nom}.{p}
-        A=M
         M=D
 """
 
     def _commandpoptemp(self, command):
         """No comment"""
         p = command['parameter']
+        s = command['segment']
+
         return f"""\t//pop temp {p}
                 @SP
                 AM=M-1
                 D=M
-                @{self.temp + int(p)}
+                @{self.base[s] + int(p)}
                 M=D
-                
-                
-        
-
-
         """
+

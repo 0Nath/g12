@@ -61,6 +61,12 @@ if __name__ == '__main__':
     file = sys.argv[1]
     print('-----debut')
     generator = Generator(file)
+    bstp = """
+    @256
+    D=A
+    @SP
+    M=D
+    """
     for command in generator:
         print(command)
     print('-----fin')

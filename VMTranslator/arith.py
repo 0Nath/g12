@@ -24,16 +24,16 @@ class Arithmetic:
                 operation="+"
             case "sub":
                 operation="-"
-            case "or":
-                operation="&"
             case "and":
+                operation="&"
+            case "or":
                 operation="|"
-        return f"""\t//A faire {command}
+        return f"""\t//{command['type']}
         @SP
         AM=M-1
         D=M
         A=A-1
-        M=D{operation}M
+        M={ "M" + operation + "D" if operation == "-" else "D" + operation + "M" }
 """
 
     def _commandneg(self,command):
@@ -42,15 +42,15 @@ class Arithmetic:
                 operation="-"
             case "not":
                 operation="!"
-        return f"""\t//A faire {command}
+        return f"""\t//{command['type']}
         @SP
         A=M-1
         M={operation}M
 """
 
     def _commandeq(self,command):
-        etiquette=self.nextEtiquette
-        etiquette2=self.nextEtiquette
+        etiquette=self.nextEtiquette()
+        etiquette2=self.nextEtiquette()
         match  command['type']:
             case "eq":
                 operation="JEQ"
@@ -60,11 +60,12 @@ class Arithmetic:
                 operation="JLT"
             case "gt":
                 operation="JGT"
-        return f"""\t//A faire {command}
+        return f"""\t//{command['type']}
+        @SP
         AM=M-1
         D=M
         A=A-1
-        D=D-M
+        D=M-D
         @{etiquette}
         D;{operation}
         @SP
