@@ -66,7 +66,7 @@ class Arithmetic:
         A=A-1
         D=D-M
         @{etiquette}
-        D;{command}
+        D;{operation}
         @SP
         A=M-1
         M=0

@@ -38,14 +38,13 @@ class Pushpop:
         return f"""\t//push {s} {p}
         @{p}
         D=A
-        @{s}
-        A=M
-        D=M+D
+        @{self.dicolocal[s]}
+        A=M+D
+        D=M
         @SP
         M=M+1
         A=M-1
         M=D
-        
 """
 
     def _commandpushconstant(self, command): # Charge e=le parametre sur SP
@@ -111,8 +110,8 @@ class Pushpop:
         return f"""\t//pop {s} {p}
         @{p}
         D=A
-        @{s}
-        D=A+D
+        @{self.dicolocal[s]}
+        D=M+D
         @SP
         M=D  
         @SP

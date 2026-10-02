@@ -23,7 +23,7 @@ class Branching:
 
     def _commandgoto(self, command):
         """No comment"""
-        command["label"]
+        l = command["label"]
         return f"""\t//go to {l}
         @{l}
         0;JMP
@@ -34,7 +34,7 @@ class Branching:
         """No comment"""
         return f"""\t//if {command}
         @SP
-        A = M-1
+        AM=M-1
         D=M
         @{command["label"]}
         D;JNE

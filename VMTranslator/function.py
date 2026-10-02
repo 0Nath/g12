@@ -31,10 +31,10 @@ class Function:
         f = command['function']
         return f"""\t//A faire {command}
         {self.push(addr)}
-        {self.push("LCL")}
-        {self.push("ARG")}
-        {self.push("THIS")}
-        {self.push("THAT")}
+        {self.push_content("LCL")}
+        {self.push_content("ARG")}
+        {self.push_content("THIS")}
+        {self.push_content("THAT")}
         @SP
         D=A
         @{nargs}
@@ -66,6 +66,15 @@ class Function:
         return f"""
             @{element}
             D=A
+            @SP
+            AM=M+1
+            A=M-1
+            M=D
+        """
+    def push_content(self,element):
+        return f"""
+            @{element}
+            D=M
             @SP
             AM=M+1
             A=M-1
