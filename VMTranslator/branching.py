@@ -32,7 +32,7 @@ class Branching:
 
     def _commandifgoto(self, command):
         """No comment"""
-        return f"""\t//if {command}
+        return f"""\t//if go to {command["label"]}
         @SP
         AM=M-1
         D=M
