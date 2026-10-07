@@ -6,6 +6,7 @@ import pushpop
 import arith
 import branching
 import function
+import constants
 class Generator:
     """No comment"""
 
@@ -57,16 +58,13 @@ class Generator:
                     print(f'SyntaxError in Generator.py: {command}')
                     exit()
 
+
 if __name__ == '__main__':
     file = sys.argv[1]
     print('-----debut')
     generator = Generator(file)
-    bstp = """
-    @256
-    D=A
-    @SP
-    M=D
-    """
+
+    print(constants.BOOTSTRAP)
     for command in generator:
         print(command)
     print('-----fin')

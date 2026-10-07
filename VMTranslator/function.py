@@ -1,3 +1,5 @@
+import constants
+
 class Function:
     def __init__(self,nomClass):
         self.cpt = 0
@@ -26,7 +28,7 @@ class Function:
     def _commandcall(self, command):
         """No comment"""
         self.returncpt += 1
-        addr = f"returnaddr{self.returncpt}"
+        addr = f"returnaddr{self.nomClass}.{self.returncpt}"
         nargs = command['parameter']
         f = command['function']
         return f"""\t//A faire {command}
@@ -37,12 +39,12 @@ class Function:
         {self.push_content("THAT")}
         @SP
         D=A
+        @ARG
+        M=D
         @{nargs}
         D=D-A
         @5
         D=D-A
-        @ARG
-        M=D
         @SP
         D=A
         @LCL
@@ -54,12 +56,78 @@ class Function:
 
     def _commandfunction(self, command):
         """No comment"""
-        return f"""\t//A faire {command}
+        return f"""\t//DEF FUNCTION {command["function"]}:
+        ({command["function"]})
+        @{constants.LCLSIZE}
+        D=A
+        @SP
+        M=M+A
 """
 
     def _commandreturn(self, command):
-        """No comment"""
-        return f"""\t//A faire {command}
+        """RAM[ARG] = RAM[SP-1]
+        SP = ARG+1
+        THAT = RAM[LCL-1]
+        THIS = RAM[LCL-2]
+        ARG = RAM[LCL-3]
+        Lcl = RAM[LCL-4]
+        goto RAM[LCL-5]"""
+        return f"""\t//RETURN {command}
+            @SP
+            A=A-1
+            D=M
+            @ARG
+            M=D
+            
+            @ARG
+            D=A+1
+            @SP
+            M=D
+            
+            @LCL
+            A=A-1
+            D=M
+            
+            @THAT
+            M=D
+                        
+            @2
+            D=A
+            @LCL
+            A=A-D
+            D=M
+            
+            @THIS
+            M=D
+            
+            
+            @3
+            D=A
+            @LCL
+            A=A-D
+            D=M
+            
+            @ARG
+            M=D
+            
+            @4
+            D=A
+            @LCL
+            A=A-D
+            D=M
+            
+            @LCL
+            M=D
+            
+            @5
+            D=A
+            @LCL
+            A=A-D
+            A=M
+            0;JMP
+            
+            
+            
 """
 
     def push(self,element):

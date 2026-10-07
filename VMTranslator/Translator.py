@@ -5,6 +5,7 @@ import sys
 
 import Generator
 import function
+import constants
 
 class Translator:
     """No comment"""
@@ -36,10 +37,7 @@ class Translator:
         init = self.function._commandcall({'type': 'Call', 'function': 'init', 'parameter': '0'})
 
         return f"""// Bootstrap
-    @256
-    D=A
-    @SP
-    M=D
+{constants.BOOTSTRAP}
 {init}
 """
 
