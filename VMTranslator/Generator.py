@@ -52,7 +52,7 @@ class Generator:
                     return self.pushpop.asm(command)
                 case 'label'|'goto'|'if-goto':
                     return self.branching.asm(command)
-                case 'Function'|'Call'|'return':
+                case 'function'|'call'|'return':
                     return self.function.asm(command)
                 case _:
                     print(f'SyntaxError in Generator.py: {command}')

@@ -97,7 +97,7 @@ class Lexer:
             (?P<segment>local|argument|static|constant|this|that|pointer|temp) |
             (?P<branching>label|goto|if-goto) |
             (?P<arithmetic>add|sub|neg|eq|gt|lt|and|or|not) |
-            (?P<function>Function|Call) |
+            (?P<function>function|call) |
             (?P<return>return) |
             (?P<string>[a-zA-Z][a-zA-Z0-9]*) | # label et nom de fonction
             (?P<int>[0-9]+) # des entiers 

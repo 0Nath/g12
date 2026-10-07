@@ -14,9 +14,9 @@ class Function:
     def asm(self, command):
         type = command['type']
         match type:
-            case 'Call':
+            case 'call':
                 return self._commandcall(command)
-            case 'Function':
+            case 'function':
                 return self._commandfunction(command)
             case 'return':
                 return self._commandreturn(command)
