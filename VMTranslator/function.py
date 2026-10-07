@@ -38,17 +38,22 @@ class Function:
         {self.push_content("THIS")}
         {self.push_content("THAT")}
         @SP
-        D=A
-        @ARG
-        M=D
-        @{nargs}
-        D=D-A
+        D=M
+
         @5
         D=D-A
+        
+        @{nargs}
+        D=D-A
+        
+        @ARG
+        M=D
+        
         @SP
-        D=A
+        D=M
         @LCL
         M=D
+        
         @{f}
         0;JMP
         ({addr})
@@ -56,13 +61,17 @@ class Function:
 
     def _commandfunction(self, command):
         """No comment"""
-        return f"""\t//DEF FUNCTION {command["function"]}:
-        ({command["function"]})
-        @{constants.LCLSIZE}
-        D=A
+        nvars = int(command["parameter"])
+        result = f"\t//DEF FUNCTION {command["function"]}:\n@SP"
+        push = """
+        A=M
+        M=0
         @SP
-        M=M+A
-"""
+        M=M+1
+        """
+        for i in range(nvars):
+            result += push
+        return result
 
     def _commandreturn(self, command):
         """RAM[ARG] = RAM[SP-1]
@@ -73,61 +82,56 @@ class Function:
         Lcl = RAM[LCL-4]
         goto RAM[LCL-5]"""
         return f"""\t//RETURN {command}
-            @SP
-            A=A-1
-            D=M
-            @ARG
-            M=D
-            
-            @ARG
-            D=A+1
-            @SP
-            M=D
-            
             @LCL
-            A=A-1
             D=M
-            
-            @THAT
-            M=D
-                        
-            @2
-            D=A
-            @LCL
-            A=A-D
-            D=M
-            
-            @THIS
-            M=D
-            
-            
-            @3
-            D=A
-            @LCL
-            A=A-D
-            D=M
-            
-            @ARG
-            M=D
-            
-            @4
-            D=A
-            @LCL
-            A=A-D
-            D=M
-            
-            @LCL
+            @R13
             M=D
             
             @5
-            D=A
+            A=D-A
+            D=M
+            @R14
+            M=D
+            
+            @SP
+            AM=M-1
+            D=M
+            @ARG
+            A=M
+            M=D
+            
+            @ARG
+            D=M+1
+            @SP
+            M=D
+            
+            @R13
+            AM=M-1
+            D=M
+            @THIS
+            M=D
+            
+            @R13
+            AM=M-1
+            D=M
+            @THAT
+            M=D
+            
+            @R13
+            AM=M-1
+            D=M
+            @ARG
+            M=D
+            
+            @R13
+            AM=M-1
+            D=M
             @LCL
-            A=A-D
+            M=D
+            
+            @R14
             A=M
             0;JMP
-            
-            
-            
 """
 
     def push(self,element):
@@ -136,7 +140,7 @@ class Function:
             D=A
             @SP
             AM=M+1
-            A=M-1
+            A=A-1
             M=D
         """
     def push_content(self,element):
@@ -145,6 +149,6 @@ class Function:
             D=M
             @SP
             AM=M+1
-            A=M-1
+            A=A-1
             M=D
         """

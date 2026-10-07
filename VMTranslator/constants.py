@@ -1,11 +1,10 @@
-LCLSIZE = 20
 BOOTSTRAP = f"""
     @256
     D=A
     @SP
-    M=D
-    @{LCLSIZE}
     D=D+A
+    @SP
+    M=D
     @ARGS
     M=D
     @LCL
