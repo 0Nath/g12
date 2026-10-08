@@ -53,6 +53,7 @@ class Generator:
                 case 'label'|'goto'|'if-goto':
                     return self.branching.asm(command)
                 case 'function'|'call'|'return':
+                    print("aaaaa")
                     return self.function.asm(command)
                 case _:
                     print(f'SyntaxError in Generator.py: {command}')

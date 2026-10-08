@@ -41,7 +41,6 @@ class Parser:
             return None
         else:
             type = command['type']
-            print(command)
             match type:
                 case 'pushpop':
                     return self._commandpushpop()
