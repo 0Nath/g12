@@ -1,19 +1,17 @@
 """No comment"""
-
 import sys
 import Parser
 import pushpop
 import arith
 import branching
 import function
-import constants
 class Generator:
     """No comment"""
 
     def __init__(self, file=None):
         """No comment"""
         if file is not None:
-            nomClass = file.split('/')[-1][0:-3] # On enleve le .vm pour avoir le nom
+            nomClass = file.split('/')[-1][0:-3]
             self.pushpop = pushpop.Pushpop(nomClass)
             self.arith = arith.Arithmetic(nomClass)
             self.branching= branching.Branching()
@@ -26,7 +24,6 @@ class Generator:
         return self
 
     def __next__(self):
-
         if self.parser is not None and self.parser.hasNext():
             return self._next()
         else:
@@ -52,11 +49,10 @@ class Generator:
                     return self.pushpop.asm(command)
                 case 'label'|'goto'|'if-goto':
                     return self.branching.asm(command)
-                case 'function'|'call'|'return':
-                    print("aaaaa")
+                case 'Function'|'Call'|'return':
                     return self.function.asm(command)
                 case _:
-                    print(f'SyntaxError in Generator.py: {command}')
+                    print(f'SyntaxError : {command}')
                     exit()
 
 

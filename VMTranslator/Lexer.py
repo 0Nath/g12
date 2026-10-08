@@ -41,7 +41,7 @@ class Lexer:
         # No comment
         res = ''
         t = self.reader.next()
-        while t is not None and re.fullmatch(r'[a-zA-Z0-9\-]', t['char']):
+        while t is not None and re.fullmatch(r'[a-zA-Z0-9.\-]', t['char']):
             res += t['char']
             t = self.reader.next()
         return res
@@ -97,9 +97,9 @@ class Lexer:
             (?P<segment>local|argument|static|constant|this|that|pointer|temp) |
             (?P<branching>label|goto|if-goto) |
             (?P<arithmetic>add|sub|neg|eq|gt|lt|and|or|not) |
-            (?P<function>function|call) |
+            (?P<function>Function|Call|function|call) |
             (?P<return>return) |
-            (?P<string>([a-zA-Z]+\.[a-zA-Z0-9]+)|([a-zA-Z][a-zA-Z0-9]*)) | # label et nom de fonction
+            (?P<string>[a-zA-Z][a-zA-Z0-9.]*) | # label et nom de fonction
             (?P<int>[0-9]+) # des entiers 
         """, re.X)
 

@@ -14,9 +14,9 @@ class Function:
     def asm(self, command):
         type = command['type']
         match type:
-            case 'call':
+            case 'Call':
                 return self._commandcall(command)
-            case 'function':
+            case 'Function':
                 return self._commandfunction(command)
             case 'return':
                 return self._commandreturn(command)
@@ -62,7 +62,7 @@ class Function:
     def _commandfunction(self, command):
         """No comment"""
         nvars = int(command["parameter"])
-        result = f"\t//DEF FUNCTION {command["function"]}:\n@SP"
+        result = f"\t//DEF FUNCTION {command['function']}:\n@SP"
         push = """
         A=M
         M=0

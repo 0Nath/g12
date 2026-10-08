@@ -53,7 +53,7 @@ class Parser:
                 case 'return':
                     return self._commandreturn()
                 case _:
-                    print(f'SyntaxError in parser.py: {command}')
+                    print(f'SyntaxError : {command}')
                     exit()
 
     def _commandarithmetic(self):
@@ -67,7 +67,7 @@ class Parser:
         segment = self.lexer.next()
         parameter = self.lexer.next()
         if segment is None or parameter is None or segment['type'] != 'segment' or parameter['type'] != 'int':
-            print(f"SyntaxError in Parser._commandpushpop(line={command['line']}, col={command['col']}): {command['token']}:\n{command}")
+            print(f"SyntaxError (line={command['line']}, col={command['col']}): {command['token']}")
             exit()
 
         return {'line': command['line'], 'col': command['col'], 'type': command['token']
@@ -78,19 +78,22 @@ class Parser:
         command = self.lexer.next()
         label = self.lexer.next()
         if label is None or label['type'] != 'string':
-            print(f"SyntaxError in Parser._commandbranching (line={command['line']}, col={command['col']}): {command['token']}:\n{command}")
+            print(f"SyntaxError (line={command['line']}, col={command['col']}): {command['token']}")
             exit()
 
         return {'line': command['line'], 'col': command['col'], 'type': command['token']
             , 'label': label['token']}
 
     def _commandfunction(self):
+        traducteur = {'Call':'Call','call':'Call','Function':'Function','function':'Function'}
+
         # No comment
         command = self.lexer.next()
+        command['token'] = traducteur[command['token']]
         name = self.lexer.next()
         parameter = self.lexer.next()
         if name is None or parameter is None or name['type'] != 'string' or parameter['type'] != 'int':
-            print(f"SyntaxError in Parser._commandfunction (line={command['line']}, col={command['col']}): {command['token']}:\nCommand:{command}\nName:{name}")
+            print(f"SyntaxError (line={command['line']}, col={command['col']}): {command['token']}")
             exit()
 
         return {'line': command['line'], 'col': command['col'], 'type': command['token']
