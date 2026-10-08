@@ -62,8 +62,8 @@ class Function:
     def _commandfunction(self, command):
         """No comment"""
         nvars = int(command["parameter"])
-        result = f"\t//DEF FUNCTION {command['function']}:\n@SP"
-        push = """
+        result = f"\t//DEF FUNCTION {command['function']}:\n@SP\n({command['function']})"
+        push = f"""
         A=M
         M=0
         @SP
