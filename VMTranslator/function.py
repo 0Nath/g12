@@ -28,10 +28,11 @@ class Function:
     def _commandcall(self, command):
         """No comment"""
         self.returncpt += 1
-        addr = f"returnaddr{self.nomClass}.{self.returncpt}"
+        print(command,"\n",self.nomClass)
+        addr = f"returnaddr{self.nomClass}.{command['function']}{self.returncpt}"
         nargs = command['parameter']
         f = command['function']
-        return f"""\t//A faire {command}
+        return f"""\t//CALL {command['function']}
         {self.push(addr)}
         {self.push_content("LCL")}
         {self.push_content("ARG")}

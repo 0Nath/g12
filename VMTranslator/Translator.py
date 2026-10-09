@@ -34,7 +34,7 @@ class Translator:
 
     def _bootstrap(self):
         """No comment"""
-        init = self.function._commandcall({'type': 'Call', 'function': 'init', 'parameter': '0'})
+        init = self.function._commandcall({'type': 'Call', 'function': 'Sys.init', 'parameter': '0'})
 
         return f"""// Bootstrap
 {constants.BOOTSTRAP}

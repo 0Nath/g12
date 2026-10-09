@@ -6,13 +6,13 @@
 // Contains one function: Main.fibonacci.
 
 // Computes the n'th element of the Fibonacci series, recursively.
-// n is given in argument[0]. Called by the Sys.init function 
+// n is given in argument[0]. Called by the Sys.init function
 // (part of the Sys.vm file), which sets argument[0] to an input
 // value and then calls Main.fibonacci.
 function Main.fibonacci 0
 	push argument 0
 	push constant 2
-	lt                     
+	lt
 	if-goto NLT2
 	goto NGE2
 label NLT2               // if n < 2 returns n

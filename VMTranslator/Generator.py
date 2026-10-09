@@ -61,7 +61,6 @@ if __name__ == '__main__':
     print('-----debut')
     generator = Generator(file)
 
-    print(constants.BOOTSTRAP)
     for command in generator:
         print(command)
     print('-----fin')
