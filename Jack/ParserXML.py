@@ -11,52 +11,73 @@ class ParserXML:
         self.xml.write('<?xml version="1.0" encoding="UTF-8"?>')
 
     def jackclass(self):
-        """
-        class: 'class' className '{' classVarDec* subroutineDec* '}'
-        """
-        self.xml.write(f"""<class>\n""")
-        """todo"""
-        self.xml.write(f"""</class>\n""")
+        #class: 'class' className '{' classVarDec* subroutineDec* '}'
+        self.xml.write("<class>\n")
+        self.process() #class
+        self.className()
+        self.process() #{
+        while self.lexer.look()['token'] in ('static','field'):
+            self.classVarDec()
+        while self.lexer.look() != '}':
+            self.subroutineDec()
+        self.process() #}
+        self.xml.write("</class>\n")
 
     def classVarDec(self):
-        """
-        classVarDec: ('static'| 'field') type varName (',' varName)* ';'
-        """
-        self.xml.write(f"""<classVarDec>\n""")
-        """todo"""
-        self.xml.write(f"""</classVarDec>\n""")
+        #classVarDec: ('static'| 'field') type varName (',' varName)* ';'
+        self.xml.write("<classVarDec>\n")
+        self.process(self.lexer.look()['token'])
+        self.type()
+        self.varName()
+        while self.lexer.look() == ',':
+            self.process() #,
+            self.varName()
+        self.process() #;
+        self.xml.write("</classVarDec>\n")
 
     def type(self):
-        """
-        type: 'int'|'char'|'boolean'|className
-        """
-        self.xml.write(f"""<type>\n""")
-        """todo"""
-        self.xml.write(f"""</type>\n""")
+        #type: 'int'|'char'|'boolean'|className
+        self.xml.write("<type>\n")
+        self.process() #int|char|boolean|className
+        self.xml.write("</type>\n")
 
     def subroutineDec(self):
-        """
-        subroutineDec: ('constructor'| 'function'|'method') ('void'|type)
-        subroutineName '(' parameterList ')' subroutineBody
-        """
-        self.xml.write(f"""<subroutineDec>\n""")
-        """todo"""
-        self.xml.write(f"""</subroutineDec>\n""")
+        #subroutineDec: ('constructor'| 'function'|'method') ('void'|type)
+        #subroutineName '(' parameterList ')' subroutineBody
+        self.xml.write("<subroutineDec>\n")
+        self.process() #constructor|function|method
+        if self.lexer.look() == 'void':
+            self.process() #void
+        else:
+            self.type()
+        self.subroutineName()
+        self.process() #(
+        self.parameterList()
+        self.process() #)
+        self.subroutineBody()
+        self.xml.write("</subroutineDec>\n")
 
     def parameterList(self):
         """
         parameterList: ((type varName) (',' type varName)*)?
         """
-        self.xml.write(f"""<parameterList>\n""")
-        """todo"""
-        self.xml.write(f"""</parameterList>\n""")
+        self.xml.write("<parameterList>\n")
+        if self.look()['type']=='type':
+            self.type()
+            self.varName()
+        while self.look()['token']==',':
+            self.process() #,
+            self.type()
+            self.varName()
+        self.xml.write("</parameterList>\n")
 
     def subroutineBody(self):
         """
         subroutineBody: '{' varDec* statements '}'
         """
         self.xml.write(f"""<subroutineBody>\n""")
-        """todo"""
+        self.process() #{
+        ################################################################################################################
         self.xml.write(f"""</subroutineBody>\n""")
 
     def varDec(self):
@@ -208,9 +229,9 @@ class ParserXML:
         """todo"""
         self.xml.write(f"""</KeyWordConstant>\n""")
 
-    def process(self, str):
+    def process(self):
         token = self.lexer.next()
-        if (token is not None and token['token'] == str):
+        if (token is not None):
             self.xml.write(f"""<{token['type']}>{token['token']}</{token['type']}>\n""")
         else:
             self.error(token)
