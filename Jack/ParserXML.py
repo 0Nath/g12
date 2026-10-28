@@ -36,7 +36,7 @@ class ParserXML:
         self.xml.write("</classVarDec>\n")
 
     def type(self):
-        #type: 'int'|'char'|'boolean'|className
+        #type 'int'|'char'|'boolean'|className
         self.xml.write("<type>\n")
         self.process() #int|char|boolean|className
         self.xml.write("</type>\n")
