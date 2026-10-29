@@ -75,106 +75,156 @@ class ParserXML:
         """
         subroutineBody: '{' varDec* statements '}'
         """
-        self.xml.write(f"""<subroutineBody>\n""")
+        self.xml.write("<subroutineBody>\n")
         self.process() #{
-        ################################################################################################################
-        self.xml.write(f"""</subroutineBody>\n""")
+        while self.lexer.look()['token'] == 'var':
+            self.varDec()
+        self.statement()
+        self.xml.write("</subroutineBody>\n")
 
     def varDec(self):
         """
         varDec: 'var' type varName (',' varName)* ';'
         """
-        self.xml.write(f"""<varDec>\n""")
-        """todo"""
-        self.xml.write(f"""</varDec>\n""")
+        self.xml.write("<varDec>\n")
+        self.process(self.lexer.look()['token'])
+        self.type()
+        self.varName()
+        while self.lexer.look() == ',':
+            self.process() #,
+            self.varName()
+        self.process() #;
+        self.xml.write("</varDec>\n")
 
     def className(self):
         """
         className: identifier
         """
-        self.xml.write(f"""<className>""")
-        """todo"""
-        self.xml.write(f"""</className>""")
+        self.xml.write("<className>")
+        self.process() #identifier
+        self.xml.write("</className>")
 
     def subroutineName(self):
         """
         subroutineName: identifier
         """
-        self.xml.write(f"""<subroutineName>""")
-        """todo"""
-        self.xml.write(f"""</subroutineName>""")
+        self.xml.write("<subroutineName>")
+        self.process() #identifier
+        self.xml.write("</subroutineName>")
 
     def varName(self):
         """
         varName: identifier
         """
-        self.xml.write(f"""<varName>\n""")
-        """todo"""
-        self.xml.write(f"""</varName>\n""")
+        self.xml.write("<varName>\n")
+        self.process() #identifier
+        self.xml.write("</varName>\n")
 
     def statements(self):
         """
         statements : statements*
         """
-        self.xml.write(f"""<statements>\n""")
-        """todo"""
-        self.xml.write(f"""</statements>\n""")
+        self.xml.write("<statements>\n")
+        while self.lexer.look() in (letStatements,ifStatement,whileStatement,doStatement,returnStatement):
+            self.statement()
+        self.xml.write("</statements>\n")
 
     def statement(self):
         """
         statement : letStatements|ifStatement|whileStatement|doStatement|returnStatement
         """
-        self.xml.write(f"""<statement>\n""")
-        """todo"""
-        self.xml.write(f"""</statement>\n""")
+        self.xml.write("<statement>\n")
+        match self.lexer.next():
+            case 'let':
+                self.letStatement()
+            case 'if':
+                self.ifStatement()
+            case 'while':
+                self.whileStatement
+            case 'do':
+                self.doStatement
+            case 'return':
+                self.returnStatement()
+        self.xml.write("</statement>\n")
 
     def letStatement(self):
         """
         letStatement : 'let' varName ('[' expression ']')? '=' expression ';'
         """
-        self.xml.write(f"""<letStatement>\n""")
-        """todo"""
-        self.xml.write(f"""</letStatement>\n""")
+        self.xml.write("<letStatement>\n")
+        self.keyword() ########################################
+        self.varName()
+        if self.lexer.next()=='[':
+            self.process() #[
+            self.expression()
+            self.process() #]
+        self.process() #=
+        self.expression()
+        self.process() #;
+        self.xml.write("</letStatement>\n")
 
     def ifStatement(self):
         """
         ifStatement : 'if' '(' expression ')' '{' statements '}' ('else' '{' statements '}')?
         """
-        self.xml.write(f"""<ifStatement>\n""")
-        """todo"""
-        self.xml.write(f"""</ifStatement>\n""")
+        self.xml.write("<ifStatement>\n")
+        self.keyword() #########################################
+        self.process() #(
+        self.expression()
+        self.process() #)
+        self.process() #{
+        self.statements()
+        self.process() #}
+        if self.lexer.next()=='else':
+            self.keyword() #####################################
+            self.process() #{
+            self.statements()
+            self.process() #}
+        self.xml.write("</ifStatement>\n")
 
     def whileStatement(self):
         """
         whileStatement : 'while' '(' expression ')' '{' statements '}'
         """
-        self.xml.write(f"""<whileStatement>\n""")
-        """todo"""
-        self.xml.write(f"""</whileStatement>\n""")
+        self.xml.write("<whileStatement>\n")
+        self.keyword() #########################################
+        self.process() #(
+        self.expression()
+        self.process() #)
+        self.process() #{
+        self.statements()
+        self.process() #}
+        self.xml.write("</whileStatement>\n")
 
     def doStatement(self):
         """
         doStatement : 'do' subroutineCall ';'
         """
-        self.xml.write(f"""<doStatement>\n""")
-        """todo"""
-        self.xml.write(f"""</doStatement>\n""")
+        self.xml.write("<doStatement>\n")
+        self.keyword() #########################################
+        self.subroutineCall()
+        self.process() #;
+        self.xml.write("</doStatement>\n")
 
     def returnStatement(self):
         """
         returnStatement : 'return' expression? ';'
         """
-        self.xml.write(f"""<returnStatement>\n""")
-        """todo"""
-        self.xml.write(f"""</returnStatement>\n""")
-
+        self.xml.write("<returnStatement>\n")
+        self.keyword() #########################################
+        if self.lexer.look()==term: ############################
+            self.expression
+        self.process() #;
+        self.xml.write("</returnStatement>\n")
+#######################################################################################################""
     def expression(self):
         """
         expression : term (op term)*
         """
-        self.xml.write(f"""<expression>\n""")
-        """todo"""
-        self.xml.write(f"""</expression>\n""")
+        self.xml.write("<expression>\n")
+        self.term()
+        while self.lexer.next()==
+        self.xml.write("</expression>\n")
 
     def term(self):
         """
@@ -182,9 +232,9 @@ class ParserXML:
                 |varName|varName '[' expression ']'|subroutineCall
                 | '(' expression ')' | unaryOp term
         """
-        self.xml.write(f"""<term>\n""")
+        self.xml.write("<term>\n")
         """todo"""
-        self.xml.write(f"""</term>\n""")
+        self.xml.write("</term>\n")
 
     def subroutineCall(self):
         """
@@ -193,46 +243,46 @@ class ParserXML:
         Attention : l'analyse syntaxique ne peut pas distingué className et varName.
             Nous utiliserons la balise <classvarName> pour (className|varName)
         """
-        self.xml.write(f"""<subroutineCall>\n""")
+        self.xml.write("<subroutineCall>\n")
         """todo"""
-        self.xml.write(f"""</subroutineCall>\n""")
+        self.xml.write("</subroutineCall>\n")
 
     def expressionList(self):
         """
         expressionList : (expression (',' expression)*)?
         """
-        self.xml.write(f"""<expressionList>\n""")
+        self.xml.write("<expressionList>\n")
         """todo"""
-        self.xml.write(f"""</expressionList>\n""")
+        self.xml.write("</expressionList>\n")
 
     def op(self):
         """
         op : '+'|'-'|'*'|'/'|'&'|'|'|'<'|'>'|'='
         """
-        self.xml.write(f"""<op>\n""")
+        self.xml.write("<op>\n")
         """todo"""
-        self.xml.write(f"""</op>\n""")
+        self.xml.write("</op>\n")
 
     def unaryOp(self):
         """
         unaryop : '-'|'~'
         """
-        self.xml.write(f"""<unaryop>\n""")
+        self.xml.write("<unaryop>\n")
         """todo"""
-        self.xml.write(f"""</unaryop>\n""")
+        self.xml.write("</unaryop>\n")
 
     def KeywordConstant(self):
         """
         KeyWordConstant : 'true'|'false'|'null'|'this'
         """
-        self.xml.write(f"""<KeyWordConstant>\n""")
+        self.xml.write("<KeyWordConstant>\n")
         """todo"""
-        self.xml.write(f"""</KeyWordConstant>\n""")
+        self.xml.write("</KeyWordConstant>\n")
 
     def process(self):
         token = self.lexer.next()
         if (token is not None):
-            self.xml.write(f"""<{token['type']}>{token['token']}</{token['type']}>\n""")
+            self.xml.write("<{token['type']}>{token['token']}</{token['type']}>\n")
         else:
             self.error(token)
 
