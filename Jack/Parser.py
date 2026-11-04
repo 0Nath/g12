@@ -13,15 +13,43 @@ class Parser:
         """
         class: 'class' className '{' classVarDec* subroutineDec* '}'
         """
-        return 'Todo'
+        line = self.lexer.look()['line']
+        col = self.lexer.look()['col']
+        type = 'class'
+        self.process('class')
+        name = self.className()
+        self.process('{') 
+        vardec=[]
+        subroutine=[]
+        while self.lexer.look()['token'] in ('static','field'):
+            vardec.extends(self.classVarDec())
+            
+        while self.lexer.look()['token'] != '}':
+            subroutine.append(self.subroutineDec())
+        self.process('}') 
+        return {'line' : line, 'col' : col,'name':name,'vardec':vardec,'subroutine':subroutine}
 
     def classVarDec(self):
         """
         classVarDec: ('static'| 'field') type varName (',' varName)* ';'
         """
-        return 'Todo'
+        var = []
+        line = self.lexer.look()['line']
+        col = self.lexer.look()['col']
+        kind = self.process(self.lexer.look()['token'])
+        if kind =='field':
+            kind = 'this'
+        type = self.type()
+        varname = self.varName()
+        var.append({'line':line,'col':col,'name':varname,'kind':kind,'type':type})
+        while self.lexer.look() == ',':
+            self.process(',') 
+            varname =self.varName()
+            var.append({'line':line,'col':col,'name':varname,'kind':kind,'type':type})
+        self.process(';')
+        return var
 
-    def type(self):
+    def type(self): ################################################################
         """
         type: 'int'|'char'|'boolean'|className
         """
@@ -33,7 +61,19 @@ class Parser:
         subroutineDec: ('constructor'| 'function'|'method') ('void'|type)
         subroutineName '(' parameterList ')' subroutineBody
         """
-        return 'Todo'
+        line = self.lexer.look()['line']
+        col = self.lexer.look()['col']
+        type = self.process(self.lexer.look()['token'])['token']
+        if self.lexer.look()['token'] == 'void':
+            returned = self.process('void')['token'] 
+        else:
+            returned = self.type()
+        name = self.subroutineName()
+        self.process('(') 
+        self.parameterList() #########################################################
+        self.process(')') 
+        instructions = self.subroutineBody()
+        return {'type':type,'return':returned,'name':name} ###########################
 
     def parameterList(self):
         """
@@ -80,37 +120,93 @@ class Parser:
         """
         statement : letStatements|ifStatement|whileStatement|doStatement|returnStatement
         """
-        return 'Todo'
+        match self.lexer.next():
+            case 'let':
+                res =self.letStatement()
+            case 'if':
+                res =self.ifStatement()
+            case 'while':
+                res =self.whileStatement()
+            case 'do':
+                res =self.doStatement()
+            case 'return':
+                res =self.returnStatement()
+        return res
 
     def letStatement(self):
         """
         letStatement : 'let' varName ('[' expression ']')? '=' expression ';'
         """
-        return 'Todo'
+        line = self.lexer.look()['line']
+        col = self.lexer.look()['col']
+        type='let'
+        self.keyword() ########################################
+        name=self.varName()
+        if self.lexer.next()=='[':
+            self.process('[') 
+            ind_expression=self.expression()
+            self.process(']') 
+        self.process('=') 
+        val_expression=self.expression()
+        self.process(';') 
+        return {'line':line,'col':col,'type':type,'variable':name,'indice':ind_expression,'valeur':val_expression}
 
     def ifStatement(self):
         """
         ifStatement : 'if' '(' expression ')' '{' statements '}' ('else' '{' statements '}')?
         """
-        return 'Todo'
+        line = self.lexer.look()['line']
+        col = self.lexer.look()['col']
+        type='if'
+        self.keyword() #########################################
+        self.process('(') 
+        expression =self.expression()
+        self.process(')') 
+        self.process('{') 
+        true = self.statements()
+        self.process('}')
+        if self.lexer.next()=='else':
+            self.keyword() #####################################
+            self.process('{') 
+            false = self.statements()
+            self.process('}')
+        return {'line':line,'col':col,'type':type,'condition':expression,'true':true,'false':false}
 
     def whileStatement(self):
         """
         whileStatement : 'while' '(' expression ')' '{' statements '}'
         """
-        return 'Todo'
+        line = self.lexer.look()['line']
+        col = self.lexer.look()['col']
+        type='while'
+        self.keyword() #########################################
+        self.process('(') 
+        condition = self.expression()
+        self.process(')') 
+        self.process('{')
+        instructions=self.statements()
+        self.process('}')
+        return {'line':line,'col':col,'type':type,'condition':condition,'instructions':instructions}
 
-    def doStatement(self):
+    def doStatement(self): ###################################################
         """
         doStatement : 'do' subroutineCall ';'
         """
+
         return 'Todo'
 
     def returnStatement(self):
         """
         returnStatement : 'return' expression? ';'
         """
-        return 'Todo'
+        line = self.lexer.look()['line']
+        col = self.lexer.look()['col']
+        type='return'
+        self.keyword()
+        if self.lexer.look()['token']=='term':
+            valeur =self.expression()
+        self.process() #;
+        return {'line':line,'col':col,'type':type,'valeur':valeur}
 
     def expression(self):
         """
@@ -118,12 +214,14 @@ class Parser:
         """
         return 'Todo'
 
-    def term(self):
+    def term(self): ####################################################
         """
         term : integerConstant|stringConstant|keywordConstant
                 |varName|varName '[' expression ']'|subroutineCall
                 | '(' expression ')' | unaryOp term
         """
+        line = self.lexer.look()['line']
+        col = self.lexer.look()['col']
         return 'Todo'
 
     def subroutineCall(self):
