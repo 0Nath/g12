@@ -18,7 +18,7 @@ class ParserXML:
         self.process() #{
         while self.lexer.look()['token'] in ('static','field'):
             self.classVarDec()
-        while self.lexer.look() != '}':
+        while self.lexer.look()['token'] != '}':
             self.subroutineDec()
         self.process() #}
         self.xml.write("</class>\n")
@@ -29,7 +29,7 @@ class ParserXML:
         self.process(self.lexer.look()['token'])
         self.type()
         self.varName()
-        while self.lexer.look() == ',':
+        while self.lexer.look()['token'] == ',':
             self.process() #,
             self.varName()
         self.process() #;
@@ -46,7 +46,7 @@ class ParserXML:
         #subroutineName '(' parameterList ')' subroutineBody
         self.xml.write("<subroutineDec>\n")
         self.process() #constructor|function|method
-        if self.lexer.look() == 'void':
+        if self.lexer.look()['token'] == 'void':
             self.process() #void
         else:
             self.type()
@@ -62,10 +62,10 @@ class ParserXML:
         parameterList: ((type varName) (',' type varName)*)?
         """
         self.xml.write("<parameterList>\n")
-        if self.look()['type']=='type':
+        if self.lexer.look()['type']=='type':
             self.type()
             self.varName()
-        while self.look()['token']==',':
+        while self.lexer.look()['token']==',':
             self.process() #,
             self.type()
             self.varName()
@@ -90,7 +90,7 @@ class ParserXML:
         self.process(self.lexer.look()['token'])
         self.type()
         self.varName()
-        while self.lexer.look() == ',':
+        while self.lexer.look()['token'] == ',':
             self.process() #,
             self.varName()
         self.process() #;
@@ -125,7 +125,7 @@ class ParserXML:
         statements : statements*
         """
         self.xml.write("<statements>\n")
-        while self.lexer.look() in (letStatements,ifStatement,whileStatement,doStatement,returnStatement):
+        while self.lexer.look()['token'] in ('letStatements','ifStatement','whileStatement','doStatement','returnStatement'):
             self.statement()
         self.xml.write("</statements>\n")
 
@@ -140,9 +140,9 @@ class ParserXML:
             case 'if':
                 self.ifStatement()
             case 'while':
-                self.whileStatement
+                self.whileStatement()
             case 'do':
-                self.doStatement
+                self.doStatement()
             case 'return':
                 self.returnStatement()
         self.xml.write("</statement>\n")
@@ -201,7 +201,7 @@ class ParserXML:
         doStatement : 'do' subroutineCall ';'
         """
         self.xml.write("<doStatement>\n")
-        self.keyword() #########################################
+        self.keyword()
         self.subroutineCall()
         self.process() #;
         self.xml.write("</doStatement>\n")
@@ -211,19 +211,21 @@ class ParserXML:
         returnStatement : 'return' expression? ';'
         """
         self.xml.write("<returnStatement>\n")
-        self.keyword() #########################################
-        if self.lexer.look()==term: ############################
-            self.expression
+        self.keyword()
+        if self.lexer.look()['token']=='term':
+            self.expression()
         self.process() #;
         self.xml.write("</returnStatement>\n")
-#######################################################################################################""
+
     def expression(self):
         """
         expression : term (op term)*
         """
         self.xml.write("<expression>\n")
         self.term()
-        while self.lexer.next()==
+        while self.lexer.next()['token']=="op":
+            self.op()
+            self.term()
         self.xml.write("</expression>\n")
 
     def term(self):
