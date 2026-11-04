@@ -94,7 +94,7 @@ class Generator:
         print(f"SyntaxError: {message}")
         exit()
 
-
+ 
 if __name__ == '__main__':
     file = sys.argv[1]
     print('-----debut')
