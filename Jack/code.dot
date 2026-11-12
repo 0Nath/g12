@@ -1,0 +1,332 @@
+
+        graph mygraph {
+        n0 [shape=point] ;
+        
+        n1 [shape="invhouse",label="class"];
+        n0 -- n1 [label=""];
+        
+        n2 [shape="invhouse",label="identifier"];
+        n1 -- n2 [label="name"];
+        
+        n3 [label="Main"];
+        n2 -- n3[label="token"]
+        
+        n4 [shape="point",label=""];
+        n1 -- n4 [label="vardec"];
+        
+        n5 [shape="point",label=""];
+        n1 -- n5 [label="subroutine"];
+        
+        n6 [shape="invhouse",label="{'line': 2, 'col': 4, 'type': 'keyword', 'token': 'function'}"];
+        n5 -- n6 [label=""];
+        
+        n7 [shape="invhouse",label="keyword"];
+        n6 -- n7 [label="return"];
+        
+        n8 [label="void"];
+        n7 -- n8[label="token"]
+        
+        n9 [label="Todo"];
+        n6 -- n9[label="name"]
+        
+        n10 [shape="invhouse",label="{'line': 2, 'col': 23, 'type': 'symbol', 'token': ')'}"];
+        n5 -- n10 [label=""];
+        
+        n11 [shape="invhouse",label="symbol"];
+        n10 -- n11 [label="return"];
+        
+        n12 [label="{"];
+        n11 -- n12[label="token"]
+        
+        n13 [label="Todo"];
+        n10 -- n13[label="name"]
+        
+        n14 [shape="invhouse",label="{'line': 3, 'col': 17, 'type': 'identifier', 'token': 'a'}"];
+        n5 -- n14 [label=""];
+        
+        n15 [shape="invhouse",label="symbol"];
+        n14 -- n15 [label="return"];
+        
+        n16 [label=";"];
+        n15 -- n16[label="token"]
+        
+        n17 [label="Todo"];
+        n14 -- n17[label="name"]
+        
+        n18 [shape="invhouse",label="{'line': 4, 'col': 15, 'type': 'identifier', 'token': 'length'}"];
+        n5 -- n18 [label=""];
+        
+        n19 [shape="invhouse",label="symbol"];
+        n18 -- n19 [label="return"];
+        
+        n20 [label=";"];
+        n19 -- n20[label="token"]
+        
+        n21 [label="Todo"];
+        n18 -- n21[label="name"]
+        
+        n22 [shape="invhouse",label="{'line': 5, 'col': 15, 'type': 'identifier', 'token': 'i'}"];
+        n5 -- n22 [label=""];
+        
+        n23 [shape="invhouse",label="symbol"];
+        n22 -- n23 [label="return"];
+        
+        n24 [label=","];
+        n23 -- n24[label="token"]
+        
+        n25 [label="Todo"];
+        n22 -- n25[label="name"]
+        
+        n26 [shape="invhouse",label="{'line': 7, 'col': 7, 'type': 'keyword', 'token': 'let'}"];
+        n5 -- n26 [label=""];
+        
+        n27 [shape="invhouse",label="identifier"];
+        n26 -- n27 [label="return"];
+        
+        n28 [label="length"];
+        n27 -- n28[label="token"]
+        
+        n29 [label="Todo"];
+        n26 -- n29[label="name"]
+        
+        n30 [shape="invhouse",label="{'line': 7, 'col': 28, 'type': 'symbol', 'token': '.'}"];
+        n5 -- n30 [label=""];
+        
+        n31 [shape="invhouse",label="identifier"];
+        n30 -- n31 [label="return"];
+        
+        n32 [label="readInt"];
+        n31 -- n32[label="token"]
+        
+        n33 [label="Todo"];
+        n30 -- n33[label="name"]
+        
+        n34 [shape="invhouse",label="{'line': 7, 'col': 57, 'type': 'symbol', 'token': ')'}"];
+        n5 -- n34 [label=""];
+        
+        n35 [shape="invhouse",label="symbol"];
+        n34 -- n35 [label="return"];
+        
+        n36 [label=";"];
+        n35 -- n36[label="token"]
+        
+        n37 [label="Todo"];
+        n34 -- n37[label="name"]
+        
+        n38 [shape="invhouse",label="{'line': 8, 'col': 13, 'type': 'symbol', 'token': '='}"];
+        n5 -- n38 [label=""];
+        
+        n39 [shape="invhouse",label="identifier"];
+        n38 -- n39 [label="return"];
+        
+        n40 [label="Array"];
+        n39 -- n40[label="token"]
+        
+        n41 [label="Todo"];
+        n38 -- n41[label="name"]
+        
+        n42 [shape="invhouse",label="{'line': 8, 'col': 24, 'type': 'symbol', 'token': '('}"];
+        n5 -- n42 [label=""];
+        
+        n43 [shape="invhouse",label="identifier"];
+        n42 -- n43 [label="return"];
+        
+        n44 [label="length"];
+        n43 -- n44[label="token"]
+        
+        n45 [label="Todo"];
+        n42 -- n45[label="name"]
+        
+        n46 [shape="invhouse",label="{'line': 10, 'col': 7, 'type': 'keyword', 'token': 'let'}"];
+        n5 -- n46 [label=""];
+        
+        n47 [shape="invhouse",label="identifier"];
+        n46 -- n47 [label="return"];
+        
+        n48 [label="i"];
+        n47 -- n48[label="token"]
+        
+        n49 [label="Todo"];
+        n46 -- n49[label="name"]
+        
+        n50 [shape="invhouse",label="{'line': 10, 'col': 16, 'type': 'symbol', 'token': ';'}"];
+        n5 -- n50 [label=""];
+        
+        n51 [shape="invhouse",label="keyword"];
+        n50 -- n51 [label="return"];
+        
+        n52 [label="while"];
+        n51 -- n52[label="token"]
+        
+        n53 [label="Todo"];
+        n50 -- n53[label="name"]
+        
+        n54 [shape="invhouse",label="{'line': 11, 'col': 16, 'type': 'symbol', 'token': '<'}"];
+        n5 -- n54 [label=""];
+        
+        n55 [shape="invhouse",label="identifier"];
+        n54 -- n55 [label="return"];
+        
+        n56 [label="length"];
+        n55 -- n56[label="token"]
+        
+        n57 [label="Todo"];
+        n54 -- n57[label="name"]
+        
+        n58 [shape="invhouse",label="{'line': 12, 'col': 10, 'type': 'keyword', 'token': 'let'}"];
+        n5 -- n58 [label=""];
+        
+        n59 [shape="invhouse",label="identifier"];
+        n58 -- n59 [label="return"];
+        
+        n60 [label="a"];
+        n59 -- n60[label="token"]
+        
+        n61 [label="Todo"];
+        n58 -- n61[label="name"]
+        
+        n62 [shape="invhouse",label="{'line': 12, 'col': 17, 'type': 'symbol', 'token': ']'}"];
+        n5 -- n62 [label=""];
+        
+        n63 [shape="invhouse",label="symbol"];
+        n62 -- n63 [label="return"];
+        
+        n64 [label="="];
+        n63 -- n64[label="token"]
+        
+        n65 [label="Todo"];
+        n62 -- n65[label="name"]
+        
+        n66 [shape="invhouse",label="{'line': 12, 'col': 30, 'type': 'identifier', 'token': 'readInt'}"];
+        n5 -- n66 [label=""];
+        
+        n67 [shape="invhouse",label="symbol"];
+        n66 -- n67 [label="return"];
+        
+        n68 [label="("];
+        n67 -- n68[label="token"]
+        
+        n69 [label="Todo"];
+        n66 -- n69[label="name"]
+        
+        n70 [shape="invhouse",label="{'line': 12, 'col': 57, 'type': 'symbol', 'token': ';'}"];
+        n5 -- n70 [label=""];
+        
+        n71 [shape="invhouse",label="keyword"];
+        n70 -- n71 [label="return"];
+        
+        n72 [label="let"];
+        n71 -- n72[label="token"]
+        
+        n73 [label="Todo"];
+        n70 -- n73[label="name"]
+        
+        n74 [shape="invhouse",label="{'line': 13, 'col': 20, 'type': 'identifier', 'token': 'sum'}"];
+        n5 -- n74 [label=""];
+        
+        n75 [shape="invhouse",label="symbol"];
+        n74 -- n75 [label="return"];
+        
+        n76 [label="+"];
+        n75 -- n76[label="token"]
+        
+        n77 [label="Todo"];
+        n74 -- n77[label="name"]
+        
+        n78 [shape="invhouse",label="{'line': 13, 'col': 28, 'type': 'identifier', 'token': 'i'}"];
+        n5 -- n78 [label=""];
+        
+        n79 [shape="invhouse",label="symbol"];
+        n78 -- n79 [label="return"];
+        
+        n80 [label="]"];
+        n79 -- n80[label="token"]
+        
+        n81 [label="Todo"];
+        n78 -- n81[label="name"]
+        
+        n82 [shape="invhouse",label="{'line': 14, 'col': 14, 'type': 'identifier', 'token': 'i'}"];
+        n5 -- n82 [label=""];
+        
+        n83 [shape="invhouse",label="symbol"];
+        n82 -- n83 [label="return"];
+        
+        n84 [label="="];
+        n83 -- n84[label="token"]
+        
+        n85 [label="Todo"];
+        n82 -- n85[label="name"]
+        
+        n86 [shape="invhouse",label="{'line': 14, 'col': 22, 'type': 'IntegerConstant', 'token': '1'}"];
+        n5 -- n86 [label=""];
+        
+        n87 [shape="invhouse",label="symbol"];
+        n86 -- n87 [label="return"];
+        
+        n88 [label=";"];
+        n87 -- n88[label="token"]
+        
+        n89 [label="Todo"];
+        n86 -- n89[label="name"]
+        
+        n90 [shape="invhouse",label="{'line': 17, 'col': 10, 'type': 'identifier', 'token': 'Output'}"];
+        n5 -- n90 [label=""];
+        
+        n91 [shape="invhouse",label="symbol"];
+        n90 -- n91 [label="return"];
+        
+        n92 [label="."];
+        n91 -- n92[label="token"]
+        
+        n93 [label="Todo"];
+        n90 -- n93[label="name"]
+        
+        n94 [shape="invhouse",label="{'line': 17, 'col': 29, 'type': 'StringConstant', 'token': '"The average is "'}"];
+        n5 -- n94 [label=""];
+        
+        n95 [shape="invhouse",label="symbol"];
+        n94 -- n95 [label="return"];
+        
+        n96 [label=")"];
+        n95 -- n96[label="token"]
+        
+        n97 [label="Todo"];
+        n94 -- n97[label="name"]
+        
+        n98 [shape="invhouse",label="{'line': 18, 'col': 10, 'type': 'identifier', 'token': 'Output'}"];
+        n5 -- n98 [label=""];
+        
+        n99 [shape="invhouse",label="symbol"];
+        n98 -- n99 [label="return"];
+        
+        n100 [label="."];
+        n99 -- n100[label="token"]
+        
+        n101 [label="Todo"];
+        n98 -- n101[label="name"]
+        
+        n102 [shape="invhouse",label="{'line': 18, 'col': 26, 'type': 'identifier', 'token': 'sum'}"];
+        n5 -- n102 [label=""];
+        
+        n103 [shape="invhouse",label="symbol"];
+        n102 -- n103 [label="return"];
+        
+        n104 [label="/"];
+        n103 -- n104[label="token"]
+        
+        n105 [label="Todo"];
+        n102 -- n105[label="name"]
+        
+        n106 [shape="invhouse",label="{'line': 18, 'col': 39, 'type': 'symbol', 'token': ';'}"];
+        n5 -- n106 [label=""];
+        
+        n107 [shape="invhouse",label="keyword"];
+        n106 -- n107 [label="return"];
+        
+        n108 [label="return"];
+        n107 -- n108[label="token"]
+        
+        n109 [label="Todo"];
+        n106 -- n109[label="name"]
+        }
+        

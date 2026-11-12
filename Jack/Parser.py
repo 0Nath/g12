@@ -30,7 +30,7 @@ class Parser:
         print("aaa")
         return {'line' : line, 'col' : col,'name':name, 'type':'class', 'vardec':vardec,'subroutine':subroutine}
 
-    def classVarDec(self):
+    def classVarDec(self)-> list: 
         """
         classVarDec: ('static'| 'field') type varName (',' varName)* ';'
         """
@@ -58,7 +58,7 @@ class Parser:
         return self.process()
 
 
-    def subroutineDec(self):
+    def subroutineDec(self)-> list:
         """
         subroutineDec: ('constructor'| 'function'|'method') ('void'|type)
         subroutineName '(' parameterList ')' subroutineBody
@@ -67,16 +67,18 @@ class Parser:
         col = self.lexer.look()['col']
         if not (self.lexer.look()["token"] in ('constructor', 'function','method')):
             #raise(Exception("Pas de type de fonction"))
-            passs
+            pass
 
-        wordtype = self.process()
-        wordtype = self.type()
+
+
+        functiontype = self.process()
+        returntype = self.type()
         name = self.subroutineName()
         self.process('(') 
         self.parameterList() #########################################################
         self.process(')') 
         instructions = self.subroutineBody()
-        return {'type':wordtype,'return':returned,'name':name} ###########################
+        return {'type':functiontype,'return':returntype,'name':name} ###########################
 
     def parameterList(self):
         """
