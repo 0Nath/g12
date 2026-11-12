@@ -17,7 +17,7 @@ class Lexer:
         # No comment
         t = self.reader.next()
         if self.reader.hasNext():
-            t = self.reader.next()
+            t = self.reader.look()
         else:
             return None
         match t['char']:

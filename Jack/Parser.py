@@ -15,9 +15,9 @@ class Parser:
         """
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        type = 'class'
         self.process('class')
         name = self.className()
+        
         self.process('{') 
         vardec=[]
         subroutine=[]
@@ -27,7 +27,8 @@ class Parser:
         while self.lexer.look()['token'] != '}':
             subroutine.append(self.subroutineDec())
         self.process('}') 
-        return {'line' : line, 'col' : col,'name':name,'vardec':vardec,'subroutine':subroutine}
+        print("aaa")
+        return {'line' : line, 'col' : col,'name':name, 'type':'class', 'vardec':vardec,'subroutine':subroutine}
 
     def classVarDec(self):
         """
@@ -53,7 +54,8 @@ class Parser:
         """
         type: 'int'|'char'|'boolean'|className
         """
-        return 'Todo'
+        
+        return self.process()
 
 
     def subroutineDec(self):
@@ -63,17 +65,18 @@ class Parser:
         """
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        type = self.process(self.lexer.look()['token'])['token']
-        if self.lexer.look()['token'] == 'void':
-            returned = self.process('void')['token'] 
-        else:
-            returned = self.type()
+        if not (self.lexer.look()["token"] in ('constructor', 'function','method')):
+            #raise(Exception("Pas de type de fonction"))
+            passs
+
+        wordtype = self.process()
+        wordtype = self.type()
         name = self.subroutineName()
         self.process('(') 
         self.parameterList() #########################################################
         self.process(')') 
         instructions = self.subroutineBody()
-        return {'type':type,'return':returned,'name':name} ###########################
+        return {'type':wordtype,'return':returned,'name':name} ###########################
 
     def parameterList(self):
         """
@@ -96,7 +99,9 @@ class Parser:
         """
         className: identifier
         """
-        return 'Todo'
+        name = self.lexer.look()
+        self.process()
+        return name
 
     def subroutineName(self):
         """
@@ -255,9 +260,9 @@ class Parser:
         KeyWordConstant : 'true'|'false'|'null'|'this'
         """
 
-    def process(self, str):
+    def process(self, stri = ""):
         token = self.lexer.next()
-        if (token is not None and token['token'] == str):
+        if (token is not None and (token['token'] == stri or stri == "")):
             return token
         else:
             self.error(token)
@@ -266,8 +271,9 @@ class Parser:
         if token is None:
             print("Syntax error: end of file")
         else:
+            #raise(Exception(f"SyntaxError (line={token['line']}, col={token['col']}): {token['token']}"))
             print(f"SyntaxError (line={token['line']}, col={token['col']}): {token['token']}")
-        exit()
+        #exit()
 
 
 if __name__ == "__main__":
@@ -275,6 +281,7 @@ if __name__ == "__main__":
     print('-----debut')
     parser = Parser(file)
     arbre = parser.jackclass()
+    print(arbre)
     todot = todot.Todot(file)
     todot.todot(arbre)
     print('-----fin')
