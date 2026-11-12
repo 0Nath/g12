@@ -14,26 +14,24 @@ class Lexer:
         self.tokens = [self._read(),self._read()]
 
     def _comment(self):
-        # No comment
-        t = self.reader.next()
-        if self.reader.hasNext():
-            t = self.reader.look()
-        else:
+        self.reader.next()
+        t = self.reader.look()
+        if t is None:
+            return '/'
+        if t['char'] == '/':
+            while self.reader.hasNext() and self.reader.look()['char'] != '\n':
+                self.reader.next()
             return None
-        match t['char']:
-            case '/':
-                while t is not None and t['char'] != '\n':
-                    t = self.reader.next()
-                return None
-            case '*':
-                while True:
-                    while t is not None and t['char'] != '*':
-                        t = self.reader.next()
-                    t = self.reader.next()
-                    if t is None or t['char'] == '/':
-                        return
-            case _:
-                return '/'
+        if t['char'] == '*':
+            self.reader.next()
+            previous = ''
+            while self.reader.hasNext():
+                char = self.reader.next()['char']
+                if previous == '*' and char == '/':
+                    return None
+                previous = char
+            raise SyntaxError(f'Unterminated comment at line {self.line}, column {self.col}')
+        return '/'
 
     def _skip(self):
         # No comment

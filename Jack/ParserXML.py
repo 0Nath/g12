@@ -84,7 +84,7 @@ class ParserXML:
         self.process("{")
         while self.lexer.look()['token'] == 'var':
             self.varDec()
-        self.statement()
+        self.statements()
         self.process("}")
         self.xml.write("</subroutineBody>\n")
 
@@ -257,7 +257,7 @@ class ParserXML:
             self.varName()
             self.process('[')
             self.expression()
-            self.process[']']
+            self.process(']')
         elif self.lexer.look2()['token'] in ('(','.'):
             self.subroutineCall()
         else:
@@ -333,6 +333,7 @@ class ParserXML:
             print("Syntax error: end of file")
         else:
             print(f"SyntaxError (line={token['line']}, col={token['col']}): {token['token']}")
+            raise(Exception())
         exit()
 
 

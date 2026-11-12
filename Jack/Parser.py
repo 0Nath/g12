@@ -22,12 +22,11 @@ class Parser:
         vardec=[]
         subroutine=[]
         while self.lexer.look()['token'] in ('static','field'):
-            vardec.extends(self.classVarDec())
+            vardec.append(*self.classVarDec())
             
         while self.lexer.look()['token'] != '}':
             subroutine.append(self.subroutineDec())
         self.process('}') 
-        print("aaa")
         return {'line' : line, 'col' : col,'name':name, 'type':'class', 'vardec':vardec,'subroutine':subroutine}
 
     def classVarDec(self)-> list: 
@@ -40,7 +39,7 @@ class Parser:
         kind = self.process(self.lexer.look()['token'])
         if kind =='field':
             kind = 'this'
-        type = self.type()
+        wordtype = self.type()
         varname = self.varName()
         var.append({'line':line,'col':col,'name':varname,'kind':kind,'type':type})
         while self.lexer.look() == ',':
@@ -54,7 +53,6 @@ class Parser:
         """
         type: 'int'|'char'|'boolean'|className
         """
-        
         return self.process()
 
 
@@ -75,53 +73,79 @@ class Parser:
         returntype = self.type()
         name = self.subroutineName()
         self.process('(') 
-        self.parameterList() #########################################################
+        parameters = self.parameterList() 
         self.process(')') 
         instructions = self.subroutineBody()
-        return {'type':functiontype,'return':returntype,'name':name} ###########################
+        return {'type':functiontype,'return':returntype,'name':name, 'parameters': parameters}
 
     def parameterList(self):
         """
         parameterList: ((type varName) (',' type varName)*)?
         """
-        return 'Todo'
+        var = []
+        if self.lexer.look()['token']!=')':
+
+            var.append(
+                {'type':self.type(),'name': self.varName()}
+            )
+            while self.lexer.look()['token']==',':
+                self.process(",")
+                var.append(
+                {'type':self.type(),'name': self.varName()}
+                )
+        return var
 
     def subroutineBody(self):
         """
         subroutineBody: '{' varDec* statements '}'
         """
-        return 'Todo'
+        var = []
+        self.process("{")
+        while self.lexer.look()['token'] == 'var':
+            var.append(self.varDec())# var
+        statements = self.statements()#while, if, let etc
+        self.process("}")
+        
+        return {'variables': var, 'statements': statements}
 
     def varDec(self):
         """
         varDec: 'var' type varName (',' varName)* ';'
         """
+        self.process() # "var" donc on s'en fiche 
+        var = {'type': self.type(), 'names': [self.varName()]}
+
+        while self.lexer.look()['token'] == ',':
+            self.process(",")
+            var['names'] += self.varName()
+        self.process(";")
+        return var
 
     def className(self):
         """
         className: identifier
         """
-        name = self.lexer.look()
-        self.process()
-        return name
+
+        return self.process()
 
     def subroutineName(self):
-        """
-        subroutineName: identifier
-        """
-        return 'Todo'
+
+        return self.process()
 
     def varName(self):
         """
         varName: identifier
         """
-        return 'Todo'
+        return self.process()
 
     def statements(self):
         """
         statements : statements*
         """
-        return 'Todo'
+        s = []
+        while self.lexer.look()['token'] in ('let', 'if', 'while', 'do', 'return'):
+            s.append(self.statement())
+        return s
 
     def statement(self):
         """
@@ -146,9 +170,11 @@ class Parser:
         """
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        type='let'
-        self.keyword() ########################################
-        name=self.varName()
+
+        statementtype = self.process("let")
+        name = self.varName()
+
+        ind_expression = None
         if self.lexer.next()=='[':
             self.process('[') 
             ind_expression=self.expression()
@@ -156,7 +182,7 @@ class Parser:
         self.process('=') 
         val_expression=self.expression()
         self.process(';') 
-        return {'line':line,'col':col,'type':type,'variable':name,'indice':ind_expression,'valeur':val_expression}
+        return {'line': line, 'col': col, 'type': statementtype, 'variable': name, 'indice': ind_expression, 'valeur': val_expression}
 
     def ifStatement(self):
         """
@@ -164,20 +190,23 @@ class Parser:
         """
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        type='if'
-        self.keyword() #########################################
+
+        statementtype = self.process("if")
+
         self.process('(') 
-        expression =self.expression()
+        expression = self.expression()
         self.process(')') 
         self.process('{') 
-        true = self.statements()
+        statements = self.statements()
         self.process('}')
+        elsestatements = None
         if self.lexer.next()=='else':
-            self.keyword() #####################################
+            self.process("else")
             self.process('{') 
-            false = self.statements()
+            elsestatements = self.statements()
             self.process('}')
-        return {'line':line,'col':col,'type':type,'condition':expression,'true':true,'false':false}
+        
+        return {'line':line,'col':col,'type':statementtype,'condition':expression,'ifcontent':statements,'elsecontent':elsestatements}
 
     def whileStatement(self):
         """
@@ -185,22 +214,24 @@ class Parser:
         """
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        type='while'
-        self.keyword() #########################################
+        wordtype = self.process("while")
         self.process('(') 
         condition = self.expression()
         self.process(')') 
         self.process('{')
-        instructions=self.statements()
+        statements=self.statements()
         self.process('}')
-        return {'line':line,'col':col,'type':type,'condition':condition,'instructions':instructions}
+        return {'line':line,'col':col,'type':wordtype,'condition':condition,'statements':statements}
 
-    def doStatement(self): ###################################################
+    def doStatement(self):
         """
         doStatement : 'do' subroutineCall ';'
         """
+        self.process("do")
+        sub = self.subroutineCall()
+        self.process(";")
 
-        return 'Todo'
+        return {'type': 'do', 'subroutine': sub}
 
     def returnStatement(self):
         """
@@ -208,18 +239,23 @@ class Parser:
         """
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        type='return'
-        self.keyword()
-        if self.lexer.look()['token']=='term':
-            valeur =self.expression()
-        self.process() #;
-        return {'line':line,'col':col,'type':type,'valeur':valeur}
+        wordtype=self.process("return")
+        if self.lexer.look()['token']!=';':
+            valeur = self.expression()
+        self.process(";")
+        return {'line':line,'col':col,'type':wordtype,'valeur':valeur}
 
-    def expression(self):
+    def expression(self) -> list:
         """
         expression : term (op term)*
         """
-        return 'Todo'
+        expression = []
+        expression.append(self.term())
+        while self.lexer.look()['token'] in ('+', '-', '*', '/', '&', '|', '<', '>', '='):
+            expression += [
+                self.op(),
+                self.term()]
+        return expression
 
     def term(self): ####################################################
         """
@@ -277,13 +313,30 @@ class Parser:
             print(f"SyntaxError (line={token['line']}, col={token['col']}): {token['token']}")
         #exit()
 
+def printarbre(arbre,depth = 0):
+    if type(arbre) == dict:
+        for key,item in arbre.items():
+            print(f"{"\t" * depth}{key}:"+"{")
+            printarbre(item,depth+1)
+            print("\t" * depth+"}")
+        return
+    elif type(arbre) == list:
+
+        for branche in arbre:
+            for key,item in branche.items():
+                print(f"{"\t" * depth}{key}:"+"{")
+                printarbre(item,depth+1)
+                print("\t" * depth+ "}")
+        return
+    print("\t" * depth,arbre)
+
 
 if __name__ == "__main__":
     file = sys.argv[1]
     print('-----debut')
     parser = Parser(file)
     arbre = parser.jackclass()
-    print(arbre)
+    printarbre(arbre)
     todot = todot.Todot(file)
     todot.todot(arbre)
     print('-----fin')
