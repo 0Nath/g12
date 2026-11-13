@@ -36,7 +36,9 @@ class Parser:
         var = []
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        kind = self.process(self.lexer.look()['token'])
+        token = self.process()
+        kind = token['type']
+        t = token['token']
         if kind =='field':
             kind = 'this'
         wordtype = self.type()
@@ -45,7 +47,7 @@ class Parser:
         while self.lexer.look() == ',':
             self.process(',') 
             varname =self.varName()
-            var.append({'line':line,'col':col,'name':varname,'kind':kind,'type':type})
+            var.append({'line':line,'col':col,'name':varname, 'token': t, 'kind':kind,'type':type})
         self.process(';')
         return var
 
@@ -53,7 +55,7 @@ class Parser:
         """
         type: 'int'|'char'|'boolean'|className
         """
-        return self.process()
+        return self.process()['token']
 
 
     def subroutineDec(self)-> list:
@@ -68,15 +70,16 @@ class Parser:
             pass
 
 
-
-        functiontype = self.process()
+        token = self.process()
+        functiontype = token['type']
+        t = token['token']
         returntype = self.type()
         name = self.subroutineName()
         self.process('(') 
         parameters = self.parameterList() 
         self.process(')') 
         instructions = self.subroutineBody()
-        return {'type':functiontype,'return':returntype,'name':name, 'parameters': parameters}
+        return {'type': functiontype, 'return': returntype, 'name':name, 'token': t, 'parameters': parameters}
 
     def parameterList(self):
         """
@@ -126,17 +129,17 @@ class Parser:
         className: identifier
         """
 
-        return self.process()
+        return self.process()['token']
 
     def subroutineName(self):
 
-        return self.process()
+        return self.process()['token']
 
     def varName(self):
         """
         varName: identifier
         """
-        return self.process()
+        return self.process()['token']
 
     def statements(self):
         """
@@ -171,7 +174,9 @@ class Parser:
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
 
-        statementtype = self.process("let")
+        token = self.process("let")
+        statementtype = token['type']
+        t = token['token']
         name = self.varName()
 
         ind_expression = None
@@ -182,7 +187,7 @@ class Parser:
         self.process('=') 
         val_expression=self.expression()
         self.process(';') 
-        return {'line': line, 'col': col, 'type': statementtype, 'variable': name, 'indice': ind_expression, 'valeur': val_expression}
+        return {'line': line, 'col': col, 'type': statementtype, 'token': t, 'variable': name, 'indice': ind_expression, 'valeur': val_expression}
 
     def ifStatement(self):
         """
@@ -191,7 +196,10 @@ class Parser:
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
 
-        statementtype = self.process("if")
+
+        token = self.process("if")
+        statementtype = token['type']
+        t = token['token']
 
         self.process('(') 
         expression = self.expression()
@@ -206,7 +214,7 @@ class Parser:
             elsestatements = self.statements()
             self.process('}')
         
-        return {'line':line,'col':col,'type':statementtype,'condition':expression,'ifcontent':statements,'elsecontent':elsestatements}
+        return {'line':line,'col':col,'type':statementtype, 'token': t, 'condition':expression,'ifcontent':statements,'elsecontent':elsestatements}
 
     def whileStatement(self):
         """
@@ -214,14 +222,18 @@ class Parser:
         """
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        wordtype = self.process("while")
+
+        token = self.process("while")
+        wordtype = token['type']
+        t = token['token']
+
         self.process('(') 
         condition = self.expression()
         self.process(')') 
         self.process('{')
         statements=self.statements()
         self.process('}')
-        return {'line':line,'col':col,'type':wordtype,'condition':condition,'statements':statements}
+        return {'line':line,'col':col,'type':wordtype, 'token': t, 'condition':condition,'statements':statements}
 
     def doStatement(self):
         """
@@ -239,11 +251,16 @@ class Parser:
         """
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        wordtype=self.process("return")
+
+        token = self.process("return")
+        wordtype = token['type']
+        t = token['token']
+        
+        
         if self.lexer.look()['token']!=';':
             valeur = self.expression()
         self.process(";")
-        return {'line':line,'col':col,'type':wordtype,'valeur':valeur}
+        return {'line':line,'col':col,'type':wordtype, 'token': t, 'valeur':valeur}
 
     def expression(self) -> list:
         """
@@ -255,9 +272,9 @@ class Parser:
             expression += [
                 self.op(),
                 self.term()]
-        return expression
+        return {'type':'expression', 'content': expression}
 
-    def term(self): ####################################################
+    def term(self):
         """
         term : integerConstant|stringConstant|keywordConstant
                 |varName|varName '[' expression ']'|subroutineCall
@@ -265,7 +282,28 @@ class Parser:
         """
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
-        return 'Todo'
+
+        if token['type'] in ('IntegerConstant', 'StringConstant', 'KeywordConstant'):
+            token = self.process()
+        elif token['token'] in ('true','false','null','this'):
+            token = self.KeywordConstant()
+        elif token['token'] == '(':
+            self.process('(')
+            token = self.expression()
+            self.process(')')
+        elif token['token'] in ('-', '~'):
+            token = self.unaryOp() # J'ai deplacé le self.term() dans self.unaryop
+
+        elif self.lexer.look2()['token'] == '[':
+            varname = self.varName()
+            self.process('[')
+            token = { 'type': 'variable', 'name': varname, 'content': self.expression()}
+            self.process(']')
+        elif self.lexer.look2()['token'] in ('(','.'):
+            token = self.subroutineCall()
+        else:
+            token = self.varName()
+        return {'type':'term', 'term': token } #type = term parce que on a deja le type du term dans le token, je pense que c'est inutile de le mettre deux fois
 
     def subroutineCall(self):
         """
@@ -274,7 +312,17 @@ class Parser:
         Attention : l'analyse syntaxique ne peut pas distingué className et varName.
             Nous utiliserons la balise <classvarName> pour (className|varName)
         """
-        return 'Todo'
+        
+        
+        if self.lexer.look2()['token'] == '.':
+            name = self.process()
+            self.process(".")
+        sub = self.subroutineName()
+        self.process("(")
+        ex = self.expressionList()
+        self.process(")")
+
+        return {'type': "subroutinecall", 'subroutineCall': sub, 'classname':name['token'], 'expressionList': ex }
 
     def expressionList(self):
         """

@@ -322,6 +322,7 @@ class ParserXML:
 
     def process(self,name = None):
         token = self.lexer.next()
+        print(token)
         if (token is not None and (name is None or name == token['token'])):
 
             self.xml.write(f"<{token['type']}>{token['token']}</{token['type']}>\n")
