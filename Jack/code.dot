@@ -8,137 +8,137 @@
         n2 [shape="invhouse",label="identifier"];
         n1 -- n2 [label="name"];
         
-        n3 [label="Main"];
+        n3 [label="Point"];
         n2 -- n3[label="token"]
         
         n4 [shape="point",label=""];
         n1 -- n4 [label="vardec"];
         
-        n5 [shape="point",label=""];
-        n1 -- n5 [label="subroutine"];
+        n5 [shape="invhouse",label="{'line': 2, 'col': 12, 'type': 'keyword', 'token': 'int'}"];
+        n4 -- n5 [label=""];
         
-        n6 [shape="invhouse",label="keyword"];
-        n5 -- n6 [label=""];
+        n6 [shape="invhouse",label="identifier"];
+        n5 -- n6 [label="name"];
         
-        n7 [shape="invhouse",label="keyword"];
-        n6 -- n7 [label="return"];
+        n7 [label="count"];
+        n6 -- n7[label="token"]
         
-        n8 [label="void"];
-        n7 -- n8[label="token"]
+        n8 [label="static"];
+        n5 -- n8[label="token"]
         
-        n9 [shape="invhouse",label="identifier"];
-        n6 -- n9 [label="name"];
+        n9 [label="static"];
+        n5 -- n9[label="kind"]
         
-        n10 [label="main"];
-        n9 -- n10[label="token"]
+        n10 [shape="invhouse",label="{'line': 3, 'col': 11, 'type': 'keyword', 'token': 'int'}"];
+        n4 -- n10 [label=""];
         
-        n11 [label="function"];
-        n6 -- n11[label="token"]
+        n11 [shape="invhouse",label="identifier"];
+        n10 -- n11 [label="name"];
         
-        n12 [shape="point",label=""];
-        n6 -- n12 [label="parameters"];
+        n12 [label="x"];
+        n11 -- n12[label="token"]
         
-        n13 [shape="invhouse",label="dict"];
-        n6 -- n13 [label="instructions"];
+        n13 [label="field"];
+        n10 -- n13[label="token"]
         
-        n14 [shape="point",label=""];
-        n13 -- n14 [label="variables"];
+        n14 [label="this"];
+        n10 -- n14[label="kind"]
         
-        n15 [shape="invhouse",label="{'line': 3, 'col': 11, 'type': 'identifier', 'token': 'Array'}"];
-        n14 -- n15 [label=""];
+        n15 [shape="invhouse",label="{'line': 3, 'col': 11, 'type': 'keyword', 'token': 'int'}"];
+        n4 -- n15 [label=""];
         
-        n16 [shape="point",label=""];
-        n15 -- n16 [label="names"];
+        n16 [shape="invhouse",label="identifier"];
+        n15 -- n16 [label="name"];
         
-        n17 [shape="invhouse",label="identifier"];
-        n16 -- n17 [label=""];
+        n17 [label="y"];
+        n16 -- n17[label="token"]
         
-        n18 [label="a"];
-        n17 -- n18[label="token"]
+        n18 [label="field"];
+        n15 -- n18[label="token"]
         
-        n19 [shape="invhouse",label="{'line': 4, 'col': 11, 'type': 'keyword', 'token': 'int'}"];
-        n14 -- n19 [label=""];
+        n19 [label="this"];
+        n15 -- n19[label="kind"]
         
         n20 [shape="point",label=""];
-        n19 -- n20 [label="names"];
+        n1 -- n20 [label="subroutine"];
         
-        n21 [shape="invhouse",label="identifier"];
+        n21 [shape="invhouse",label="keyword"];
         n20 -- n21 [label=""];
         
-        n22 [label="length"];
-        n21 -- n22[label="token"]
+        n22 [shape="invhouse",label="keyword"];
+        n21 -- n22 [label="return"];
         
-        n23 [shape="invhouse",label="{'line': 5, 'col': 11, 'type': 'keyword', 'token': 'int'}"];
-        n14 -- n23 [label=""];
+        n23 [label="int"];
+        n22 -- n23[label="token"]
         
-        n24 [shape="point",label=""];
-        n23 -- n24 [label="names"];
+        n24 [shape="invhouse",label="identifier"];
+        n21 -- n24 [label="name"];
         
-        n25 [shape="invhouse",label="identifier"];
-        n24 -- n25 [label=""];
+        n25 [label="abs"];
+        n24 -- n25[label="token"]
         
-        n26 [label="i"];
-        n25 -- n26[label="token"]
+        n26 [label="method"];
+        n21 -- n26[label="token"]
         
-        n27 [label="line"];
-        n24 -- n27[label=""]
+        n27 [shape="point",label=""];
+        n21 -- n27 [label="parameters"];
         
-        n28 [label="col"];
-        n24 -- n28[label=""]
+        n28 [shape="invhouse",label="dict"];
+        n21 -- n28 [label="instructions"];
         
-        n29 [label="type"];
-        n24 -- n29[label=""]
+        n29 [shape="point",label=""];
+        n28 -- n29 [label="variables"];
         
-        n30 [label="token"];
-        n24 -- n30[label=""]
+        n30 [shape="point",label=""];
+        n28 -- n30 [label="statements"];
         
-        n31 [shape="point",label=""];
-        n13 -- n31 [label="statements"];
+        n31 [shape="invhouse",label="keyword"];
+        n30 -- n31 [label=""];
         
-        n32 [shape="invhouse",label="keyword"];
-        n31 -- n32 [label=""];
+        n32 [label="if"];
+        n31 -- n32[label="token"]
         
-        n33 [label="let"];
-        n32 -- n33[label="token"]
+        n33 [shape="invhouse",label="expression"];
+        n31 -- n33 [label="condition"];
         
-        n34 [shape="invhouse",label="identifier"];
-        n32 -- n34 [label="variable"];
+        n34 [shape="point",label=""];
+        n33 -- n34 [label="content"];
         
-        n35 [label="length"];
-        n34 -- n35[label="token"]
+        n35 [shape="invhouse",label="term"];
+        n34 -- n35 [label=""];
         
-        n36 [label="None"];
-        n32 -- n36[label="indice"]
+        n36 [shape="invhouse",label="identifier"];
+        n35 -- n36 [label="term"];
         
-        n37 [shape="invhouse",label="expression"];
-        n32 -- n37 [label="valeur"];
+        n37 [label="x"];
+        n36 -- n37[label="token"]
         
-        n38 [shape="point",label=""];
-        n37 -- n38 [label="content"];
+        n38 [shape="invhouse",label="symbol"];
+        n34 -- n38 [label=""];
         
-        n39 [shape="invhouse",label="term"];
-        n38 -- n39 [label=""];
+        n39 [label="<"];
+        n38 -- n39[label="token"]
         
-        n40 [shape="invhouse",label="subroutinecall"];
-        n39 -- n40 [label="term"];
+        n40 [shape="invhouse",label="term"];
+        n34 -- n40 [label=""];
         
-        n41 [shape="invhouse",label="identifier"];
-        n40 -- n41 [label="subroutineCall"];
+        n41 [shape="invhouse",label="IntegerConstant"];
+        n40 -- n41 [label="term"];
         
-        n42 [label="readInt"];
+        n42 [label="0"];
         n41 -- n42[label="token"]
         
-        n43 [label="Keyboard"];
-        n40 -- n43[label="classname"]
+        n43 [shape="point",label=""];
+        n31 -- n43 [label="ifcontent"];
         
-        n44 [shape="invhouse",label="expressionlist"];
-        n40 -- n44 [label="expressionList"];
+        n44 [shape="invhouse",label="keyword"];
+        n43 -- n44 [label=""];
         
-        n45 [shape="point",label=""];
-        n44 -- n45 [label="content"];
+        n45 [label="return"];
+        n44 -- n45[label="token"]
         
         n46 [shape="invhouse",label="expression"];
-        n45 -- n46 [label=""];
+        n44 -- n46 [label="valeur"];
         
         n47 [shape="point",label=""];
         n46 -- n47 [label="content"];
@@ -146,409 +146,106 @@
         n48 [shape="invhouse",label="term"];
         n47 -- n48 [label=""];
         
-        n49 [shape="invhouse",label="StringConstant"];
+        n49 [shape="invhouse",label="unaryop"];
         n48 -- n49 [label="term"];
         
-        n50 [label="How many numbers? "];
-        n49 -- n50[label="token"]
+        n50 [shape="invhouse",label="symbol"];
+        n49 -- n50 [label="op"];
         
-        n51 [shape="invhouse",label="keyword"];
-        n31 -- n51 [label=""];
+        n51 [label="-"];
+        n50 -- n51[label="token"]
         
-        n52 [label="let"];
-        n51 -- n52[label="token"]
+        n52 [shape="invhouse",label="term"];
+        n49 -- n52 [label="term"];
         
         n53 [shape="invhouse",label="identifier"];
-        n51 -- n53 [label="variable"];
+        n52 -- n53 [label="term"];
         
-        n54 [label="a"];
+        n54 [label="x"];
         n53 -- n54[label="token"]
         
-        n55 [label="None"];
-        n51 -- n55[label="indice"]
+        n55 [shape="point",label=""];
+        n31 -- n55 [label="elsecontent"];
         
-        n56 [shape="invhouse",label="expression"];
-        n51 -- n56 [label="valeur"];
+        n56 [shape="invhouse",label="keyword"];
+        n55 -- n56 [label=""];
         
-        n57 [shape="point",label=""];
-        n56 -- n57 [label="content"];
+        n57 [label="return"];
+        n56 -- n57[label="token"]
         
-        n58 [shape="invhouse",label="term"];
-        n57 -- n58 [label=""];
+        n58 [shape="invhouse",label="expression"];
+        n56 -- n58 [label="valeur"];
         
-        n59 [shape="invhouse",label="subroutinecall"];
-        n58 -- n59 [label="term"];
+        n59 [shape="point",label=""];
+        n58 -- n59 [label="content"];
         
-        n60 [shape="invhouse",label="identifier"];
-        n59 -- n60 [label="subroutineCall"];
+        n60 [shape="invhouse",label="term"];
+        n59 -- n60 [label=""];
         
-        n61 [label="new"];
-        n60 -- n61[label="token"]
+        n61 [shape="invhouse",label="identifier"];
+        n60 -- n61 [label="term"];
         
-        n62 [label="Array"];
-        n59 -- n62[label="classname"]
+        n62 [label="x"];
+        n61 -- n62[label="token"]
         
-        n63 [shape="invhouse",label="expressionlist"];
-        n59 -- n63 [label="expressionList"];
+        n63 [shape="invhouse",label="keyword"];
+        n20 -- n63 [label=""];
         
-        n64 [shape="point",label=""];
-        n63 -- n64 [label="content"];
+        n64 [shape="invhouse",label="keyword"];
+        n63 -- n64 [label="return"];
         
-        n65 [shape="invhouse",label="expression"];
-        n64 -- n65 [label=""];
+        n65 [label="void"];
+        n64 -- n65[label="token"]
         
-        n66 [shape="point",label=""];
-        n65 -- n66 [label="content"];
+        n66 [shape="invhouse",label="identifier"];
+        n63 -- n66 [label="name"];
         
-        n67 [shape="invhouse",label="term"];
-        n66 -- n67 [label=""];
+        n67 [label="run"];
+        n66 -- n67[label="token"]
         
-        n68 [shape="invhouse",label="identifier"];
-        n67 -- n68 [label="term"];
+        n68 [label="method"];
+        n63 -- n68[label="token"]
         
-        n69 [label="length"];
-        n68 -- n69[label="token"]
+        n69 [shape="point",label=""];
+        n63 -- n69 [label="parameters"];
         
-        n70 [shape="invhouse",label="keyword"];
-        n31 -- n70 [label=""];
+        n70 [shape="invhouse",label="dict"];
+        n63 -- n70 [label="instructions"];
         
-        n71 [label="let"];
-        n70 -- n71[label="token"]
+        n71 [shape="point",label=""];
+        n70 -- n71 [label="variables"];
         
-        n72 [shape="invhouse",label="identifier"];
-        n70 -- n72 [label="variable"];
+        n72 [shape="point",label=""];
+        n70 -- n72 [label="statements"];
         
-        n73 [label="i"];
-        n72 -- n73[label="token"]
+        n73 [shape="invhouse",label="do"];
+        n72 -- n73 [label=""];
         
-        n74 [label="None"];
-        n70 -- n74[label="indice"]
+        n74 [shape="invhouse",label="subroutinecall"];
+        n73 -- n74 [label="subroutine"];
         
-        n75 [shape="invhouse",label="expression"];
-        n70 -- n75 [label="valeur"];
+        n75 [shape="invhouse",label="identifier"];
+        n74 -- n75 [label="subroutineCall"];
         
-        n76 [shape="point",label=""];
-        n75 -- n76 [label="content"];
+        n76 [label="draw"];
+        n75 -- n76[label="token"]
         
-        n77 [shape="invhouse",label="term"];
-        n76 -- n77 [label=""];
+        n77 [label="None"];
+        n74 -- n77[label="classname"]
         
-        n78 [shape="invhouse",label="IntegerConstant"];
-        n77 -- n78 [label="term"];
+        n78 [shape="invhouse",label="expressionlist"];
+        n74 -- n78 [label="expressionList"];
         
-        n79 [label="0"];
-        n78 -- n79[label="token"]
+        n79 [shape="point",label=""];
+        n78 -- n79 [label="content"];
         
         n80 [shape="invhouse",label="keyword"];
-        n31 -- n80 [label=""];
+        n72 -- n80 [label=""];
         
-        n81 [label="while"];
+        n81 [label="return"];
         n80 -- n81[label="token"]
         
-        n82 [shape="invhouse",label="expression"];
-        n80 -- n82 [label="condition"];
-        
-        n83 [shape="point",label=""];
-        n82 -- n83 [label="content"];
-        
-        n84 [shape="invhouse",label="term"];
-        n83 -- n84 [label=""];
-        
-        n85 [shape="invhouse",label="identifier"];
-        n84 -- n85 [label="term"];
-        
-        n86 [label="i"];
-        n85 -- n86[label="token"]
-        
-        n87 [shape="invhouse",label="symbol"];
-        n83 -- n87 [label=""];
-        
-        n88 [label="<"];
-        n87 -- n88[label="token"]
-        
-        n89 [shape="invhouse",label="term"];
-        n83 -- n89 [label=""];
-        
-        n90 [shape="invhouse",label="identifier"];
-        n89 -- n90 [label="term"];
-        
-        n91 [label="length"];
-        n90 -- n91[label="token"]
-        
-        n92 [shape="point",label=""];
-        n80 -- n92 [label="statements"];
-        
-        n93 [shape="invhouse",label="keyword"];
-        n92 -- n93 [label=""];
-        
-        n94 [label="let"];
-        n93 -- n94[label="token"]
-        
-        n95 [shape="invhouse",label="identifier"];
-        n93 -- n95 [label="variable"];
-        
-        n96 [label="a"];
-        n95 -- n96[label="token"]
-        
-        n97 [shape="invhouse",label="expression"];
-        n93 -- n97 [label="indice"];
-        
-        n98 [shape="point",label=""];
-        n97 -- n98 [label="content"];
-        
-        n99 [shape="invhouse",label="term"];
-        n98 -- n99 [label=""];
-        
-        n100 [shape="invhouse",label="identifier"];
-        n99 -- n100 [label="term"];
-        
-        n101 [label="i"];
-        n100 -- n101[label="token"]
-        
-        n102 [shape="invhouse",label="expression"];
-        n93 -- n102 [label="valeur"];
-        
-        n103 [shape="point",label=""];
-        n102 -- n103 [label="content"];
-        
-        n104 [shape="invhouse",label="term"];
-        n103 -- n104 [label=""];
-        
-        n105 [shape="invhouse",label="subroutinecall"];
-        n104 -- n105 [label="term"];
-        
-        n106 [shape="invhouse",label="identifier"];
-        n105 -- n106 [label="subroutineCall"];
-        
-        n107 [label="readInt"];
-        n106 -- n107[label="token"]
-        
-        n108 [label="Keyboard"];
-        n105 -- n108[label="classname"]
-        
-        n109 [shape="invhouse",label="expressionlist"];
-        n105 -- n109 [label="expressionList"];
-        
-        n110 [shape="point",label=""];
-        n109 -- n110 [label="content"];
-        
-        n111 [shape="invhouse",label="expression"];
-        n110 -- n111 [label=""];
-        
-        n112 [shape="point",label=""];
-        n111 -- n112 [label="content"];
-        
-        n113 [shape="invhouse",label="term"];
-        n112 -- n113 [label=""];
-        
-        n114 [shape="invhouse",label="StringConstant"];
-        n113 -- n114 [label="term"];
-        
-        n115 [label="Enter a number: "];
-        n114 -- n115[label="token"]
-        
-        n116 [shape="invhouse",label="keyword"];
-        n92 -- n116 [label=""];
-        
-        n117 [label="let"];
-        n116 -- n117[label="token"]
-        
-        n118 [shape="invhouse",label="identifier"];
-        n116 -- n118 [label="variable"];
-        
-        n119 [label="sum"];
-        n118 -- n119[label="token"]
-        
-        n120 [label="None"];
-        n116 -- n120[label="indice"]
-        
-        n121 [shape="invhouse",label="expression"];
-        n116 -- n121 [label="valeur"];
-        
-        n122 [shape="point",label=""];
-        n121 -- n122 [label="content"];
-        
-        n123 [shape="invhouse",label="term"];
-        n122 -- n123 [label=""];
-        
-        n124 [shape="invhouse",label="identifier"];
-        n123 -- n124 [label="term"];
-        
-        n125 [label="sum"];
-        n124 -- n125[label="token"]
-        
-        n126 [shape="invhouse",label="symbol"];
-        n122 -- n126 [label=""];
-        
-        n127 [label="+"];
-        n126 -- n127[label="token"]
-        
-        n128 [shape="invhouse",label="term"];
-        n122 -- n128 [label=""];
-        
-        n129 [shape="invhouse",label="variable"];
-        n128 -- n129 [label="term"];
-        
-        n130 [shape="invhouse",label="identifier"];
-        n129 -- n130 [label="name"];
-        
-        n131 [label="a"];
-        n130 -- n131[label="token"]
-        
-        n132 [shape="invhouse",label="expression"];
-        n129 -- n132 [label="content"];
-        
-        n133 [shape="point",label=""];
-        n132 -- n133 [label="content"];
-        
-        n134 [shape="invhouse",label="term"];
-        n133 -- n134 [label=""];
-        
-        n135 [shape="invhouse",label="identifier"];
-        n134 -- n135 [label="term"];
-        
-        n136 [label="i"];
-        n135 -- n136[label="token"]
-        
-        n137 [shape="invhouse",label="keyword"];
-        n92 -- n137 [label=""];
-        
-        n138 [label="let"];
-        n137 -- n138[label="token"]
-        
-        n139 [shape="invhouse",label="identifier"];
-        n137 -- n139 [label="variable"];
-        
-        n140 [label="i"];
-        n139 -- n140[label="token"]
-        
-        n141 [label="None"];
-        n137 -- n141[label="indice"]
-        
-        n142 [shape="invhouse",label="expression"];
-        n137 -- n142 [label="valeur"];
-        
-        n143 [shape="point",label=""];
-        n142 -- n143 [label="content"];
-        
-        n144 [shape="invhouse",label="term"];
-        n143 -- n144 [label=""];
-        
-        n145 [shape="invhouse",label="identifier"];
-        n144 -- n145 [label="term"];
-        
-        n146 [label="i"];
-        n145 -- n146[label="token"]
-        
-        n147 [shape="invhouse",label="symbol"];
-        n143 -- n147 [label=""];
-        
-        n148 [label="+"];
-        n147 -- n148[label="token"]
-        
-        n149 [shape="invhouse",label="term"];
-        n143 -- n149 [label=""];
-        
-        n150 [shape="invhouse",label="IntegerConstant"];
-        n149 -- n150 [label="term"];
-        
-        n151 [label="1"];
-        n150 -- n151[label="token"]
-        
-        n152 [shape="invhouse",label="do"];
-        n31 -- n152 [label=""];
-        
-        n153 [shape="invhouse",label="subroutinecall"];
-        n152 -- n153 [label="subroutine"];
-        
-        n154 [shape="invhouse",label="identifier"];
-        n153 -- n154 [label="subroutineCall"];
-        
-        n155 [label="printString"];
-        n154 -- n155[label="token"]
-        
-        n156 [label="Output"];
-        n153 -- n156[label="classname"]
-        
-        n157 [shape="invhouse",label="expressionlist"];
-        n153 -- n157 [label="expressionList"];
-        
-        n158 [shape="point",label=""];
-        n157 -- n158 [label="content"];
-        
-        n159 [shape="invhouse",label="expression"];
-        n158 -- n159 [label=""];
-        
-        n160 [shape="point",label=""];
-        n159 -- n160 [label="content"];
-        
-        n161 [shape="invhouse",label="term"];
-        n160 -- n161 [label=""];
-        
-        n162 [shape="invhouse",label="StringConstant"];
-        n161 -- n162 [label="term"];
-        
-        n163 [label="The average is "];
-        n162 -- n163[label="token"]
-        
-        n164 [shape="invhouse",label="do"];
-        n31 -- n164 [label=""];
-        
-        n165 [shape="invhouse",label="subroutinecall"];
-        n164 -- n165 [label="subroutine"];
-        
-        n166 [shape="invhouse",label="identifier"];
-        n165 -- n166 [label="subroutineCall"];
-        
-        n167 [label="printInt"];
-        n166 -- n167[label="token"]
-        
-        n168 [label="Output"];
-        n165 -- n168[label="classname"]
-        
-        n169 [shape="invhouse",label="expressionlist"];
-        n165 -- n169 [label="expressionList"];
-        
-        n170 [shape="point",label=""];
-        n169 -- n170 [label="content"];
-        
-        n171 [shape="invhouse",label="expression"];
-        n170 -- n171 [label=""];
-        
-        n172 [shape="point",label=""];
-        n171 -- n172 [label="content"];
-        
-        n173 [shape="invhouse",label="term"];
-        n172 -- n173 [label=""];
-        
-        n174 [shape="invhouse",label="identifier"];
-        n173 -- n174 [label="term"];
-        
-        n175 [label="sum"];
-        n174 -- n175[label="token"]
-        
-        n176 [shape="invhouse",label="symbol"];
-        n172 -- n176 [label=""];
-        
-        n177 [label="/"];
-        n176 -- n177[label="token"]
-        
-        n178 [shape="invhouse",label="term"];
-        n172 -- n178 [label=""];
-        
-        n179 [shape="invhouse",label="identifier"];
-        n178 -- n179 [label="term"];
-        
-        n180 [label="length"];
-        n179 -- n180[label="token"]
-        
-        n181 [shape="invhouse",label="keyword"];
-        n31 -- n181 [label=""];
-        
-        n182 [label="return"];
-        n181 -- n182[label="token"]
-        
-        n183 [shape="point",label=""];
-        n181 -- n183 [label="valeur"];
+        n82 [label="None"];
+        n80 -- n82[label="valeur"]
         }
         

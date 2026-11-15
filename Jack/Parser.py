@@ -22,7 +22,7 @@ class Parser:
         vardec=[]
         subroutine=[]
         while self.lexer.look()['token'] in ('static','field'):
-            vardec.append(*self.classVarDec())
+            vardec.extend(self.classVarDec())
             
         while self.lexer.look()['token'] != '}':
             subroutine.append(self.subroutineDec())
@@ -37,17 +37,17 @@ class Parser:
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
         token = self.process()
-        kind = token['type']
         t = token['token']
+        kind = t
         if kind =='field':
             kind = 'this'
         wordtype = self.type()
         varname = self.varName()
-        var.append({'line':line,'col':col,'name':varname,'kind':kind,'type':type})
-        while self.lexer.look() == ',':
+        var.append({'line':line,'col':col,'name':varname, 'token':t, 'kind':kind,'type':wordtype})
+        while self.lexer.look()['token'] == ',':
             self.process(',') 
             varname =self.varName()
-            var.append({'line':line,'col':col,'name':varname, 'token': t, 'kind':kind,'type':type})
+            var.append({'line':line,'col':col,'name':varname, 'token': t, 'kind':kind,'type':wordtype})
         self.process(';')
         return var
 
@@ -212,7 +212,7 @@ class Parser:
         statements = self.statements()
         self.process('}')
         elsestatements = None
-        if self.lexer.look()=='else':
+        if self.lexer.look()['token'] == 'else':
             self.process("else")
             self.process('{') 
             elsestatements = self.statements()
@@ -264,6 +264,8 @@ class Parser:
         if self.lexer.look()['token']!=';':
             valeur = self.expression()
         self.process(";")
+        if valeur == []:
+            valeur = None
         return {'line':line,'col':col,'type':wordtype, 'token': t, 'valeur':valeur}
 
     def expression(self) -> list:
