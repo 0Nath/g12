@@ -14,7 +14,7 @@ class Generator:
             nomClass = file.split('/')[-1][0:-3]
             self.pushpop = pushpop.Pushpop(nomClass)
             self.arith = arith.Arithmetic(nomClass)
-            self.branching= branching.Branching()
+            self.branching= branching.Branching(nomClass)
             self.function = function.Function(nomClass)
             self.parser = Parser.Parser(file)
         else:

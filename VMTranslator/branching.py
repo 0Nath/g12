@@ -1,6 +1,6 @@
 class Branching:
-    def __init__(self):
-        pass
+    def __init__(self, nomClass):
+        self.nomClass = nomClass
 
     def asm(self, command):
         type = command['type']
@@ -18,25 +18,25 @@ class Branching:
     def _commandlabel(self, command):
         """No comment"""
         l = command["label"]
-        return f"""\t({l})
+        return f"""\t({self.nomClass}{l})
 """
 
     def _commandgoto(self, command):
         """No comment"""
         l = command["label"]
-        return f"""\t//go to {l}
-        @{l}
+        return f"""\t//go to {self.nomClass}{l}
+        @{self.nomClass}{l}
         0;JMP
 
 """
 
     def _commandifgoto(self, command):
         """No comment"""
-        return f"""\t//if go to {command["label"]}
+        return f"""\t//if go to {self.nomClass}{command["label"]}
         @SP
         AM=M-1
         D=M
-        @{command["label"]}
+        @{self.nomClass}{command["label"]}
         D;JNE
 
 """

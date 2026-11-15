@@ -51,14 +51,14 @@ class Parser:
         self.process(';')
         return var
 
-    def type(self): ################################################################
+    def type(self):
         """
         type: 'int'|'char'|'boolean'|className
         """
         return self.process()
 
 
-    def subroutineDec(self)-> list:
+    def subroutineDec(self)-> dict:
         """
         subroutineDec: ('constructor'| 'function'|'method') ('void'|type)
         subroutineName '(' parameterList ')' subroutineBody
@@ -66,9 +66,7 @@ class Parser:
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
         if not (self.lexer.look()["token"] in ('constructor', 'function','method')):
-            #raise(Exception("Pas de type de fonction"))
-            pass
-
+            raise(Exception("Pas de type de fonction"))
 
         token = self.process()
         functiontype = token['type']
@@ -247,7 +245,7 @@ class Parser:
         sub = self.subroutineCall()
         self.process(";")
 
-        return {'type': 'do', 'subroutine': sub}
+        return {'type': 'do', 'token': 'do', 'subroutine': sub}
 
     def returnStatement(self):
         """
@@ -303,7 +301,7 @@ class Parser:
         elif token['token'] in ('-', '~'):
             op = self.unaryOp()
             token = {'type': 'unaryop', 'op': op, 'term': self.term()}
-        elif self.lexer.look2()['token'] == '[':
+        elif nxt['token'] == '[':
             varname = self.varName()
             self.process('[')
             token = { 'type': 'variable', 'name': varname, 'content': self.expression()}
