@@ -55,7 +55,7 @@ class Parser:
         """
         type: 'int'|'char'|'boolean'|className
         """
-        return self.process()['token']
+        return self.process()
 
 
     def subroutineDec(self)-> list:
@@ -78,8 +78,9 @@ class Parser:
         self.process('(') 
         parameters = self.parameterList() 
         self.process(')') 
+
         instructions = self.subroutineBody()
-        return {'type': functiontype, 'return': returntype, 'name':name, 'token': t, 'parameters': parameters}
+        return {'type': functiontype, 'return': returntype, 'name':name, 'token': t, 'parameters': parameters, 'instructions': instructions}
 
     def parameterList(self):
         """
@@ -120,7 +121,7 @@ class Parser:
 
         while self.lexer.look()['token'] == ',':
             self.process(",")
-            var['names'] += self.varName()
+            var['names'].append(self.varName())
         self.process(";")
         return var
 
@@ -129,17 +130,17 @@ class Parser:
         className: identifier
         """
 
-        return self.process()['token']
+        return self.process()
 
     def subroutineName(self):
 
-        return self.process()['token']
+        return self.process()
 
     def varName(self):
         """
         varName: identifier
         """
-        return self.process()['token']
+        return self.process()
 
     def statements(self):
         """
@@ -154,7 +155,8 @@ class Parser:
         """
         statement : letStatements|ifStatement|whileStatement|doStatement|returnStatement
         """
-        match self.lexer.next():
+        token = self.lexer.look()
+        match token['token']:
             case 'let':
                 res =self.letStatement()
             case 'if':
@@ -165,6 +167,8 @@ class Parser:
                 res =self.doStatement()
             case 'return':
                 res =self.returnStatement()
+            case _:
+                raise(KeyError(f"Statement invalide: {token}"))
         return res
 
     def letStatement(self):
@@ -178,12 +182,12 @@ class Parser:
         statementtype = token['type']
         t = token['token']
         name = self.varName()
-
         ind_expression = None
-        if self.lexer.next()=='[':
+        if self.lexer.look()['token'] == '[':
             self.process('[') 
             ind_expression=self.expression()
-            self.process(']') 
+            self.process(']')
+
         self.process('=') 
         val_expression=self.expression()
         self.process(';') 
@@ -208,7 +212,7 @@ class Parser:
         statements = self.statements()
         self.process('}')
         elsestatements = None
-        if self.lexer.next()=='else':
+        if self.lexer.look()=='else':
             self.process("else")
             self.process('{') 
             elsestatements = self.statements()
@@ -256,7 +260,7 @@ class Parser:
         wordtype = token['type']
         t = token['token']
         
-        
+        valeur = []
         if self.lexer.look()['token']!=';':
             valeur = self.expression()
         self.process(";")
@@ -283,6 +287,9 @@ class Parser:
         line = self.lexer.look()['line']
         col = self.lexer.look()['col']
 
+
+        token = self.lexer.look()
+        nxt = self.lexer.look2()
         if token['type'] in ('IntegerConstant', 'StringConstant', 'KeywordConstant'):
             token = self.process()
         elif token['token'] in ('true','false','null','this'):
@@ -292,14 +299,14 @@ class Parser:
             token = self.expression()
             self.process(')')
         elif token['token'] in ('-', '~'):
-            token = self.unaryOp() # J'ai deplacé le self.term() dans self.unaryop
-
+            op = self.unaryOp()
+            token = {'type': 'unaryop', 'op': op, 'term': self.term()}
         elif self.lexer.look2()['token'] == '[':
             varname = self.varName()
             self.process('[')
             token = { 'type': 'variable', 'name': varname, 'content': self.expression()}
             self.process(']')
-        elif self.lexer.look2()['token'] in ('(','.'):
+        elif nxt['token'] in ('(','.'):
             token = self.subroutineCall()
         else:
             token = self.varName()
@@ -313,10 +320,12 @@ class Parser:
             Nous utiliserons la balise <classvarName> pour (className|varName)
         """
         
-        
+
         if self.lexer.look2()['token'] == '.':
             name = self.process()
             self.process(".")
+        else:
+            name = {'token': None}
         sub = self.subroutineName()
         self.process("(")
         ex = self.expressionList()
@@ -328,23 +337,35 @@ class Parser:
         """
         expressionList : (expression (',' expression)*)?
         """
-        return 'Todo'
+        
+        expressions = []
+        if self.lexer.look()['token'] != ")":
+            expressions.append(self.expression())
+            while self.lexer.look()['token'] == ",":
+                self.process(",")
+                expressions.append(self.expression())
+
+        
+        return {'type': 'expressionlist', 'content':expressions}
 
     def op(self):
         """
         op : '+'|'-'|'*'|'/'|'&'|'|'|'<'|'>'|'='
         """
+        return self.process()
 
     def unaryOp(self):
         """
         unaryop : '-'|'~'
         """
-        return 'Todo'
+        return self.process()
 
     def KeywordConstant(self):
         """
         KeyWordConstant : 'true'|'false'|'null'|'this'
         """
+        return self.process()
+
 
     def process(self, stri = ""):
         token = self.lexer.next()
@@ -355,28 +376,11 @@ class Parser:
 
     def error(self, token):
         if token is None:
-            print("Syntax error: end of file")
+            raise(Exception("Syntax error: end of file"))
         else:
-            #raise(Exception(f"SyntaxError (line={token['line']}, col={token['col']}): {token['token']}"))
-            print(f"SyntaxError (line={token['line']}, col={token['col']}): {token['token']}")
-        #exit()
+            raise(Exception(f"SyntaxError (line={token['line']}, col={token['col']}): {token['token']}"))
 
-def printarbre(arbre,depth = 0):
-    if type(arbre) == dict:
-        for key,item in arbre.items():
-            print(f"{"\t" * depth}{key}:"+"{")
-            printarbre(item,depth+1)
-            print("\t" * depth+"}")
-        return
-    elif type(arbre) == list:
 
-        for branche in arbre:
-            for key,item in branche.items():
-                print(f"{"\t" * depth}{key}:"+"{")
-                printarbre(item,depth+1)
-                print("\t" * depth+ "}")
-        return
-    print("\t" * depth,arbre)
 
 
 if __name__ == "__main__":
@@ -384,7 +388,7 @@ if __name__ == "__main__":
     print('-----debut')
     parser = Parser(file)
     arbre = parser.jackclass()
-    printarbre(arbre)
+    print(arbre)
     todot = todot.Todot(file)
     todot.todot(arbre)
     print('-----fin')
