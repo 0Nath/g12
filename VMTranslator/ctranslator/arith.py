@@ -25,11 +25,11 @@ class Arithmetic:
             case "sub":
                 operation="-"
             case "and":
-                operation="&"
+                operation="&&"
             case "or":
-                operation="|"
+                operation="||"
         return f"""\t//{command['type']}
-        RAM[*SP-2]=RAM[*SP-2]-RAM[*SP-1]
+        RAM[*SP-2]=RAM[*SP-2] {operation} RAM[*SP-1]
         *SP--
 """
 
@@ -40,9 +40,7 @@ class Arithmetic:
             case "not":
                 operation="!"
         return f"""\t//{command['type']}
-        @SP
-        A=M-1
-        M={operation}M
+        RAM[*SP-1] = {operation} RAM[*SP -1]
 """
 
     def _commandeq(self,command):
@@ -50,30 +48,14 @@ class Arithmetic:
         etiquette2=self.nextEtiquette()
         match  command['type']:
             case "eq":
-                operation="JEQ"
+                operation="=="
             case "neq":
-                operation="JNE"
+                operation="!="
             case "lt":
-                operation="JLT"
+                operation="<"
             case "gt":
-                operation="JGT"
-        return f"""\t//{command['type']}
-        @SP
-        AM=M-1
-        D=M
-        A=A-1
-        D=M-D
-        @{etiquette}
-        D;{operation}
-        @SP
-        A=M-1
-        M=0
-        @{etiquette2}
-        0;JMP
-        ({etiquette})
-        @SP
-        A=M-1
-        M=-1
-        ({etiquette2})
-"""
+                operation=">"
+        return (f"""\t//{command['type']}
+        if (RAM[*SP-2] {operation} RAM[*SP-1]) """ + "{RAM[*SP-2]=-1} else {RAM[*SP-2]=0}")
+    
 

@@ -36,31 +36,19 @@ class Pushpop:
         p = command['parameter']
         s = command['segment']
         return f"""\t//push {s} {p}
-        @{p}
-        D=A
-        @{self.dicolocal[s]}
-        A=D+M
-        D=M
-        @SP
-        AM=M+1
-        A=A-1
-        M=D
+        RAM[*SP]=RAM[(*{self.dicolocal[s]}) + {p}]
+        *SP++
 """
 
     def _commandpushconstant(self, command): # Charge e=le parametre sur SP
         p = command['parameter']
         return f"""\t//push constant {p}
-        @{p}
-        D=A
-        @SP
-        AM=M+1
-        A=A-1
-        M=D
+        RAM[*SP]={p}
+        SP++
         
 """
 
     def _commandpushstatic(self, command): #charge sur SP la ram[p+ram[static]]
-        """No comment"""
         nom = self.nomClass
         p = command['parameter']
         return f"""\t//push static {p}
@@ -78,13 +66,8 @@ class Pushpop:
         p = command['parameter']
         s = command['segment']
         return f"""\t//push temp {p}
-        @{self.base[s] + int(p)}
-        D=M
-        @SP
-        AM=M+1
-        A=A-1
-        M=D
-        
+        RAM[*SP]=RAM[{self.base[s]}+{p}]
+        *SP++
 """
 
     def _commandpop(self, command):
@@ -109,18 +92,8 @@ class Pushpop:
         p = command['parameter']
         s = command['segment']
         return f"""\t//pop {s} {p}
-                @{p}
-                D=A
-                @{self.dicolocal[s]}
-                D=D+M
-                @R13
-                M=D
-                @SP
-                AM=M-1
-                D=M
-                @R13
-                A=M
-                M=D
+        *SP--
+        RAM[{self.dicolocal[s]} + {p} =RAM[*SP]
         """
 
     def _commandpopstatic(self, command):
@@ -141,10 +114,7 @@ class Pushpop:
         s = command['segment']
 
         return f"""\t//pop temp {p}
-                @SP
-                AM=M-1
-                D=M
-                @{self.base[s] + int(p)}
-                M=D
+        *SP--
+        RAM[{self.base[s]} + {p} =RAM[*SP]
         """
 
