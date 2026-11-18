@@ -85,7 +85,7 @@ class Pushpop:
         s = command['segment']
         return f"""\t//pop {s} {p}
         *SP-=1;
-        RAM[*{self.dicolocal[s]} + {p}].i =RAM[*SP].i;
+        RAM[*{self.dicolocal[s]} + {p}].i =RAM[*SP].i;//poplatt
         """
 
     def _commandpopstatic(self, command):
@@ -104,6 +104,6 @@ class Pushpop:
         s = command['segment']
         return f"""\t//pop temp {p}
         *SP-=1;
-        RAM[{self.base[s]} + {p}].i =RAM[*SP].i;
+        RAM[{self.base[s]} + {p}].i =RAM[*SP].i;//poptemp
         """
 
