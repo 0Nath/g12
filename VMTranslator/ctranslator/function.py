@@ -72,7 +72,7 @@ class Function:
 
     def push(self,element):
         return f"""
-        RAM[*SP].ptr=&&{element};
+        RAM[*SP].ptr=&&({element});
         *SP+=1;
         """
     
