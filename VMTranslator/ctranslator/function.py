@@ -45,7 +45,7 @@ class Function:
 
     def _commandfunction(self, command):
         nvars = int(command["parameter"])
-        result = f"""\t//DEF FUNCTION {command['function']}:
+        return f"""\t//DEF FUNCTION {command['function']}:
         {command['function']} :
         for (int i=0; i<{nvars};i++)"""+ """{
         RAM[*SP].i=0;

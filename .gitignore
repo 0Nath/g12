@@ -1,5 +1,7 @@
 Jack/__pycache__/
-VMTranslator/__pycache__/
+VMTranslator/asmtranslator/__pycache__/
+VMTranslator/ctranslator/__pycache__/
+.idea
 .idea/
 *.dot
 *.xml

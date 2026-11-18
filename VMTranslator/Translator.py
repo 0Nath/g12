@@ -8,9 +8,10 @@ import asmtranslator.function
 import ctranslator.function
 
 class Translator:
-    def __init__(self, files, asm,mode = "a"):
+    def __init__(self, files, asm,mode = "asm"):
         self.asm = open(asm, "w")
         self.files = files
+        self.mode = mode
         if mode == "asm":
             self.function = asmtranslator.function.Function("Sys")
             self.BOOTSTRAP = f"""
@@ -26,7 +27,7 @@ class Translator:
                             M=D
                             """
         else:
-            ctranslator.function.Function("Sys")
+            self.function = ctranslator.function.Function("Sys")
             #on crée un nouvea  u type de données Data qui peut être soit un int soit un pointeur vers un label puis on initialise les valeurs de SP, LCL, ARG, THIS, THAT
             self.BOOTSTRAP = """
             typedef union{
@@ -59,7 +60,7 @@ class Translator:
 
     def _translateonefile(self, file):
         self.asm.write(f"""\n//code de {file}\n""")
-        generator = Generator.Generator(file)
+        generator = Generator.Generator(file,self.mode)
         for command in generator:
             self.asm.write(command)
 
@@ -78,5 +79,9 @@ if __name__ == "__main__":
     else:
         vmfiles=sys.argv[1]
         asmfile=sys.argv[2]
-        translator = Translator(vmfiles,asmfile)
+
+        mode = sys.argv[3]
+        if not (mode in ["asm", "c", ""]):raise(Exception("Mode incorrect"))
+        if mode == "":mode = "asm"
+        translator = Translator(vmfiles,asmfile,mode)
         translator.translate()
