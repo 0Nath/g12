@@ -1,4 +1,3 @@
-"""No comment"""
 import sys
 import Parser
 
@@ -11,10 +10,7 @@ import ctranslator.branching
 import ctranslator.function
 import ctranslator.pushpop
 class Generator:
-    """No comment"""
-
     def __init__(self, file=None, mode = "asm"):
-        """No comment"""
         if file is not None:
             nomClass = file.split('/')[-1][0:-3]
             if mode == 'asm':
@@ -43,7 +39,6 @@ class Generator:
             raise StopIteration
 
     def _next(self):
-        # No comment
         command = self.parser.next()
         if command is None:
             return None

@@ -14,7 +14,6 @@ class Pushpop:
                 exit()
 
     def _commandpush(self, command):
-        """No comment"""
         segment = command['segment']
         # segment=local|argument|static|constant|this|that|pointer
         match segment:
@@ -32,21 +31,19 @@ class Pushpop:
                 exit()
 
     def _commandpushlatt(self, command):
-        """No comment"""
         p = command['parameter']
         s = command['segment']
         return f"""\t//push {s} {p}
-        RAM[*SP]=RAM[(*{self.dicolocal[s]}) + {p}];
+        RAM[*SP].i=RAM[(*{self.dicolocal[s]}) + {p}].i;
         *SP++;
-"""
+        """
 
     def _commandpushconstant(self, command): # Charge e=le parametre sur SP
         p = command['parameter']
         return f"""\t//push constant {p}
-        RAM[*SP]={p};
+        RAM[*SP].i={p};
         SP++;
-        
-"""
+        """
 
     def _commandpushstatic(self, command): #charge sur SP la ram[p+ram[static]]
         nom = self.nomClass
@@ -58,20 +55,17 @@ class Pushpop:
         AM=M+1
         A=A-1
         M=D
-        
-"""
+        """
 
     def _commandpushtemp(self, command): #charge ram[self.temp+p] sur sp
-        """No comment"""
         p = command['parameter']
         s = command['segment']
         return f"""\t//push temp {p}
-        RAM[*SP]=RAM[{self.base[s]}+{p}];
+        RAM[*SP]=RAM[{self.base[s]}+{p}].i;
         *SP++;
-"""
+        """
 
     def _commandpop(self, command):
-        """No comment"""
         segment = command['segment']
         # segment=local|argument|static|constant|this|that|pointer
         match segment:
@@ -87,17 +81,14 @@ class Pushpop:
                 exit()
 
     def _commandpoplatt(self, command):
-        """No comment"""
-
         p = command['parameter']
         s = command['segment']
         return f"""\t//pop {s} {p}
         *SP--;
-        RAM[{self.dicolocal[s]} + {p} =RAM[*SP];
+        RAM[{self.dicolocal[s]} + {p}].i =RAM[*SP].i;
         """
 
     def _commandpopstatic(self, command):
-
         nom = self.nomClass
         p = command['parameter']
         return f"""\t//pop static {p}
@@ -106,15 +97,13 @@ class Pushpop:
         D=M
         @{nom}.{p}
         M=D
-"""
+        """
 
     def _commandpoptemp(self, command):
-        """No comment"""
         p = command['parameter']
         s = command['segment']
-
         return f"""\t//pop temp {p}
         *SP--;
-        RAM[{self.base[s]} + {p} =RAM[*SP];
+        RAM[{self.base[s]} + {p}].i =RAM[*SP].i;
         """
 

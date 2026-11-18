@@ -8,8 +8,6 @@ import asmtranslator.function
 import ctranslator.function
 
 class Translator:
-    """No comment"""
-
     def __init__(self, files, asm,mode = "asm"):
         self.asm = open(asm, "w")
         self.files = files
@@ -29,13 +27,20 @@ class Translator:
                             """
         else:
             ctranslator.function.Function("Sys")
+            #on crée un nouvea  u type de données Data qui peut être soit un int soit un pointeur vers un label puis on initialise les valeurs de SP, LCL, ARG, THIS, THAT
             self.BOOTSTRAP = """
-            int *RAM = malloc(sizeof(int)*1000000);
-            int* SP = &RAM[0];
-            int* LCL = &RAM[1];
-            int* ARG = &RAM[2];
-            int* THIS = &RAM[3];
-            int* THAT = RAM[4];
+            typedef union{
+                int i;
+                void* ptr;
+                } Data
+            Data* RAM = malloc(sizeof(Data)*1000000);
+            void* LABEL = malloc(sizeof(void*)*10000);
+            int size_lbl = 0;
+            int* SP = &RAM[0].i;
+            int* LCL = &RAM[1].i;
+            int* ARG = &RAM[2].i;
+            int* THIS = &RAM[3].i;
+            int* THAT = &RAM[4].i;
             *SP = 256;
             *LCL = 256;
             *ARG = 256;
@@ -44,7 +49,6 @@ class Translator:
             """
 
     def translate(self):
-        """No comment"""
         self.asm.write(self._bootstrap())
         if os.path.isfile(self.files):
             self._translateonefile(self.files)
@@ -54,14 +58,12 @@ class Translator:
                     self._translateonefile(file)
 
     def _translateonefile(self, file):
-        """No comment"""
         self.asm.write(f"""\n//code de {file}\n""")
         generator = Generator.Generator(file)
         for command in generator:
             self.asm.write(command)
 
     def _bootstrap(self):
-        """No comment"""
         init = self.function._commandcall({'type': 'Call', 'function': 'Sys.init', 'parameter': '0'})
 
         return f"""// Bootstrap

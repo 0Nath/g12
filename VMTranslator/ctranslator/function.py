@@ -26,7 +26,6 @@ class Function:
                 exit()
 
     def _commandcall(self, command):
-        """No comment"""
         self.returncpt += 1
         print(command,"\n",self.nomClass)
         addr = f"returnaddr{self.nomClass}.{command['function']}{self.returncpt}"
@@ -40,17 +39,18 @@ class Function:
         {self.push_content("THIS")}
         {self.push_content("THAT")}
         *LCL = *SP;
-        goto {f};
-        {addr}:"""
+        goto *(&&{f});
+        {addr}:
+        """
 
     def _commandfunction(self, command):
-        """No comment"""
         nvars = int(command["parameter"])
         result = f"""\t//DEF FUNCTION {command['function']}:
         {command['function']} :
         for (int i=0; i<{nvars};i++)"""+ """{
-        RAM[*SP]=0;
-        *SP++;}"""
+        RAM[*SP].i=0;
+        *SP++;}
+        """
 
     def _commandreturn(self, command):
         """RAM[ARG] = RAM[SP-1]
@@ -62,9 +62,9 @@ class Function:
         goto RAM[LCL-5]"""
         return f"""\t//RETURN {command}
         *SP = *ARG+1;
-        *THAT = RAM[*LCL-1];
-        *THIS = RAM[*LCL-2];
-        *ARG = RAM[*LCL-3];
+        *THAT = RAM[*LCL-1].i;
+        *THIS = RAM[*LCL-2].i;
+        *ARG = RAM[*LCL-3].i;
 
         goto RAM
             @LCL
@@ -117,14 +117,16 @@ class Function:
             @R14
             A=M
             0;JMP
-"""
+        """
 
     def push(self,element):
         return f"""
-        RAM[*SP]={element};
-        *SP++;"""
+        RAM[*SP].i={element};
+        *SP++;
+        """
     
     def push_content(self,element):
         return f"""
-            RAM[*SP]=*{element};
-            *SP++;"""
+        RAM[*SP].i=*{element};
+        *SP++;
+        """

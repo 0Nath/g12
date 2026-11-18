@@ -18,15 +18,16 @@ class Branching:
     def _commandlabel(self, command):
         l = command["label"]
         return f"""\t{self.nomClass}{l} :
-"""
+        """
 
     def _commandgoto(self, command):
         l = command["label"]
-        return f"""\t goto {self.nomClass}{l};
-"""
+        return f"""\t goto *(&&({self.nomClass}{l}));
+        """
 
     def _commandifgoto(self, command):
         return f"""\t//if go to {self.nomClass}{command["label"]}
         *SP--
-        if (RAM[*SP]==-1)"""+"{goto" + f""" {self.nomClass}{command["label"]};"""+"}"
+        if (RAM[*SP].i==-1)"""+"{goto" + f""" *(&&({self.nomClass}{command["label"]}));"""+"""}
+        """
 
