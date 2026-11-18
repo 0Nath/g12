@@ -39,7 +39,7 @@ class Function:
         {self.push_content("THIS")}
         {self.push_content("THAT")}
         *LCL = *SP;
-        goto *(&&{f});
+        goto *(&&({f}));
         {addr}:
         """
 
@@ -78,6 +78,6 @@ class Function:
     
     def push_content(self,element):
         return f"""
-        RAM[*SP].i=*{element};
+        RAM[*SP].i=*({element});
         *SP+=1;
         """
