@@ -29,7 +29,15 @@ class Translator:
                             """
         else:
             ctranslator.function.Function("Sys")
-            self.BOOTSTRAP = "ETHAN FAIT STP"
+            self.BOOTSTRAP = """
+            int[] RAM = malloc(sizeof(int)*1000000)
+            int* SP = &RAM[0]
+            int* LCL = &RAM[1]
+            int* ARGS = &RAM[2]
+            *SP = 256
+            *LCL = 256
+            *ARGS = 256
+            """
 
     def translate(self):
         """No comment"""

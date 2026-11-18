@@ -29,11 +29,8 @@ class Arithmetic:
             case "or":
                 operation="|"
         return f"""\t//{command['type']}
-        @SP
-        AM=M-1
-        D=M
-        A=A-1
-        M={ "M" + operation + "D" if operation == "-" else "D" + operation + "M" }
+        RAM[*SP-2]=RAM[*SP-2]-RAM[*SP-1]
+        *SP--
 """
 
     def _commandneg(self,command):
