@@ -30,6 +30,9 @@ class Translator:
             self.function = ctranslator.function.Function("Sys")
             #on crée un nouvea  u type de données Data qui peut être soit un int soit un pointeur vers un label puis on initialise les valeurs de SP, LCL, ARG, THIS, THAT
             self.BOOTSTRAP = """
+            #include <stdlib.h>
+            
+            void main(){
             typedef union{
                 int i;
                 void* ptr;
@@ -57,12 +60,20 @@ class Translator:
             if os.path.isdir(self.files):
                 for file in glob.glob(f'{self.files}/*.vm'):
                     self._translateonefile(file)
+        self.asm.write(self._buttstrap())
 
     def _translateonefile(self, file):
         self.asm.write(f"""\n//code de {file}\n""")
         generator = Generator.Generator(file,self.mode)
         for command in generator:
             self.asm.write(command)
+
+    def _buttstrap(self):
+        return """
+        free(RAM);
+        free(LABEL);
+        }
+        """
 
     def _bootstrap(self):
         init = self.function._commandcall({'type': 'Call', 'function': 'Sys.init', 'parameter': '0'})
