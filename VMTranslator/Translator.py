@@ -8,7 +8,7 @@ import asmtranslator.function
 import ctranslator.function
 
 class Translator:
-    def __init__(self, files, asm,mode = "asm"):
+    def __init__(self, files, asm,mode = "a"):
         self.asm = open(asm, "w")
         self.files = files
         if mode == "asm":
@@ -36,11 +36,11 @@ class Translator:
             Data* RAM = malloc(sizeof(Data)*1000000);
             void* LABEL = malloc(sizeof(void*)*10000);
             int size_lbl = 0;
-            int* SP = &RAM[0].i;
-            int* LCL = &RAM[1].i;
-            int* ARG = &RAM[2].i;
-            int* THIS = &RAM[3].i;
-            int* THAT = &RAM[4].i;
+            int* SP = &(RAM[0].i);
+            int* LCL = &(RAM[1].i);
+            int* ARG = &(RAM[2].i);
+            int* THIS = &(RAM[3].i);
+            int* THAT = &(RAM[4].i);
             *SP = 256;
             *LCL = 256;
             *ARG = 256;

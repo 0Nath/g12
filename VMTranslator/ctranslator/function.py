@@ -49,7 +49,7 @@ class Function:
         {command['function']} :
         for (int i=0; i<{nvars};i++)"""+ """{
         RAM[*SP].i=0;
-        *SP++;}
+        *SP+=1;}
         """
 
     def _commandreturn(self, command):
@@ -65,68 +65,19 @@ class Function:
         *THAT = RAM[*LCL-1].i;
         *THIS = RAM[*LCL-2].i;
         *ARG = RAM[*LCL-3].i;
-
-        goto RAM
-            @LCL
-            D=M
-            @R13
-            M=D
-            
-            @5
-            A=D-A
-            D=M
-            @R14
-            M=D
-            
-            @SP
-            AM=M-1
-            D=M
-            @ARG
-            A=M
-            M=D
-            
-            @ARG
-            D=M+1
-            @SP
-            M=D
-            
-            @R13
-            AM=M-1
-            D=M
-            @THAT
-            M=D
-            
-            @R13
-            AM=M-1
-            D=M
-            @THIS
-            M=D
-            
-            @R13
-            AM=M-1
-            D=M
-            @ARG
-            M=D
-            
-            @R13
-            AM=M-1
-            D=M
-            @LCL
-            M=D
-            
-            @R14
-            A=M
-            0;JMP
+        void* ptr = RAM[*LCL-5].ptr;
+        *LCL = RAM[*LCL-4].i;
+        goto *ptr
         """
 
     def push(self,element):
         return f"""
-        RAM[*SP].i={element};
-        *SP++;
+        RAM[*SP].ptr=&&({element});
+        *SP+=1;
         """
     
     def push_content(self,element):
         return f"""
         RAM[*SP].i=*{element};
-        *SP++;
+        *SP+=1;
         """

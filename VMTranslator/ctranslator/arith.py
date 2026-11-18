@@ -30,7 +30,7 @@ class Arithmetic:
                 operation="||"
         return f"""\t//{command['type']}
         RAM[*SP-2].i=RAM[*SP-2].i {operation} RAM[*SP-1].i;
-        *SP--;
+        *SP-=1;
         """
 
     def _commandneg(self,command):
