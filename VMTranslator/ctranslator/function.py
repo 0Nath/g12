@@ -67,7 +67,7 @@ class Function:
         *ARG = RAM[*LCL-3].i;
         void* ptr = RAM[*LCL-5].ptr;
         *LCL = RAM[*LCL-4].i;
-        goto *ptr
+        goto *(ptr);
         """
 
     def push(self,element):
