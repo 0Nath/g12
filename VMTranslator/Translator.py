@@ -22,7 +22,7 @@ class Translator:
                             D=D+A
                             @SP
                             M=D
-                            @ARGS
+                            @ARG
                             M=D
                             @LCL
                             M=D
@@ -30,13 +30,17 @@ class Translator:
         else:
             ctranslator.function.Function("Sys")
             self.BOOTSTRAP = """
-            int[] RAM = malloc(sizeof(int)*1000000)
-            int* SP = &RAM[0]
-            int* LCL = &RAM[1]
-            int* ARGS = &RAM[2]
-            *SP = 256
-            *LCL = 256
-            *ARGS = 256
+            int *RAM = malloc(sizeof(int)*1000000);
+            int* SP = &RAM[0];
+            int* LCL = &RAM[1];
+            int* ARG = &RAM[2];
+            int* THIS = &RAM[3];
+            int* THAT = RAM[4];
+            *SP = 256;
+            *LCL = 256;
+            *ARG = 256;
+            *THIS = 256;
+            *THAT = 256;
             """
 
     def translate(self):

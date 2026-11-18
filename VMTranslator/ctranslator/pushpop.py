@@ -36,15 +36,15 @@ class Pushpop:
         p = command['parameter']
         s = command['segment']
         return f"""\t//push {s} {p}
-        RAM[*SP]=RAM[(*{self.dicolocal[s]}) + {p}]
-        *SP++
+        RAM[*SP]=RAM[(*{self.dicolocal[s]}) + {p}];
+        *SP++;
 """
 
     def _commandpushconstant(self, command): # Charge e=le parametre sur SP
         p = command['parameter']
         return f"""\t//push constant {p}
-        RAM[*SP]={p}
-        SP++
+        RAM[*SP]={p};
+        SP++;
         
 """
 
@@ -66,8 +66,8 @@ class Pushpop:
         p = command['parameter']
         s = command['segment']
         return f"""\t//push temp {p}
-        RAM[*SP]=RAM[{self.base[s]}+{p}]
-        *SP++
+        RAM[*SP]=RAM[{self.base[s]}+{p}];
+        *SP++;
 """
 
     def _commandpop(self, command):
@@ -92,8 +92,8 @@ class Pushpop:
         p = command['parameter']
         s = command['segment']
         return f"""\t//pop {s} {p}
-        *SP--
-        RAM[{self.dicolocal[s]} + {p} =RAM[*SP]
+        *SP--;
+        RAM[{self.dicolocal[s]} + {p} =RAM[*SP];
         """
 
     def _commandpopstatic(self, command):
@@ -114,7 +114,7 @@ class Pushpop:
         s = command['segment']
 
         return f"""\t//pop temp {p}
-        *SP--
-        RAM[{self.base[s]} + {p} =RAM[*SP]
+        *SP--;
+        RAM[{self.base[s]} + {p} =RAM[*SP];
         """
 

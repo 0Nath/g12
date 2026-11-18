@@ -33,46 +33,24 @@ class Function:
         nargs = command['parameter']
         f = command['function']
         return f"""\t//CALL {command['function']}
+        *ARG = *SP - {nargs};
         {self.push(addr)}
         {self.push_content("LCL")}
         {self.push_content("ARG")}
         {self.push_content("THIS")}
         {self.push_content("THAT")}
-        @SP
-        D=M
-
-        @5
-        D=D-A
-        
-        @{nargs}
-        D=D-A
-        
-        @ARG
-        M=D
-        
-        @SP
-        D=M
-        @LCL
-        M=D
-        
-        @{f}
-        0;JMP
-        ({addr})
-"""
+        *LCL = *SP;
+        goto {f};
+        {addr}:"""
 
     def _commandfunction(self, command):
         """No comment"""
         nvars = int(command["parameter"])
-        result = f"\t//DEF FUNCTION {command['function']}:\n({command['function']})\n@SP"
-        push = f"""
-        A=M
-        M=0
-        @SP
-        M=M+1
-        """
-        for i in range(nvars):
-            result += push
-        return result
+        result = f"""\t//DEF FUNCTION {command['function']}:
+        {command['function']} :
+        for (int i=0; i<{nvars};i++)"""+ """{
+        RAM[*SP]=0;
+        *SP++;}"""
 
     def _commandreturn(self, command):
         """RAM[ARG] = RAM[SP-1]
@@ -83,6 +61,12 @@ class Function:
         Lcl = RAM[LCL-4]
         goto RAM[LCL-5]"""
         return f"""\t//RETURN {command}
+        *SP = *ARG+1;
+        *THAT = RAM[*LCL-1];
+        *THIS = RAM[*LCL-2];
+        *ARG = RAM[*LCL-3];
+
+        goto RAM
             @LCL
             D=M
             @R13
@@ -137,19 +121,10 @@ class Function:
 
     def push(self,element):
         return f"""
-            @{element}
-            D=A
-            @SP
-            AM=M+1
-            A=A-1
-            M=D
-        """
+        RAM[*SP]={element};
+        *SP++;"""
+    
     def push_content(self,element):
         return f"""
-            @{element}
-            D=M
-            @SP
-            AM=M+1
-            A=A-1
-            M=D
-        """
+            RAM[*SP]=*{element};
+            *SP++;"""

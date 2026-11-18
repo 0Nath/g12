@@ -29,8 +29,8 @@ class Arithmetic:
             case "or":
                 operation="||"
         return f"""\t//{command['type']}
-        RAM[*SP-2]=RAM[*SP-2] {operation} RAM[*SP-1]
-        *SP--
+        RAM[*SP-2]=RAM[*SP-2] {operation} RAM[*SP-1];
+        *SP--;
 """
 
     def _commandneg(self,command):
@@ -40,7 +40,7 @@ class Arithmetic:
             case "not":
                 operation="!"
         return f"""\t//{command['type']}
-        RAM[*SP-1] = {operation} RAM[*SP -1]
+        RAM[*SP-1] = {operation} RAM[*SP -1];
 """
 
     def _commandeq(self,command):
@@ -56,6 +56,6 @@ class Arithmetic:
             case "gt":
                 operation=">"
         return (f"""\t//{command['type']}
-        if (RAM[*SP-2] {operation} RAM[*SP-1]) """ + "{RAM[*SP-2]=-1} else {RAM[*SP-2]=0}")
+        if (RAM[*SP-2] {operation} RAM[*SP-1]) """ + "{RAM[*SP-2]=-1;} else {RAM[*SP-2]=0;}")
     
 

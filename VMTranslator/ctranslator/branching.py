@@ -16,27 +16,17 @@ class Branching:
                 exit()
 
     def _commandlabel(self, command):
-        """No comment"""
         l = command["label"]
-        return f"""\t({self.nomClass}{l})
+        return f"""\t{self.nomClass}{l} :
 """
 
     def _commandgoto(self, command):
-        """No comment"""
         l = command["label"]
-        return f"""\t//go to {self.nomClass}{l}
-        @{self.nomClass}{l}
-        0;JMP
-
+        return f"""\t goto {self.nomClass}{l};
 """
 
     def _commandifgoto(self, command):
-        """No comment"""
         return f"""\t//if go to {self.nomClass}{command["label"]}
-        @SP
-        AM=M-1
-        D=M
-        @{self.nomClass}{command["label"]}
-        D;JNE
+        *SP--
+        if (RAM[*SP]==-1)"""+"{goto" + f""" {self.nomClass}{command["label"]};"""+"}"
 
-"""
