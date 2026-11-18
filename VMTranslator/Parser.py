@@ -7,9 +7,11 @@ import Lexer
 class Parser:
     """No comment"""
 
-    def __init__(self, file):
-        self.lexer = Lexer.Lexer(file)
+    def __init__(self, file,mode = "asm"):
+        self.mode = mode
+        self.lexer = Lexer.Lexer(file,mode)
         self.command = self._read()
+
 
     def next(self):
         """No comment"""

@@ -11,7 +11,9 @@ import ctranslator.function
 import ctranslator.pushpop
 class Generator:
     def __init__(self, file=None, mode = "asm"):
+
         if file is not None:
+            self.mode = mode
             nomClass = file.split('/')[-1][0:-3]
             if mode == 'asm':
                 self.pushpop = asmtranslator.pushpop.Pushpop(nomClass)
@@ -25,7 +27,7 @@ class Generator:
                 self.branching= ctranslator.branching.Branching(nomClass)
                 self.function = ctranslator.function.Function(nomClass)
 
-            self.parser = Parser.Parser(file)
+            self.parser = Parser.Parser(file,self.mode)
         else:
             print('No file given .vm')
 

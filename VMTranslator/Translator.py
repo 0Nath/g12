@@ -26,6 +26,7 @@ class Translator:
                             @LCL
                             M=D
                             """
+            self.buttstrap = ""
         else:
             self.function = ctranslator.function.Function("Sys")
             #on crée un nouvea  u type de données Data qui peut être soit un int soit un pointeur vers un label puis on initialise les valeurs de SP, LCL, ARG, THIS, THAT
@@ -36,7 +37,7 @@ class Translator:
             typedef union{
                 int i;
                 void* ptr;
-                } Data
+                } Data;
             Data* RAM = malloc(sizeof(Data)*1000000);
             void* LABEL = malloc(sizeof(void*)*10000);
             int size_lbl = 0;
@@ -50,7 +51,14 @@ class Translator:
             *ARG = 256;
             *THIS = 256;
             *THAT = 256;
+            void* ptr;
             """
+
+            self.buttstrap="""
+        free(RAM);
+        free(LABEL);
+        }
+        """
 
     def translate(self):
         self.asm.write(self._bootstrap())
@@ -60,7 +68,7 @@ class Translator:
             if os.path.isdir(self.files):
                 for file in glob.glob(f'{self.files}/*.vm'):
                     self._translateonefile(file)
-        self.asm.write(self._buttstrap())
+        self.asm.write(self.buttstrap)
 
     def _translateonefile(self, file):
         self.asm.write(f"""\n//code de {file}\n""")
@@ -68,15 +76,9 @@ class Translator:
         for command in generator:
             self.asm.write(command)
 
-    def _buttstrap(self):
-        return """
-        free(RAM);
-        free(LABEL);
-        }
-        """
 
     def _bootstrap(self):
-        init = self.function._commandcall({'type': 'Call', 'function': 'Sys.init', 'parameter': '0'})
+        init = self.function._commandcall({'type': 'Call', 'function': f'Sys{"." if self.mode == "asm" else "p"}init', 'parameter': '0'})
 
         return f"""// Bootstrap
 {self.BOOTSTRAP}

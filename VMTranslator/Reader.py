@@ -7,7 +7,7 @@ import sys
 class Reader:
     """No comment"""
 
-    def __init__(self, file):
+    def __init__(self, file,mode = "asm"):
         self.char = None
         self._line = 1
         self._col = 1
@@ -28,7 +28,7 @@ class Reader:
                 self._col = 1
             else:
                 self._col += 1
-            self.char = self.file.read(1)
+            self.char = self.file.read(1).replace(".","p")
             if not self.hasNext():
                 self.file.close()
         return res

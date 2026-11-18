@@ -9,8 +9,8 @@ import Reader
 class Lexer:
     """No comment"""
 
-    def __init__(self, file):
-        self.reader = Reader.Reader(file)
+    def __init__(self, file,mode = "asm"):
+        self.reader = Reader.Reader(file,mode)
         self.token = self._read()
 
     def _comment(self):

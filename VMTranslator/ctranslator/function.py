@@ -27,8 +27,8 @@ class Function:
 
     def _commandcall(self, command):
         self.returncpt += 1
-        print(command,"\n",self.nomClass)
-        addr = f"returnaddr{self.nomClass}.{command['function']}{self.returncpt}"
+        addr = f"returnaddr{self.nomClass}{command['function']}{self.returncpt}"
+        addr = addr.replace(".","point")
         nargs = command['parameter']
         f = command['function']
         return f"""\t//CALL {command['function']}
@@ -39,7 +39,7 @@ class Function:
         {self.push_content("THIS")}
         {self.push_content("THAT")}
         *LCL = *SP;
-        goto *(&&({f}));
+        goto *(&&{f});
         {addr}:
         """
 
@@ -65,14 +65,14 @@ class Function:
         *THAT = RAM[*LCL-1].i;
         *THIS = RAM[*LCL-2].i;
         *ARG = RAM[*LCL-3].i;
-        void* ptr = RAM[*LCL-5].ptr;
+        ptr = RAM[*LCL-5].ptr;
         *LCL = RAM[*LCL-4].i;
-        goto *ptr
+        goto *ptr;
         """
 
     def push(self,element):
         return f"""
-        RAM[*SP].ptr=&&({element});
+        RAM[*SP].ptr=&&{element};
         *SP+=1;
         """
     
