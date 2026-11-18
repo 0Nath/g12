@@ -4,16 +4,32 @@ import glob
 import sys
 
 import Generator
-import function
-import constants
+import asmtranslator.function
+import ctranslator.function
 
 class Translator:
     """No comment"""
 
-    def __init__(self, files, asm):
+    def __init__(self, files, asm,mode = "asm"):
         self.asm = open(asm, "w")
         self.files = files
-        self.function = function.Function("Sys")
+        if mode == "asm":
+            self.function = asmtranslator.function.Function("Sys")
+            self.BOOTSTRAP = f"""
+                            @256
+                            D=A
+                            @SP
+                            D=D+A
+                            @SP
+                            M=D
+                            @ARGS
+                            M=D
+                            @LCL
+                            M=D
+                            """
+        else:
+            ctranslator.function.Function("Sys")
+            self.BOOTSTRAP = "ETHAN FAIT STP"
 
     def translate(self):
         """No comment"""
@@ -37,7 +53,7 @@ class Translator:
         init = self.function._commandcall({'type': 'Call', 'function': 'Sys.init', 'parameter': '0'})
 
         return f"""// Bootstrap
-{constants.BOOTSTRAP}
+{self.BOOTSTRAP}
 {init}
 """
 
