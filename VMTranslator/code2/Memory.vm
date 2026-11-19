@@ -1,0 +1,389 @@
+function Memory.init 0
+push constant 0
+pop static 0
+push constant 2048
+pop static 1
+push static 1
+push constant 0
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 1
+add
+push constant 14334
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+pop static 2
+push constant 0
+return
+function Memory.peek 0
+push static 0
+push argument 0
+add
+pop pointer 1
+push that 0
+return
+function Memory.poke 0
+push static 0
+push argument 0
+add
+push argument 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Memory.alloc 5
+push static 1
+push constant 0
+eq
+not
+if-goto Label1
+push constant 5
+call Sys.error 1
+pop temp 0
+push constant 0
+return
+goto Label2
+label Label1
+label Label2
+push argument 0
+push constant 2
+add
+pop local 3
+push constant 0
+pop local 0
+push static 1
+pop local 1
+label Label3
+push constant 0
+not
+not
+if-goto Label4
+push local 1
+push constant 1
+add
+pop pointer 1
+push that 0
+pop local 4
+push local 4
+push argument 0
+lt
+not
+push local 4
+push local 3
+gt
+not
+and
+not
+if-goto Label5
+push local 1
+push constant 0
+add
+pop pointer 1
+push that 0
+pop local 2
+push local 0
+push constant 0
+eq
+not
+push local 2
+push constant 0
+eq
+not
+and
+not
+if-goto Label7
+push local 0
+push constant 0
+add
+push local 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+goto Label8
+label Label7
+label Label8
+push local 0
+push constant 0
+eq
+not
+if-goto Label9
+push local 2
+pop static 1
+goto Label10
+label Label9
+label Label10
+push local 1
+push constant 0
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 1
+push constant 2
+add
+return
+goto Label6
+label Label5
+label Label6
+push local 4
+push local 3
+gt
+not
+if-goto Label11
+push local 4
+push local 3
+sub
+pop local 4
+push local 1
+push constant 1
+add
+push local 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 1
+push constant 2
+add
+push local 4
+add
+pop local 1
+push local 1
+push constant 0
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 1
+push constant 1
+add
+push argument 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 1
+push constant 2
+add
+return
+goto Label12
+label Label11
+label Label12
+push local 1
+pop local 0
+push local 1
+push constant 0
+add
+pop pointer 1
+push that 0
+pop local 1
+push local 1
+push constant 0
+eq
+not
+if-goto Label13
+push static 2
+not
+if-goto Label15
+call Memory.defrag 0
+pop temp 0
+push argument 0
+call Memory.alloc 1
+return
+goto Label16
+label Label15
+push constant 5
+call Sys.error 1
+pop temp 0
+push constant 0
+return
+label Label16
+goto Label14
+label Label13
+label Label14
+goto Label3
+label Label4
+push constant 0
+return
+function Memory.deAlloc 5
+push constant 0
+pop local 0
+push static 1
+pop local 1
+push argument 0
+push constant 2
+sub
+pop local 3
+push constant 0
+not
+pop local 4
+label Label17
+push local 4
+not
+if-goto Label18
+push local 3
+push local 1
+lt
+not
+if-goto Label19
+push local 3
+push constant 0
+add
+push local 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 0
+eq
+not
+if-goto Label21
+push local 3
+pop static 1
+goto Label22
+label Label21
+push local 0
+push constant 0
+add
+push local 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label Label22
+push constant 0
+pop local 4
+goto Label20
+label Label19
+push local 1
+push constant 0
+add
+pop pointer 1
+push that 0
+pop local 2
+push local 2
+push constant 0
+eq
+not
+if-goto Label23
+push local 1
+push constant 0
+add
+push local 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+pop local 4
+goto Label24
+label Label23
+push local 1
+pop local 0
+push local 2
+pop local 1
+label Label24
+label Label20
+goto Label17
+label Label18
+push constant 0
+not
+pop static 2
+push constant 0
+return
+function Memory.defrag 4
+push static 1
+pop local 0
+push constant 0
+not
+pop local 3
+label Label25
+push local 3
+not
+if-goto Label26
+push local 0
+push constant 0
+add
+pop pointer 1
+push that 0
+pop local 1
+push local 1
+push constant 0
+eq
+not
+if-goto Label27
+push constant 0
+pop local 3
+goto Label28
+label Label27
+push local 0
+push constant 1
+add
+pop pointer 1
+push that 0
+pop local 2
+push local 0
+push constant 2
+add
+push local 2
+add
+push local 1
+eq
+not
+if-goto Label29
+push local 0
+push constant 0
+add
+push local 1
+push constant 0
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 1
+add
+push local 2
+push local 1
+push constant 1
+add
+pop pointer 1
+push that 0
+add
+push constant 2
+add
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+goto Label30
+label Label29
+push local 1
+pop local 0
+label Label30
+label Label28
+goto Label25
+label Label26
+push constant 0
+pop static 2
+push constant 0
+return

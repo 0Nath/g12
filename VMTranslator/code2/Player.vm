@@ -1,0 +1,2517 @@
+function Player.init 1
+push constant 64
+call Array.new 1
+pop static 1
+push constant 64
+call Array.new 1
+pop static 0
+push constant 64
+call Array.new 1
+pop static 2
+push constant 64
+call Array.new 1
+pop static 3
+push static 1
+push constant 0
+add
+push constant 64
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 1
+add
+push constant 63
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 2
+add
+push constant 62
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 3
+add
+push constant 61
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 4
+add
+push constant 59
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 5
+add
+push constant 56
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 6
+add
+push constant 53
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 7
+add
+push constant 49
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 8
+add
+push constant 45
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 9
+add
+push constant 40
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 10
+add
+push constant 35
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 11
+add
+push constant 30
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 12
+add
+push constant 24
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 13
+add
+push constant 18
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 14
+add
+push constant 12
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 15
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 16
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 17
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 18
+add
+push constant 12
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 19
+add
+push constant 18
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 20
+add
+push constant 24
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 21
+add
+push constant 30
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 22
+add
+push constant 35
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 23
+add
+push constant 40
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 24
+add
+push constant 45
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 25
+add
+push constant 49
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 26
+add
+push constant 53
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 27
+add
+push constant 56
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 28
+add
+push constant 59
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 29
+add
+push constant 61
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 30
+add
+push constant 62
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 31
+add
+push constant 63
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 32
+add
+push constant 64
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 33
+add
+push constant 63
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 34
+add
+push constant 62
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 35
+add
+push constant 61
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 36
+add
+push constant 59
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 37
+add
+push constant 56
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 38
+add
+push constant 53
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 39
+add
+push constant 49
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 40
+add
+push constant 45
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 41
+add
+push constant 40
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 42
+add
+push constant 35
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 43
+add
+push constant 30
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 44
+add
+push constant 24
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 45
+add
+push constant 18
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 46
+add
+push constant 12
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 47
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 48
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 49
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 50
+add
+push constant 12
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 51
+add
+push constant 18
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 52
+add
+push constant 24
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 53
+add
+push constant 30
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 54
+add
+push constant 35
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 55
+add
+push constant 40
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 56
+add
+push constant 45
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 57
+add
+push constant 49
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 58
+add
+push constant 53
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 59
+add
+push constant 56
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 60
+add
+push constant 59
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 61
+add
+push constant 61
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 62
+add
+push constant 62
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 1
+push constant 63
+add
+push constant 63
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 0
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 1
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 2
+add
+push constant 12
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 3
+add
+push constant 18
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 4
+add
+push constant 24
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 5
+add
+push constant 30
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 6
+add
+push constant 35
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 7
+add
+push constant 40
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 8
+add
+push constant 45
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 9
+add
+push constant 49
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 10
+add
+push constant 53
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 11
+add
+push constant 56
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 12
+add
+push constant 59
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 13
+add
+push constant 61
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 14
+add
+push constant 62
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 15
+add
+push constant 63
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 16
+add
+push constant 64
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 17
+add
+push constant 63
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 18
+add
+push constant 62
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 19
+add
+push constant 61
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 20
+add
+push constant 59
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 21
+add
+push constant 56
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 22
+add
+push constant 53
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 23
+add
+push constant 49
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 24
+add
+push constant 45
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 25
+add
+push constant 40
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 26
+add
+push constant 35
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 27
+add
+push constant 30
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 28
+add
+push constant 24
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 29
+add
+push constant 18
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 30
+add
+push constant 12
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 31
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 32
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 33
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 34
+add
+push constant 12
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 35
+add
+push constant 18
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 36
+add
+push constant 24
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 37
+add
+push constant 30
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 38
+add
+push constant 35
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 39
+add
+push constant 40
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 40
+add
+push constant 45
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 41
+add
+push constant 49
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 42
+add
+push constant 53
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 43
+add
+push constant 56
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 44
+add
+push constant 59
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 45
+add
+push constant 61
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 46
+add
+push constant 62
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 47
+add
+push constant 63
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 48
+add
+push constant 64
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 49
+add
+push constant 63
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 50
+add
+push constant 62
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 51
+add
+push constant 61
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 52
+add
+push constant 59
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 53
+add
+push constant 56
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 54
+add
+push constant 53
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 55
+add
+push constant 49
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 56
+add
+push constant 45
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 57
+add
+push constant 40
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 58
+add
+push constant 35
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 59
+add
+push constant 30
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 60
+add
+push constant 24
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 61
+add
+push constant 18
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 62
+add
+push constant 12
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 0
+push constant 63
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 0
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 1
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 2
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 3
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 4
+add
+push constant 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 5
+add
+push constant 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 6
+add
+push constant 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 7
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 8
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 9
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 10
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 11
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 12
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 13
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 14
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 15
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 16
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 17
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 18
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 19
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 20
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 21
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 22
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 23
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 24
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 25
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 26
+add
+push constant 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 27
+add
+push constant 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 28
+add
+push constant 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 29
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 30
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 31
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 32
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 33
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 34
+add
+push constant 1
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 35
+add
+push constant 1
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 36
+add
+push constant 2
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 37
+add
+push constant 3
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 38
+add
+push constant 3
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 39
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 40
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 41
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 42
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 43
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 44
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 45
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 46
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 47
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 48
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 49
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 50
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 51
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 52
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 53
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 54
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 55
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 56
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 57
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 58
+add
+push constant 3
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 59
+add
+push constant 3
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 60
+add
+push constant 2
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 61
+add
+push constant 1
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 62
+add
+push constant 1
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 2
+push constant 63
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 0
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 1
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 2
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 3
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 4
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 5
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 6
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 7
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 8
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 9
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 10
+add
+push constant 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 11
+add
+push constant 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 12
+add
+push constant 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 13
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 14
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 15
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 16
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 17
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 18
+add
+push constant 1
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 19
+add
+push constant 1
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 20
+add
+push constant 2
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 21
+add
+push constant 3
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 22
+add
+push constant 3
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 23
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 24
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 25
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 26
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 27
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 28
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 29
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 30
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 31
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 32
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 33
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 34
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 35
+add
+push constant 6
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 36
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 37
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 38
+add
+push constant 5
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 39
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 40
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 41
+add
+push constant 4
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 42
+add
+push constant 3
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 43
+add
+push constant 3
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 44
+add
+push constant 2
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 45
+add
+push constant 1
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 46
+add
+push constant 1
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 47
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 48
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 49
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 50
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 51
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 52
+add
+push constant 2
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 53
+add
+push constant 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 54
+add
+push constant 3
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 55
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 56
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 57
+add
+push constant 4
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 58
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 59
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 60
+add
+push constant 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 61
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 62
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push static 3
+push constant 63
+add
+push constant 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push argument 5
+pop static 4
+push argument 0
+pop static 5
+push argument 1
+pop static 6
+push argument 2
+push constant 8
+call Math.multiply 2
+pop static 7
+push argument 2
+pop static 8
+push argument 3
+pop static 9
+push argument 4
+pop static 10
+push constant 0
+call Player.reOrient 1
+pop temp 0
+push constant 0
+call Player.reLocate 1
+pop temp 0
+push constant 0
+return
+function Player.reLocate 7
+push static 5
+pop local 2
+push static 7
+pop local 4
+push static 8
+pop local 5
+push static 6
+push static 13
+push argument 0
+call Math.multiply 2
+add
+pop local 3
+push static 9
+push static 14
+push argument 0
+call Math.multiply 2
+add
+pop local 6
+push static 5
+push static 7
+add
+push constant 4
+call Math.multiply 2
+pop local 0
+push constant 0
+not
+pop local 1
+label Label1
+push local 3
+push constant 63
+gt
+not
+if-goto Label2
+push static 4
+push local 0
+push constant 3
+add
+add
+pop pointer 1
+push that 0
+not
+not
+if-goto Label3
+push constant 0
+pop local 1
+goto Label4
+label Label3
+label Label4
+push local 2
+push constant 1
+add
+pop local 2
+push local 3
+push constant 64
+sub
+pop local 3
+goto Label1
+label Label2
+label Label5
+push local 3
+push constant 0
+lt
+not
+if-goto Label6
+push static 4
+push local 0
+push constant 2
+add
+add
+pop pointer 1
+push that 0
+not
+not
+if-goto Label7
+push constant 0
+pop local 1
+goto Label8
+label Label7
+label Label8
+push local 2
+push constant 1
+sub
+pop local 2
+push local 3
+push constant 64
+add
+pop local 3
+goto Label5
+label Label6
+label Label9
+push local 6
+push constant 63
+gt
+not
+if-goto Label10
+push static 4
+push local 0
+push constant 0
+add
+add
+pop pointer 1
+push that 0
+not
+not
+if-goto Label11
+push constant 0
+pop local 1
+goto Label12
+label Label11
+label Label12
+push local 4
+push constant 8
+add
+pop local 4
+push local 5
+push constant 1
+add
+pop local 5
+push local 6
+push constant 64
+sub
+pop local 6
+goto Label9
+label Label10
+label Label13
+push local 6
+push constant 0
+lt
+not
+if-goto Label14
+push static 4
+push local 0
+push constant 1
+add
+add
+pop pointer 1
+push that 0
+not
+not
+if-goto Label15
+push constant 0
+pop local 1
+goto Label16
+label Label15
+label Label16
+push local 4
+push constant 8
+sub
+pop local 4
+push local 5
+push constant 1
+sub
+pop local 5
+push local 6
+push constant 64
+add
+pop local 6
+goto Label13
+label Label14
+push local 1
+not
+if-goto Label17
+push local 2
+pop static 5
+push local 4
+pop static 7
+push local 5
+pop static 8
+push local 3
+pop static 6
+push local 6
+pop static 9
+goto Label18
+label Label17
+label Label18
+push constant 0
+return
+function Player.reOrient 0
+push static 10
+push argument 0
+add
+pop static 10
+push static 10
+push constant 0
+lt
+not
+if-goto Label19
+push static 10
+push constant 64
+add
+pop static 10
+goto Label20
+label Label19
+label Label20
+push static 10
+push constant 63
+gt
+not
+if-goto Label21
+push static 10
+push constant 64
+sub
+pop static 10
+goto Label22
+label Label21
+label Label22
+push static 1
+push static 10
+add
+pop pointer 1
+push that 0
+pop static 12
+push static 0
+push static 10
+add
+pop pointer 1
+push that 0
+pop static 11
+push static 2
+push static 10
+add
+pop pointer 1
+push that 0
+pop static 13
+push static 3
+push static 10
+add
+pop pointer 1
+push that 0
+pop static 14
+push constant 0
+return
+function Player.getLocation 0
+push argument 0
+push constant 0
+add
+push static 5
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push argument 0
+push constant 1
+add
+push static 6
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push argument 0
+push constant 2
+add
+push static 8
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push argument 0
+push constant 3
+add
+push static 9
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push argument 0
+push constant 4
+add
+push static 10
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push argument 0
+push constant 5
+add
+push static 12
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push argument 0
+push constant 6
+add
+push static 11
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function Player.roomNum 0
+push static 5
+push static 7
+add
+return
+function Player.cleanup 0
+push static 0
+call Array.dispose 1
+pop temp 0
+push static 1
+call Array.dispose 1
+pop temp 0
+push static 2
+call Array.dispose 1
+pop temp 0
+push static 3
+call Array.dispose 1
+pop temp 0
+push constant 0
+return
