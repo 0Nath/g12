@@ -28,6 +28,6 @@ class Branching:
     def _commandifgoto(self, command):
         return f"""\t//if goto {self.nomClass}{command["label"]}
         *SP-=1;
-        if (RAM[*SP].i==-1)"""+"{goto" + f""" {self.nomClass}{command["label"]};"""+"""}
+        if (RAM[*SP].i!=0)"""+"{goto" + f""" {self.nomClass}{command["label"]};"""+"""}
         """
 

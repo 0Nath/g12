@@ -60,7 +60,7 @@ push constant 0
 pop local 1
 label Label5
 push local 1
-push constant 400
+push constant 7000
 lt
 not
 if-goto Label6

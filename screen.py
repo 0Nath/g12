@@ -6,6 +6,11 @@ import subprocess
 import ctypes, threading
 import numpy
 
+class Data(ctypes.Union):
+    _fields_ = [
+        ("i", ctypes.c_int16),
+        ("ptr", ctypes.c_void_p)
+    ]
 
 class MemoryAccess:
     def __init__(self):
@@ -24,45 +29,41 @@ class MemoryAccess:
             for line in p.stdout:
                 self.logs.append(line)
         self.vm = ctypes.CDLL("./vm.so")
-        self.ram = (ctypes.c_int32 * 2000000).in_dll(self.vm, "RAM")
+        self.ram = (Data * 1000000).in_dll(self.vm, "RAM")
         self.compiled = True
 
     def run(self):
         self.thread = threading.Thread(target=self.vm.run, daemon=True)
         self.thread.start()
 
-    def readcontent(self,adress):
-        return self.ram[adress*2]
+    def readcontent(self, adress):
+        return self.ram[adress].i
 
-    def writecontent(self,adress,content: int):
-        print(adress,content)
-        self.ram[adress*2] = 32
+    def writecontent(self, adress, content: int):
+        self.ram[adress].i = content
 
     def send_key(self,key:int ):
         #print(key)
         self.writecontent(self.kbd,key)
 
-
     def getscreen(self):
         # 512x256
-        screen = self.ram[self.screen*2:self.kbd*2]
+        screen = self.ram[self.screen:self.kbd]
         screenlist = []
+
         for i in range(256):
             ligne = []
-            offset = 32 * i * 2
-            for j in range(0,64,2):
-                word = screen[offset + j]
+            offset = 32 * i
 
+            for j in range(32):
+                word = screen[offset + j].i
                 for k in range(16):
-                    bit = ((word>>k)&1)
+                    bit = (word >> k) & 1
                     if not bit:
-                        ligne.insert(0,(255, 255, 255))
+                        ligne.insert(0, (255, 255, 255))
                     else:
-                        ligne.insert(0,(0,0,0))
-            screenlist.append(
-                ligne
-            )
-
+                        ligne.insert(0, (0, 0, 0))
+            screenlist.append(ligne)
         return screenlist
 
     def getSP(self):
@@ -98,15 +99,29 @@ class Rendered:
             self.handle_events()
             self.blit_image()
             #print(self.clock.get_fps(),self.memoryaccess.getSP())
-            print(self.memoryaccess.readcontent(24576))
             self.clock.tick()
+
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
-            elif event.type == pygame.KEYDOWN:
-                self.memoryaccess.send_key(event.unicode)
 
+            elif event.type == pygame.KEYDOWN:
+                match event.key:
+                    case pygame.K_LEFT:
+                        self.memoryaccess.send_key(130)
+                    case pygame.K_UP:
+                        self.memoryaccess.send_key(131)
+                    case pygame.K_RIGHT:
+                        self.memoryaccess.send_key(132)
+                    case pygame.K_DOWN:
+                        self.memoryaccess.send_key(133)
+                    case _:
+                        if event.unicode:
+                            self.memoryaccess.send_key(ord(event.unicode[0]))
+
+            elif event.type == pygame.KEYUP:
+                self.memoryaccess.send_key(0)
 
 
 
@@ -147,6 +162,7 @@ class Rendered:
                 else:
                     self.screen.blit(text, (10,  (len(self.memoryaccess.logs)-  index )* self.font_size))
             pygame.display.flip()
+        time.sleep(1)
 
 Rendered(1080)
 

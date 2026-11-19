@@ -2,6 +2,7 @@
 
             #include <stdlib.h>
             #include <stdio.h>
+            #include <stdint.h>
             
             int main(){
                 return 1;
@@ -9,7 +10,7 @@
             
             
             typedef union{
-                int i;
+                int16_t i;
                 void* ptr;
                 } Data;
             volatile Data RAM[1000000];
@@ -17,11 +18,11 @@
             void run(){
             void* LABEL = malloc(sizeof(void*)*10000);
             int size_lbl = 0;
-            int* SP = &(RAM[0].i);
-            int* LCL = &(RAM[1].i);
-            int* ARG = &(RAM[2].i);
-            int* THIS = &(RAM[3].i);
-            int* THAT = &(RAM[4].i);
+            int16_t* SP = &(RAM[0].i);
+            int16_t* LCL = &(RAM[1].i);
+            int16_t* ARG = &(RAM[2].i);
+            int16_t* THIS = &(RAM[3].i);
+            int16_t* THAT = &(RAM[4].i);
             *SP = 256;
             *LCL = 256;
             *ARG = 256;
@@ -1070,7 +1071,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel2
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel2;}
+        if (RAM[*SP].i!=0){goto DisplayLabel2;}
         	//push static 0
         RAM[*SP].i=RAM[22].i;
         *SP+=1;
@@ -1187,7 +1188,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel4
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel4;}
+        if (RAM[*SP].i!=0){goto DisplayLabel4;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -2053,7 +2054,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel6
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel6;}
+        if (RAM[*SP].i!=0){goto DisplayLabel6;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -2080,7 +2081,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel7
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel7;}
+        if (RAM[*SP].i!=0){goto DisplayLabel7;}
         	//push static 23
         RAM[*SP].i=RAM[63].i;
         *SP+=1;
@@ -2088,7 +2089,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel9
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel9;}
+        if (RAM[*SP].i!=0){goto DisplayLabel9;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -2111,7 +2112,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel11
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel11;}
+        if (RAM[*SP].i!=0){goto DisplayLabel11;}
         	//push local 6
         RAM[*SP].i=RAM[(*LCL) + 6].i;
         *SP+=1;
@@ -2155,7 +2156,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel14
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel14;}
+        if (RAM[*SP].i!=0){goto DisplayLabel14;}
         	//push static 7
         RAM[*SP].i=RAM[23].i;
         *SP+=1;
@@ -2258,7 +2259,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel15
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel15;}
+        if (RAM[*SP].i!=0){goto DisplayLabel15;}
         	//push static 24
         RAM[*SP].i=RAM[65].i;
         *SP+=1;
@@ -2266,7 +2267,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel17
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel17;}
+        if (RAM[*SP].i!=0){goto DisplayLabel17;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -2289,7 +2290,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel19
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel19;}
+        if (RAM[*SP].i!=0){goto DisplayLabel19;}
         	//push local 6
         RAM[*SP].i=RAM[(*LCL) + 6].i;
         *SP+=1;
@@ -2333,7 +2334,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel22
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel22;}
+        if (RAM[*SP].i!=0){goto DisplayLabel22;}
         	//push static 8
         RAM[*SP].i=RAM[24].i;
         *SP+=1;
@@ -2436,7 +2437,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel23
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel23;}
+        if (RAM[*SP].i!=0){goto DisplayLabel23;}
         	//push static 25
         RAM[*SP].i=RAM[67].i;
         *SP+=1;
@@ -2444,7 +2445,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel25
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel25;}
+        if (RAM[*SP].i!=0){goto DisplayLabel25;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -2467,7 +2468,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel27
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel27;}
+        if (RAM[*SP].i!=0){goto DisplayLabel27;}
         	//push local 6
         RAM[*SP].i=RAM[(*LCL) + 6].i;
         *SP+=1;
@@ -2511,7 +2512,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel30
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel30;}
+        if (RAM[*SP].i!=0){goto DisplayLabel30;}
         	//push static 9
         RAM[*SP].i=RAM[25].i;
         *SP+=1;
@@ -2614,7 +2615,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel31
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel31;}
+        if (RAM[*SP].i!=0){goto DisplayLabel31;}
         	//push static 26
         RAM[*SP].i=RAM[69].i;
         *SP+=1;
@@ -2622,7 +2623,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel33
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel33;}
+        if (RAM[*SP].i!=0){goto DisplayLabel33;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -2645,7 +2646,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel35
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel35;}
+        if (RAM[*SP].i!=0){goto DisplayLabel35;}
         	//push local 6
         RAM[*SP].i=RAM[(*LCL) + 6].i;
         *SP+=1;
@@ -2689,7 +2690,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel38
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel38;}
+        if (RAM[*SP].i!=0){goto DisplayLabel38;}
         	//push static 10
         RAM[*SP].i=RAM[26].i;
         *SP+=1;
@@ -2792,7 +2793,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel39
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel39;}
+        if (RAM[*SP].i!=0){goto DisplayLabel39;}
         	//push static 27
         RAM[*SP].i=RAM[71].i;
         *SP+=1;
@@ -2800,7 +2801,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel41
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel41;}
+        if (RAM[*SP].i!=0){goto DisplayLabel41;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -2823,7 +2824,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel43
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel43;}
+        if (RAM[*SP].i!=0){goto DisplayLabel43;}
         	//push local 6
         RAM[*SP].i=RAM[(*LCL) + 6].i;
         *SP+=1;
@@ -2867,7 +2868,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel46
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel46;}
+        if (RAM[*SP].i!=0){goto DisplayLabel46;}
         	//push static 11
         RAM[*SP].i=RAM[27].i;
         *SP+=1;
@@ -2970,7 +2971,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel47
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel47;}
+        if (RAM[*SP].i!=0){goto DisplayLabel47;}
         	//push static 28
         RAM[*SP].i=RAM[73].i;
         *SP+=1;
@@ -2978,7 +2979,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel49
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel49;}
+        if (RAM[*SP].i!=0){goto DisplayLabel49;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -3001,7 +3002,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel51
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel51;}
+        if (RAM[*SP].i!=0){goto DisplayLabel51;}
         	//push local 6
         RAM[*SP].i=RAM[(*LCL) + 6].i;
         *SP+=1;
@@ -3045,7 +3046,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel54
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel54;}
+        if (RAM[*SP].i!=0){goto DisplayLabel54;}
         	//push static 12
         RAM[*SP].i=RAM[28].i;
         *SP+=1;
@@ -3148,7 +3149,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel55
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel55;}
+        if (RAM[*SP].i!=0){goto DisplayLabel55;}
         	//push static 29
         RAM[*SP].i=RAM[75].i;
         *SP+=1;
@@ -3156,7 +3157,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel57
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel57;}
+        if (RAM[*SP].i!=0){goto DisplayLabel57;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -3179,7 +3180,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel59
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel59;}
+        if (RAM[*SP].i!=0){goto DisplayLabel59;}
         	//push local 6
         RAM[*SP].i=RAM[(*LCL) + 6].i;
         *SP+=1;
@@ -3223,7 +3224,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel62
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel62;}
+        if (RAM[*SP].i!=0){goto DisplayLabel62;}
         	//push static 13
         RAM[*SP].i=RAM[29].i;
         *SP+=1;
@@ -3326,7 +3327,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel63
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel63;}
+        if (RAM[*SP].i!=0){goto DisplayLabel63;}
         	//push static 30
         RAM[*SP].i=RAM[77].i;
         *SP+=1;
@@ -3334,7 +3335,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel65
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel65;}
+        if (RAM[*SP].i!=0){goto DisplayLabel65;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -3357,7 +3358,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel67
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel67;}
+        if (RAM[*SP].i!=0){goto DisplayLabel67;}
         	//push local 6
         RAM[*SP].i=RAM[(*LCL) + 6].i;
         *SP+=1;
@@ -3401,7 +3402,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel70
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel70;}
+        if (RAM[*SP].i!=0){goto DisplayLabel70;}
         	//push static 14
         RAM[*SP].i=RAM[30].i;
         *SP+=1;
@@ -17985,7 +17986,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto DisplayLabel72
         *SP-=1;
-        if (RAM[*SP].i==-1){goto DisplayLabel72;}
+        if (RAM[*SP].i!=0){goto DisplayLabel72;}
         	//CALL KeyboardpkeyPressed
         
         RAM[*SP].ptr=&&returnaddrDisplayKeyboardpkeyPressed538;
@@ -33082,7 +33083,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel1
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel1;}
+        if (RAM[*SP].i!=0){goto StringLabel1;}
         	//push constant 1
         RAM[*SP].i=1;
         *SP+=1;
@@ -33260,7 +33261,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel3
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel3;}
+        if (RAM[*SP].i!=0){goto StringLabel3;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -33336,7 +33337,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel5
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel5;}
+        if (RAM[*SP].i!=0){goto StringLabel5;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -33390,7 +33391,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel7
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel7;}
+        if (RAM[*SP].i!=0){goto StringLabel7;}
         	//push argument 1
         RAM[*SP].i=RAM[(*ARG) + 1].i;
         *SP+=1;
@@ -33441,7 +33442,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel9
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel9;}
+        if (RAM[*SP].i!=0){goto StringLabel9;}
         	//push this 0
         RAM[*SP].i=RAM[(*THIS) + 0].i;
         *SP+=1;
@@ -33516,7 +33517,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel11
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel11;}
+        if (RAM[*SP].i!=0){goto StringLabel11;}
         	//push this 2
         RAM[*SP].i=RAM[(*THIS) + 2].i;
         *SP+=1;
@@ -33663,7 +33664,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel14
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel14;}
+        if (RAM[*SP].i!=0){goto StringLabel14;}
         	//push this 0
         RAM[*SP].i=RAM[(*THIS) + 0].i;
         *SP+=1;
@@ -33709,7 +33710,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel15
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel15;}
+        if (RAM[*SP].i!=0){goto StringLabel15;}
         	//push local 5
         RAM[*SP].i=RAM[(*LCL) + 5].i;
         *SP+=1;
@@ -33728,7 +33729,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel17
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel17;}
+        if (RAM[*SP].i!=0){goto StringLabel17;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -33762,7 +33763,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel19
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel19;}
+        if (RAM[*SP].i!=0){goto StringLabel19;}
         	//push local 2
         RAM[*SP].i=RAM[(*LCL) + 2].i;
         *SP+=1;
@@ -33849,7 +33850,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel21
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel21;}
+        if (RAM[*SP].i!=0){goto StringLabel21;}
         	//push local 2
         RAM[*SP].i=RAM[(*LCL) + 2].i;
         *SP+=1;
@@ -33914,7 +33915,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel23
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel23;}
+        if (RAM[*SP].i!=0){goto StringLabel23;}
         	//push argument 1
         RAM[*SP].i=RAM[(*ARG) + 1].i;
         *SP+=1;
@@ -34089,7 +34090,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel25
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel25;}
+        if (RAM[*SP].i!=0){goto StringLabel25;}
         	//push temp 0
         RAM[*SP].i=RAM[3+0].i;
         *SP+=1;
@@ -34146,7 +34147,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel28
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel28;}
+        if (RAM[*SP].i!=0){goto StringLabel28;}
         	//push temp 0
         RAM[*SP].i=RAM[3+0].i;
         *SP+=1;
@@ -34408,7 +34409,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto StringLabel29
         *SP-=1;
-        if (RAM[*SP].i==-1){goto StringLabel29;}
+        if (RAM[*SP].i!=0){goto StringLabel29;}
         	//push constant 6
         RAM[*SP].i=6;
         *SP+=1;
@@ -46957,7 +46958,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel2
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel2;}
+        if (RAM[*SP].i!=0){goto WallsLabel2;}
         	//push local 6
         RAM[*SP].i=RAM[(*LCL) + 6].i;
         *SP+=1;
@@ -46994,7 +46995,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel3
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel3;}
+        if (RAM[*SP].i!=0){goto WallsLabel3;}
         	//push local 7
         RAM[*SP].i=RAM[(*LCL) + 7].i;
         *SP+=1;
@@ -47022,7 +47023,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel5
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel5;}
+        if (RAM[*SP].i!=0){goto WallsLabel5;}
         	//push local 7
         RAM[*SP].i=RAM[(*LCL) + 7].i;
         *SP+=1;
@@ -47050,7 +47051,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel7
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel7;}
+        if (RAM[*SP].i!=0){goto WallsLabel7;}
         	//push local 7
         RAM[*SP].i=RAM[(*LCL) + 7].i;
         *SP+=1;
@@ -47077,7 +47078,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel9
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel9;}
+        if (RAM[*SP].i!=0){goto WallsLabel9;}
         	//push constant 2048
         RAM[*SP].i=2048;
         *SP+=1;
@@ -47112,7 +47113,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel11
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel11;}
+        if (RAM[*SP].i!=0){goto WallsLabel11;}
         	//push local 7
         RAM[*SP].i=RAM[(*LCL) + 7].i;
         *SP+=1;
@@ -47170,7 +47171,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel13
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel13;}
+        if (RAM[*SP].i!=0){goto WallsLabel13;}
         	//push static 8
         RAM[*SP].i=RAM[86].i;
         *SP+=1;
@@ -47274,7 +47275,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel15
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel15;}
+        if (RAM[*SP].i!=0){goto WallsLabel15;}
         	//push static 10
         RAM[*SP].i=RAM[87].i;
         *SP+=1;
@@ -47320,7 +47321,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel17
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel17;}
+        if (RAM[*SP].i!=0){goto WallsLabel17;}
         	//push static 10
         RAM[*SP].i=RAM[87].i;
         *SP+=1;
@@ -47360,7 +47361,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel19
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel19;}
+        if (RAM[*SP].i!=0){goto WallsLabel19;}
         	//push constant 64
         RAM[*SP].i=64;
         *SP+=1;
@@ -47551,7 +47552,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel21
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel21;}
+        if (RAM[*SP].i!=0){goto WallsLabel21;}
         	//push local 14
         RAM[*SP].i=RAM[(*LCL) + 14].i;
         *SP+=1;
@@ -47651,7 +47652,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel23
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel23;}
+        if (RAM[*SP].i!=0){goto WallsLabel23;}
         	//push local 24
         RAM[*SP].i=RAM[(*LCL) + 24].i;
         *SP+=1;
@@ -47774,7 +47775,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel26
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel26;}
+        if (RAM[*SP].i!=0){goto WallsLabel26;}
         	//push local 21
         RAM[*SP].i=RAM[(*LCL) + 21].i;
         *SP+=1;
@@ -47860,7 +47861,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel27
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel27;}
+        if (RAM[*SP].i!=0){goto WallsLabel27;}
         	//push local 24
         RAM[*SP].i=RAM[(*LCL) + 24].i;
         *SP+=1;
@@ -47994,7 +47995,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel29
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel29;}
+        if (RAM[*SP].i!=0){goto WallsLabel29;}
         	//push local 10
         RAM[*SP].i=RAM[(*LCL) + 10].i;
         *SP+=1;
@@ -48103,7 +48104,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel31
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel31;}
+        if (RAM[*SP].i!=0){goto WallsLabel31;}
         	//push constant 32767
         RAM[*SP].i=32767;
         *SP+=1;
@@ -48191,7 +48192,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel33
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel33;}
+        if (RAM[*SP].i!=0){goto WallsLabel33;}
         	//push constant 64
         RAM[*SP].i=64;
         *SP+=1;
@@ -48382,7 +48383,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel35
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel35;}
+        if (RAM[*SP].i!=0){goto WallsLabel35;}
         	//push local 12
         RAM[*SP].i=RAM[(*LCL) + 12].i;
         *SP+=1;
@@ -48482,7 +48483,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel37
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel37;}
+        if (RAM[*SP].i!=0){goto WallsLabel37;}
         	//push local 23
         RAM[*SP].i=RAM[(*LCL) + 23].i;
         *SP+=1;
@@ -48605,7 +48606,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel40
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel40;}
+        if (RAM[*SP].i!=0){goto WallsLabel40;}
         	//push local 22
         RAM[*SP].i=RAM[(*LCL) + 22].i;
         *SP+=1;
@@ -48691,7 +48692,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel41
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel41;}
+        if (RAM[*SP].i!=0){goto WallsLabel41;}
         	//push local 23
         RAM[*SP].i=RAM[(*LCL) + 23].i;
         *SP+=1;
@@ -48825,7 +48826,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel43
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel43;}
+        if (RAM[*SP].i!=0){goto WallsLabel43;}
         	//push local 10
         RAM[*SP].i=RAM[(*LCL) + 10].i;
         *SP+=1;
@@ -48934,7 +48935,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel45
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel45;}
+        if (RAM[*SP].i!=0){goto WallsLabel45;}
         	//push constant 32767
         RAM[*SP].i=32767;
         *SP+=1;
@@ -49011,7 +49012,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel47
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel47;}
+        if (RAM[*SP].i!=0){goto WallsLabel47;}
         	//push argument 1
         RAM[*SP].i=RAM[(*ARG) + 1].i;
         *SP+=1;
@@ -49048,7 +49049,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel49
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel49;}
+        if (RAM[*SP].i!=0){goto WallsLabel49;}
         	//push argument 2
         RAM[*SP].i=RAM[(*ARG) + 2].i;
         *SP+=1;
@@ -49218,7 +49219,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel51
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel51;}
+        if (RAM[*SP].i!=0){goto WallsLabel51;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -49256,7 +49257,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel53
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel53;}
+        if (RAM[*SP].i!=0){goto WallsLabel53;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -49315,7 +49316,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel55
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel55;}
+        if (RAM[*SP].i!=0){goto WallsLabel55;}
         	//push argument 2
         RAM[*SP].i=RAM[(*ARG) + 2].i;
         *SP+=1;
@@ -49485,7 +49486,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel57
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel57;}
+        if (RAM[*SP].i!=0){goto WallsLabel57;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -49523,7 +49524,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel59
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel59;}
+        if (RAM[*SP].i!=0){goto WallsLabel59;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -49583,7 +49584,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel61
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel61;}
+        if (RAM[*SP].i!=0){goto WallsLabel61;}
         	//push static 6
         RAM[*SP].i=RAM[88].i;
         *SP+=1;
@@ -49596,7 +49597,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel63
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel63;}
+        if (RAM[*SP].i!=0){goto WallsLabel63;}
         	//push static 0
         RAM[*SP].i=RAM[81].i;
         *SP+=1;
@@ -49720,7 +49721,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto WallsLabel65
         *SP-=1;
-        if (RAM[*SP].i==-1){goto WallsLabel65;}
+        if (RAM[*SP].i!=0){goto WallsLabel65;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -89885,7 +89886,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel2
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel2;}
+        if (RAM[*SP].i!=0){goto PlayerLabel2;}
         	//push static 4
         RAM[*SP].i=RAM[94].i;
         *SP+=1;
@@ -89913,7 +89914,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel3
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel3;}
+        if (RAM[*SP].i!=0){goto PlayerLabel3;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -89962,7 +89963,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel6
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel6;}
+        if (RAM[*SP].i!=0){goto PlayerLabel6;}
         	//push static 4
         RAM[*SP].i=RAM[94].i;
         *SP+=1;
@@ -89990,7 +89991,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel7
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel7;}
+        if (RAM[*SP].i!=0){goto PlayerLabel7;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -90039,7 +90040,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel10
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel10;}
+        if (RAM[*SP].i!=0){goto PlayerLabel10;}
         	//push static 4
         RAM[*SP].i=RAM[94].i;
         *SP+=1;
@@ -90067,7 +90068,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel11
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel11;}
+        if (RAM[*SP].i!=0){goto PlayerLabel11;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -90128,7 +90129,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel14
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel14;}
+        if (RAM[*SP].i!=0){goto PlayerLabel14;}
         	//push static 4
         RAM[*SP].i=RAM[94].i;
         *SP+=1;
@@ -90156,7 +90157,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel15
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel15;}
+        if (RAM[*SP].i!=0){goto PlayerLabel15;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -90211,7 +90212,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel17
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel17;}
+        if (RAM[*SP].i!=0){goto PlayerLabel17;}
         	//push local 2
         RAM[*SP].i=RAM[(*LCL) + 2].i;
         *SP+=1;
@@ -90286,7 +90287,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel19
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel19;}
+        if (RAM[*SP].i!=0){goto PlayerLabel19;}
         	//push static 10
         RAM[*SP].i=RAM[100].i;
         *SP+=1;
@@ -90314,7 +90315,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto PlayerLabel21
         *SP-=1;
-        if (RAM[*SP].i==-1){goto PlayerLabel21;}
+        if (RAM[*SP].i!=0){goto PlayerLabel21;}
         	//push static 10
         RAM[*SP].i=RAM[100].i;
         *SP+=1;
@@ -90935,7 +90936,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel1
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel1;}
+        if (RAM[*SP].i!=0){goto MemoryLabel1;}
         	//push constant 5
         RAM[*SP].i=5;
         *SP+=1;
@@ -91016,7 +91017,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel4
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel4;}
+        if (RAM[*SP].i!=0){goto MemoryLabel4;}
         	//push local 1
         RAM[*SP].i=RAM[(*LCL) + 1].i;
         *SP+=1;
@@ -91062,7 +91063,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel5
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel5;}
+        if (RAM[*SP].i!=0){goto MemoryLabel5;}
         	//push local 1
         RAM[*SP].i=RAM[(*LCL) + 1].i;
         *SP+=1;
@@ -91108,7 +91109,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel7
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel7;}
+        if (RAM[*SP].i!=0){goto MemoryLabel7;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -91148,7 +91149,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel9
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel9;}
+        if (RAM[*SP].i!=0){goto MemoryLabel9;}
         	//push local 2
         RAM[*SP].i=RAM[(*LCL) + 2].i;
         *SP+=1;
@@ -91215,7 +91216,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel11
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel11;}
+        if (RAM[*SP].i!=0){goto MemoryLabel11;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -91375,7 +91376,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel13
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel13;}
+        if (RAM[*SP].i!=0){goto MemoryLabel13;}
         	//push static 2
         RAM[*SP].i=RAM[107].i;
         *SP+=1;
@@ -91383,7 +91384,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel15
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel15;}
+        if (RAM[*SP].i!=0){goto MemoryLabel15;}
         	//CALL Memorypdefrag
         
         RAM[*SP].ptr=&&returnaddrMemoryMemorypdefrag1;
@@ -91557,7 +91558,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel18
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel18;}
+        if (RAM[*SP].i!=0){goto MemoryLabel18;}
         	//push local 3
         RAM[*SP].i=RAM[(*LCL) + 3].i;
         *SP+=1;
@@ -91570,7 +91571,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel19
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel19;}
+        if (RAM[*SP].i!=0){goto MemoryLabel19;}
         	//push local 3
         RAM[*SP].i=RAM[(*LCL) + 3].i;
         *SP+=1;
@@ -91607,7 +91608,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel21
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel21;}
+        if (RAM[*SP].i!=0){goto MemoryLabel21;}
         	//push local 3
         RAM[*SP].i=RAM[(*LCL) + 3].i;
         *SP+=1;
@@ -91679,7 +91680,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel23
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel23;}
+        if (RAM[*SP].i!=0){goto MemoryLabel23;}
         	//push local 1
         RAM[*SP].i=RAM[(*LCL) + 1].i;
         *SP+=1;
@@ -91775,7 +91776,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel26
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel26;}
+        if (RAM[*SP].i!=0){goto MemoryLabel26;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -91806,7 +91807,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel27
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel27;}
+        if (RAM[*SP].i!=0){goto MemoryLabel27;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -91857,7 +91858,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MemoryLabel29
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MemoryLabel29;}
+        if (RAM[*SP].i!=0){goto MemoryLabel29;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -92202,7 +92203,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto SysLabel2
         *SP-=1;
-        if (RAM[*SP].i==-1){goto SysLabel2;}
+        if (RAM[*SP].i!=0){goto SysLabel2;}
         	 goto SysLabel1;
         	SysLabel2 :
         	//push constant 0
@@ -92513,7 +92514,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto SysLabel4
         *SP-=1;
-        if (RAM[*SP].i==-1){goto SysLabel4;}
+        if (RAM[*SP].i!=0){goto SysLabel4;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -92533,7 +92534,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto SysLabel6
         *SP-=1;
-        if (RAM[*SP].i==-1){goto SysLabel6;}
+        if (RAM[*SP].i!=0){goto SysLabel6;}
         	//push local 1
         RAM[*SP].i=RAM[(*LCL) + 1].i;
         *SP+=1;
@@ -92735,7 +92736,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel2
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel2;}
+        if (RAM[*SP].i!=0){goto MathLabel2;}
         	//push static 0
         RAM[*SP].i=RAM[108].i;
         *SP+=1;
@@ -92834,7 +92835,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel4
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel4;}
+        if (RAM[*SP].i!=0){goto MathLabel4;}
         	//push argument 1
         RAM[*SP].i=RAM[(*ARG) + 1].i;
         *SP+=1;
@@ -92867,7 +92868,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel5
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel5;}
+        if (RAM[*SP].i!=0){goto MathLabel5;}
         	//push local 1
         RAM[*SP].i=RAM[(*LCL) + 1].i;
         *SP+=1;
@@ -92938,7 +92939,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel7
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel7;}
+        if (RAM[*SP].i!=0){goto MathLabel7;}
         	//push constant 3
         RAM[*SP].i=3;
         *SP+=1;
@@ -93091,7 +93092,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel9
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel9;}
+        if (RAM[*SP].i!=0){goto MathLabel9;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -93138,7 +93139,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel11
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel11;}
+        if (RAM[*SP].i!=0){goto MathLabel11;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -93166,7 +93167,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel13
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel13;}
+        if (RAM[*SP].i!=0){goto MathLabel13;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -93274,7 +93275,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel15
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel15;}
+        if (RAM[*SP].i!=0){goto MathLabel15;}
         	//push local 1
         RAM[*SP].i=RAM[(*LCL) + 1].i;
         *SP+=1;
@@ -93340,7 +93341,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel18
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel18;}
+        if (RAM[*SP].i!=0){goto MathLabel18;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -93424,7 +93425,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel19
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel19;}
+        if (RAM[*SP].i!=0){goto MathLabel19;}
         	//push local 2
         RAM[*SP].i=RAM[(*LCL) + 2].i;
         *SP+=1;
@@ -93477,7 +93478,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel21
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel21;}
+        if (RAM[*SP].i!=0){goto MathLabel21;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -93524,7 +93525,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel23
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel23;}
+        if (RAM[*SP].i!=0){goto MathLabel23;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -93569,7 +93570,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MathLabel25
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MathLabel25;}
+        if (RAM[*SP].i!=0){goto MathLabel25;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -93920,7 +93921,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel2
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel2;}
+        if (RAM[*SP].i!=0){goto MainLabel2;}
         	//CALL KeyboardpkeyPressed
         
         RAM[*SP].ptr=&&returnaddrMainKeyboardpkeyPressed8;
@@ -93964,7 +93965,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel4
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel4;}
+        if (RAM[*SP].i!=0){goto MainLabel4;}
         	//CALL KeyboardpkeyPressed
         
         RAM[*SP].ptr=&&returnaddrMainKeyboardpkeyPressed9;
@@ -94010,7 +94011,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel6
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel6;}
+        if (RAM[*SP].i!=0){goto MainLabel6;}
         	//CALL KeyboardpkeyPressed
         
         RAM[*SP].ptr=&&returnaddrMainKeyboardpkeyPressed10;
@@ -94051,7 +94052,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel8
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel8;}
+        if (RAM[*SP].i!=0){goto MainLabel8;}
         	//push local 3
         RAM[*SP].i=RAM[(*LCL) + 3].i;
         *SP+=1;
@@ -94075,7 +94076,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel9
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel9;}
+        if (RAM[*SP].i!=0){goto MainLabel9;}
         	//push constant 4
         RAM[*SP].i=4;
         *SP+=1;
@@ -94105,7 +94106,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel11
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel11;}
+        if (RAM[*SP].i!=0){goto MainLabel11;}
         	//push local 15
         RAM[*SP].i=RAM[(*LCL) + 15].i;
         *SP+=1;
@@ -94160,7 +94161,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel13
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel13;}
+        if (RAM[*SP].i!=0){goto MainLabel13;}
         	//push local 15
         RAM[*SP].i=RAM[(*LCL) + 15].i;
         *SP+=1;
@@ -94217,7 +94218,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel15
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel15;}
+        if (RAM[*SP].i!=0){goto MainLabel15;}
         	//push local 15
         RAM[*SP].i=RAM[(*LCL) + 15].i;
         *SP+=1;
@@ -94274,7 +94275,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel17
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel17;}
+        if (RAM[*SP].i!=0){goto MainLabel17;}
         	//push local 15
         RAM[*SP].i=RAM[(*LCL) + 15].i;
         *SP+=1;
@@ -94335,7 +94336,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel19
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel19;}
+        if (RAM[*SP].i!=0){goto MainLabel19;}
         	//push local 9
         RAM[*SP].i=RAM[(*LCL) + 9].i;
         *SP+=1;
@@ -94348,7 +94349,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel21
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel21;}
+        if (RAM[*SP].i!=0){goto MainLabel21;}
         	//push local 9
         RAM[*SP].i=RAM[(*LCL) + 9].i;
         *SP+=1;
@@ -94404,7 +94405,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel23
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel23;}
+        if (RAM[*SP].i!=0){goto MainLabel23;}
         	//push local 11
         RAM[*SP].i=RAM[(*LCL) + 11].i;
         *SP+=1;
@@ -94460,7 +94461,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel25
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel25;}
+        if (RAM[*SP].i!=0){goto MainLabel25;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -94490,7 +94491,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel27
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel27;}
+        if (RAM[*SP].i!=0){goto MainLabel27;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -94573,7 +94574,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel29
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel29;}
+        if (RAM[*SP].i!=0){goto MainLabel29;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -94617,7 +94618,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel31
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel31;}
+        if (RAM[*SP].i!=0){goto MainLabel31;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -94744,7 +94745,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel33
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel33;}
+        if (RAM[*SP].i!=0){goto MainLabel33;}
         	//CALL DisplaypdrawSightFired
         
         RAM[*SP].ptr=&&returnaddrMainDisplaypdrawSightFired22;
@@ -94811,7 +94812,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel35
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel35;}
+        if (RAM[*SP].i!=0){goto MainLabel35;}
         	//CALL DisplaypdrawPistolFired
         
         RAM[*SP].ptr=&&returnaddrMainDisplaypdrawPistolFired24;
@@ -94965,7 +94966,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel37
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel37;}
+        if (RAM[*SP].i!=0){goto MainLabel37;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -95030,7 +95031,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel39
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel39;}
+        if (RAM[*SP].i!=0){goto MainLabel39;}
         	//push constant 5
         RAM[*SP].i=5;
         *SP+=1;
@@ -95375,7 +95376,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel42
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel42;}
+        if (RAM[*SP].i!=0){goto MainLabel42;}
         	//push local 13
         RAM[*SP].i=RAM[(*LCL) + 13].i;
         *SP+=1;
@@ -96249,7 +96250,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel44
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel44;}
+        if (RAM[*SP].i!=0){goto MainLabel44;}
         	//push local 13
         RAM[*SP].i=RAM[(*LCL) + 13].i;
         *SP+=1;
@@ -96771,7 +96772,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel46
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel46;}
+        if (RAM[*SP].i!=0){goto MainLabel46;}
         	//CALL KeyboardpkeyPressed
         
         RAM[*SP].ptr=&&returnaddrMainKeyboardpkeyPressed84;
@@ -96843,7 +96844,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto MainLabel48
         *SP-=1;
-        if (RAM[*SP].i==-1){goto MainLabel48;}
+        if (RAM[*SP].i!=0){goto MainLabel48;}
         	//CALL KeyboardpkeyPressed
         
         RAM[*SP].ptr=&&returnaddrMainKeyboardpkeyPressed85;
@@ -97140,7 +97141,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel2
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel2;}
+        if (RAM[*SP].i!=0){goto ScreenLabel2;}
         	//push static 1
         RAM[*SP].i=RAM[111].i;
         *SP+=1;
@@ -97227,7 +97228,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel4
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel4;}
+        if (RAM[*SP].i!=0){goto ScreenLabel4;}
         	//push static 0
         RAM[*SP].i=RAM[109].i;
         *SP+=1;
@@ -97351,7 +97352,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel5
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel5;}
+        if (RAM[*SP].i!=0){goto ScreenLabel5;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -97579,7 +97580,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel7
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel7;}
+        if (RAM[*SP].i!=0){goto ScreenLabel7;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -97673,7 +97674,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel9
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel9;}
+        if (RAM[*SP].i!=0){goto ScreenLabel9;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -97735,7 +97736,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel11
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel11;}
+        if (RAM[*SP].i!=0){goto ScreenLabel11;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -97800,7 +97801,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel13
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel13;}
+        if (RAM[*SP].i!=0){goto ScreenLabel13;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -97933,7 +97934,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel15
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel15;}
+        if (RAM[*SP].i!=0){goto ScreenLabel15;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -97961,7 +97962,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel17
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel17;}
+        if (RAM[*SP].i!=0){goto ScreenLabel17;}
         	//push argument 1
         RAM[*SP].i=RAM[(*ARG) + 1].i;
         *SP+=1;
@@ -97995,7 +97996,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel19
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel19;}
+        if (RAM[*SP].i!=0){goto ScreenLabel19;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -98017,7 +98018,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel21
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel21;}
+        if (RAM[*SP].i!=0){goto ScreenLabel21;}
         	//push constant 255
         RAM[*SP].i=255;
         *SP+=1;
@@ -98190,7 +98191,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel24
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel24;}
+        if (RAM[*SP].i!=0){goto ScreenLabel24;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -98291,7 +98292,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel25
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel25;}
+        if (RAM[*SP].i!=0){goto ScreenLabel25;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -98319,7 +98320,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel27
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel27;}
+        if (RAM[*SP].i!=0){goto ScreenLabel27;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -98353,7 +98354,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel29
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel29;}
+        if (RAM[*SP].i!=0){goto ScreenLabel29;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -98375,7 +98376,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel31
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel31;}
+        if (RAM[*SP].i!=0){goto ScreenLabel31;}
         	//push constant 511
         RAM[*SP].i=511;
         *SP+=1;
@@ -98520,7 +98521,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel34
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel34;}
+        if (RAM[*SP].i!=0){goto ScreenLabel34;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -98544,7 +98545,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel35
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel35;}
+        if (RAM[*SP].i!=0){goto ScreenLabel35;}
         	//push constant 1
         RAM[*SP].i=1;
         *SP+=1;
@@ -98585,7 +98586,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel37
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel37;}
+        if (RAM[*SP].i!=0){goto ScreenLabel37;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -98669,7 +98670,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel39
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel39;}
+        if (RAM[*SP].i!=0){goto ScreenLabel39;}
         	//push argument 1
         RAM[*SP].i=RAM[(*ARG) + 1].i;
         *SP+=1;
@@ -98756,7 +98757,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel42
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel42;}
+        if (RAM[*SP].i!=0){goto ScreenLabel42;}
         	//push local 3
         RAM[*SP].i=RAM[(*LCL) + 3].i;
         *SP+=1;
@@ -98873,7 +98874,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel43
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel43;}
+        if (RAM[*SP].i!=0){goto ScreenLabel43;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -98955,7 +98956,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel45
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel45;}
+        if (RAM[*SP].i!=0){goto ScreenLabel45;}
         	//push constant 1
         RAM[*SP].i=1;
         *SP+=1;
@@ -99038,7 +99039,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel48
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel48;}
+        if (RAM[*SP].i!=0){goto ScreenLabel48;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -99097,7 +99098,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel49
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel49;}
+        if (RAM[*SP].i!=0){goto ScreenLabel49;}
         	//push local 2
         RAM[*SP].i=RAM[(*LCL) + 2].i;
         *SP+=1;
@@ -99208,7 +99209,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel51
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel51;}
+        if (RAM[*SP].i!=0){goto ScreenLabel51;}
         	//push argument 1
         RAM[*SP].i=RAM[(*ARG) + 1].i;
         *SP+=1;
@@ -99263,7 +99264,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel54
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel54;}
+        if (RAM[*SP].i!=0){goto ScreenLabel54;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -99436,7 +99437,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto ScreenLabel56
         *SP-=1;
-        if (RAM[*SP].i==-1){goto ScreenLabel56;}
+        if (RAM[*SP].i!=0){goto ScreenLabel56;}
         	//push local 1
         RAM[*SP].i=RAM[(*LCL) + 1].i;
         *SP+=1;
@@ -105309,7 +105310,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto OutputLabel1
         *SP-=1;
-        if (RAM[*SP].i==-1){goto OutputLabel1;}
+        if (RAM[*SP].i!=0){goto OutputLabel1;}
         	//push constant 64
         RAM[*SP].i=64;
         *SP+=1;
@@ -105349,7 +105350,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto OutputLabel3
         *SP-=1;
-        if (RAM[*SP].i==-1){goto OutputLabel3;}
+        if (RAM[*SP].i!=0){goto OutputLabel3;}
         	//push static 4
         RAM[*SP].i=RAM[114].i;
         *SP+=1;
@@ -105389,7 +105390,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto OutputLabel5
         *SP-=1;
-        if (RAM[*SP].i==-1){goto OutputLabel5;}
+        if (RAM[*SP].i!=0){goto OutputLabel5;}
         	//push constant 23
         RAM[*SP].i=23;
         *SP+=1;
@@ -105417,7 +105418,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto OutputLabel7
         *SP-=1;
-        if (RAM[*SP].i==-1){goto OutputLabel7;}
+        if (RAM[*SP].i!=0){goto OutputLabel7;}
         	//push static 3
         RAM[*SP].i=RAM[113].i;
         *SP+=1;
@@ -105473,7 +105474,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto OutputLabel9
         *SP-=1;
-        if (RAM[*SP].i==-1){goto OutputLabel9;}
+        if (RAM[*SP].i!=0){goto OutputLabel9;}
         	//push constant 31
         RAM[*SP].i=31;
         *SP+=1;
@@ -105716,7 +105717,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto OutputLabel12
         *SP-=1;
-        if (RAM[*SP].i==-1){goto OutputLabel12;}
+        if (RAM[*SP].i!=0){goto OutputLabel12;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -105765,7 +105766,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto OutputLabel13
         *SP-=1;
-        if (RAM[*SP].i==-1){goto OutputLabel13;}
+        if (RAM[*SP].i!=0){goto OutputLabel13;}
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -105952,7 +105953,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto OutputLabel16
         *SP-=1;
-        if (RAM[*SP].i==-1){goto OutputLabel16;}
+        if (RAM[*SP].i!=0){goto OutputLabel16;}
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -106756,7 +106757,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel2
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel2;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel2;}
         	//CALL KeyboardpkeyPressed
         
         RAM[*SP].ptr=&&returnaddrKeyboardKeyboardpkeyPressed1;
@@ -106824,7 +106825,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel4
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel4;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel4;}
         	 goto KeyboardLabel3;
         	KeyboardLabel4 :
         	//push local 0
@@ -106861,7 +106862,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel5
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel5;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel5;}
         	//CALL Outputpprintln
         
         RAM[*SP].ptr=&&returnaddrKeyboardOutputpprintln4;
@@ -106927,7 +106928,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel7
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel7;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel7;}
         	//CALL OutputpbackSpace
         
         RAM[*SP].ptr=&&returnaddrKeyboardOutputpbackSpace6;
@@ -106982,7 +106983,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel9
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel9;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel9;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -107118,7 +107119,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel12
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel12;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel12;}
         	//CALL KeyboardpreadChar
         
         RAM[*SP].ptr=&&returnaddrKeyboardKeyboardpreadChar10;
@@ -107181,7 +107182,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel13
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel13;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel13;}
         	//push constant 0
         RAM[*SP].i=0;
         *SP+=1;
@@ -107260,7 +107261,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel15
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel15;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel15;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -107318,7 +107319,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel17
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel17;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel17;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;
@@ -107393,7 +107394,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel19
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel19;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel19;}
         	//push local 3
         RAM[*SP].i=RAM[(*LCL) + 3].i;
         *SP+=1;
@@ -107718,7 +107719,7 @@
         RAM[*SP-1].i = ~ RAM[*SP -1].i;
         	//if goto KeyboardLabel22
         *SP-=1;
-        if (RAM[*SP].i==-1){goto KeyboardLabel22;}
+        if (RAM[*SP].i!=0){goto KeyboardLabel22;}
         	//push local 0
         RAM[*SP].i=RAM[(*LCL) + 0].i;
         *SP+=1;

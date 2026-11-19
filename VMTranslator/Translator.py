@@ -33,6 +33,7 @@ class Translator:
             self.BOOTSTRAP = """
             #include <stdlib.h>
             #include <stdio.h>
+            #include <stdint.h>
             
             int main(){
                 return 1;
@@ -40,7 +41,7 @@ class Translator:
             
             
             typedef union{
-                int i;
+                int16_t i;
                 void* ptr;
                 } Data;
             volatile Data RAM[1000000];
@@ -48,11 +49,11 @@ class Translator:
             void run(){
             void* LABEL = malloc(sizeof(void*)*10000);
             int size_lbl = 0;
-            int* SP = &(RAM[0].i);
-            int* LCL = &(RAM[1].i);
-            int* ARG = &(RAM[2].i);
-            int* THIS = &(RAM[3].i);
-            int* THAT = &(RAM[4].i);
+            int16_t* SP = &(RAM[0].i);
+            int16_t* LCL = &(RAM[1].i);
+            int16_t* ARG = &(RAM[2].i);
+            int16_t* THIS = &(RAM[3].i);
+            int16_t* THAT = &(RAM[4].i);
             *SP = 256;
             *LCL = 256;
             *ARG = 256;
