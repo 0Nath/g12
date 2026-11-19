@@ -65,7 +65,7 @@ class Function:
         *THAT = RAM[*LCL-1].i;
         *THIS = RAM[*LCL-2].i;
         *ARG = RAM[*LCL-3].i;
-        void* ptr = RAM[*LCL-5].ptr;
+        ptr = RAM[*LCL-5].ptr;
         *LCL = RAM[*LCL-4].i;
         goto *ptr;
         """

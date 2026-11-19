@@ -49,12 +49,8 @@ class Pushpop:
         nom = self.nomClass
         p = command['parameter']
         return f"""\t//push static {p}
-        @{nom}.{p}
-        D=M
-        @SP
-        AM=M+1
-        A=A-1
-        M=D
+        RAM[*SP]={nom}_{p};
+        *SP+=1;
         """
 
     def _commandpushtemp(self, command): #charge ram[self.temp+p] sur sp
@@ -92,12 +88,10 @@ class Pushpop:
         nom = self.nomClass
         p = command['parameter']
         return f"""\t//pop static {p}
-        @SP
-        AM=M-1
-        D=M
-        @{nom}.{p}
-        M=D
-        """
+        *SP-=1;
+        Data {nom}_{p} = RAM[*SP];
+        """ 
+
 
     def _commandpoptemp(self, command):
         p = command['parameter']
