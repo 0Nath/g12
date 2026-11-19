@@ -32,12 +32,12 @@ class Function:
         nargs = command['parameter']
         f = command['function']
         return f"""\t//CALL {command['function']}
-        *ARG = *SP - {nargs};
         {self.push(addr)}
         {self.push_content("LCL")}
         {self.push_content("ARG")}
         {self.push_content("THIS")}
         {self.push_content("THAT")}
+        *ARG = *SP - {nargs} - 5;
         *LCL = *SP;
         goto *(&&{f});
         {addr}:
@@ -61,11 +61,12 @@ class Function:
         Lcl = RAM[LCL-4]
         goto RAM[LCL-5]"""
         return f"""\t//RETURN {command}
+        ptr = RAM[*LCL-5].ptr;
+        RAM[*ARG].i = RAM[*SP-1].i;
         *SP = *ARG+1;
         *THAT = RAM[*LCL-1].i;
         *THIS = RAM[*LCL-2].i;
         *ARG = RAM[*LCL-3].i;
-        ptr = RAM[*LCL-5].ptr;
         *LCL = RAM[*LCL-4].i;
         goto *ptr;
         """

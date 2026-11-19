@@ -32,13 +32,20 @@ class Translator:
             #on crée un nouvea  u type de données Data qui peut être soit un int soit un pointeur vers un label puis on initialise les valeurs de SP, LCL, ARG, THIS, THAT
             self.BOOTSTRAP = """
             #include <stdlib.h>
+            #include <stdio.h>
             
-            void main(){
+            int main(){
+                return 1;
+            }
+            
+            
             typedef union{
                 int i;
                 void* ptr;
                 } Data;
-            Data* RAM = malloc(sizeof(Data)*1000000);
+            volatile Data RAM[1000000];
+            
+            void run(){
             void* LABEL = malloc(sizeof(void*)*10000);
             int size_lbl = 0;
             int* SP = &(RAM[0].i);
@@ -55,7 +62,6 @@ class Translator:
             """
 
             self.buttstrap="""
-        free(RAM);
         free(LABEL);
         }
         """

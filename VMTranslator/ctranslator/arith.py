@@ -25,9 +25,9 @@ class Arithmetic:
             case "sub":
                 operation="-"
             case "and":
-                operation="&&"
+                operation="&"
             case "or":
-                operation="||"
+                operation="|"
         return f"""\t//{command['type']}
         RAM[*SP-2].i=RAM[*SP-2].i {operation} RAM[*SP-1].i;
         *SP-=1;
@@ -38,7 +38,7 @@ class Arithmetic:
             case "neg":
                 operation="-"
             case "not":
-                operation="!"
+                operation="~"
         return f"""\t//{command['type']}
         RAM[*SP-1].i = {operation} RAM[*SP -1].i;
         """
@@ -56,6 +56,6 @@ class Arithmetic:
             case "gt":
                 operation=">"
         return (f"""\t//{command['type']}
-        if (RAM[*SP-2].i {operation} RAM[*SP-1].i) """ + "{RAM[*SP-2].i=-1;} else {RAM[*SP-2].i=0;}")
+        if (RAM[*SP-2].i {operation} RAM[*SP-1].i) """ + "{RAM[*SP-2].i=-1;} else {RAM[*SP-2].i=0;}\n*SP-=1;")
     
 

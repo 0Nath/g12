@@ -1,8 +1,15 @@
 class Pushpop:
+    statics = {}
     def __init__(self, nomClass):
         self.nomClass = nomClass
         self.dicolocal = {'local':'LCL','argument':'ARG','this':'THIS','that':'THAT' }
         self.base = {'temp': 5, 'pointer': 3}
+
+    def _staticaddr(self, p):
+        cle = (self.nomClass, p)
+        if cle not in Pushpop.statics:
+            Pushpop.statics[cle] = 16 + len(Pushpop.statics)
+        return Pushpop.statics[cle]
 
     def asm(self,command):
         type = command['type']
@@ -35,21 +42,21 @@ class Pushpop:
         s = command['segment']
         return f"""\t//push {s} {p}
         RAM[*SP].i=RAM[(*{self.dicolocal[s]}) + {p}].i;
-        *SP=1;
+        *SP+=1;
         """
 
     def _commandpushconstant(self, command): # Charge e=le parametre sur SP
         p = command['parameter']
         return f"""\t//push constant {p}
         RAM[*SP].i={p};
-        SP+=1;
+        *SP+=1;
         """
 
     def _commandpushstatic(self, command): #charge sur SP la ram[p+ram[static]]
         nom = self.nomClass
         p = command['parameter']
         return f"""\t//push static {p}
-        RAM[*SP]={nom}_{p};
+        RAM[*SP].i=RAM[{self._staticaddr(p)}].i;
         *SP+=1;
         """
 
@@ -89,7 +96,7 @@ class Pushpop:
         p = command['parameter']
         return f"""\t//pop static {p}
         *SP-=1;
-        Data {nom}_{p} = RAM[*SP];
+        RAM[{self._staticaddr(p)}].i=RAM[*SP].i;
         """ 
 
 
@@ -100,4 +107,5 @@ class Pushpop:
         *SP-=1;
         RAM[{self.base[s]} + {p}].i =RAM[*SP].i;//poptemp
         """
+
 
