@@ -1,3 +1,6 @@
+import time
+from threading import Thread
+
 import pygame
 import subprocess
 import ctypes, threading
@@ -6,25 +9,43 @@ import numpy
 
 class MemoryAccess:
     def __init__(self):
-        self.compile()
-        self.vm = ctypes.CDLL("./vm.so")
-        self.ram = (ctypes.c_int32 * 2000000).in_dll(self.vm, "RAM")
+        self.logs = []
+        self.compiled = False
+        self.screen = 16384
+        self.kbd = 24576
+
     def compile(self):
         commands = [
-            "python3 VMTranslator/Translator.py VMTranslator/code/ a.c c",
+            "python3 VMTranslator/Translator.py VMTranslator/code2/ a.c c",
             "gcc -shared -fPIC -g a.c -o vm.so"
         ]
         for command in commands:
-            subprocess.run(command, shell=True)
+            p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,text=True,stderr=subprocess.STDOUT,bufsize=1,)
+            for line in p.stdout:
+                self.logs.append(line)
+        self.vm = ctypes.CDLL("./vm.so")
+        self.ram = (ctypes.c_int32 * 2000000).in_dll(self.vm, "RAM")
+        self.compiled = True
 
     def run(self):
         self.thread = threading.Thread(target=self.vm.run, daemon=True)
         self.thread.start()
 
+    def readcontent(self,adress):
+        return self.ram[adress*2]
+
+    def writecontent(self,adress,content: int):
+        print(adress,content)
+        self.ram[adress*2] = 32
+
+    def send_key(self,key:int ):
+        #print(key)
+        self.writecontent(self.kbd,key)
+
 
     def getscreen(self):
         # 512x256
-        screen = self.ram[16384*2:24576*2]
+        screen = self.ram[self.screen*2:self.kbd*2]
         screenlist = []
         for i in range(256):
             ligne = []
@@ -57,25 +78,38 @@ class Rendered:
             self.ratio = width/self.hack_dimensions[0]
             self.dimensions = width, round(self.hack_dimensions[1]*self.ratio)
 
+        pygame.init()
+        pygame.font.init()
+        self.font_size = 10
         self.screen = pygame.display.set_mode(self.dimensions)
+        self.font = pygame.font.SysFont("Hack",self.font_size)
+
+
         self.memoryaccess = MemoryAccess()
 
 
-        self.memoryaccess.run()
-
-
         self.running = True
+        self.compile()
+
+        self.memoryaccess.run()
         self.clock = pygame.time.Clock()
 
         while self.running:
             self.handle_events()
             self.blit_image()
-            print(self.clock.get_fps(),self.memoryaccess.getSP())
+            #print(self.clock.get_fps(),self.memoryaccess.getSP())
+            print(self.memoryaccess.readcontent(24576))
             self.clock.tick()
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+            elif event.type == pygame.KEYDOWN:
+                self.memoryaccess.send_key(event.unicode)
+
+
+
+
 
     def blit_image(self):
 
@@ -97,7 +131,22 @@ class Rendered:
     def senf_key(self,key):
         return
 
+    def compile(self):
+        self.screen.fill((0,0,0))
+        text = self.font.render('Compilation', True, (255, 255, 255))
+        self.screen.blit(text,(10,10))
+        pygame.display.flip()
+        threading.Thread(target=self.memoryaccess.compile).start()
+        while (not self.memoryaccess.compiled) and self.running:
+            self.handle_events()
+            self.screen.fill((0,0,0))
+            for index,line in enumerate(reversed(self.memoryaccess.logs)):
+                text = self.font.render(line, True, (255, 255, 255))
+                if len(self.memoryaccess.logs)> self.dimensions[0] / self.font_size:
+                    self.screen.blit(text, (10, self.dimensions[1]-index*self.font_size))
+                else:
+                    self.screen.blit(text, (10,  (len(self.memoryaccess.logs)-  index )* self.font_size))
+            pygame.display.flip()
 
-
-Rendered(1920)
+Rendered(1080)
 

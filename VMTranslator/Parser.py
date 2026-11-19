@@ -95,9 +95,8 @@ class Parser:
         name = self.lexer.next()
         parameter = self.lexer.next()
         if name is None or parameter is None or name['type'] != 'string' or parameter['type'] != 'int':
-            print(f"SyntaxError (line={command['line']}, col={command['col']}): {command['token']}")
+            print(f"SyntaxError (line={command['line']}, col={command['col']}): {command['token']} {name} {parameter}")
             exit()
-
         return {'line': command['line'], 'col': command['col'], 'type': command['token']
             , 'function': name['token'], 'parameter': parameter['token']}
 

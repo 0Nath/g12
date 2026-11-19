@@ -59,6 +59,7 @@ class Translator:
             *THIS = 256;
             *THAT = 256;
             void* ptr;
+            RAM[24576].i = 32;
             """
 
             self.buttstrap="""
