@@ -2,7 +2,7 @@ import pygame
 import subprocess
 import ctypes, threading
 import numpy
-import time
+
 
 class MemoryAccess:
     def __init__(self):
@@ -47,9 +47,17 @@ class MemoryAccess:
     def getSP(self):
         return self.ram[0]
 class Rendered:
-    def __init__(self,dimensions):
-        self.dimensions = dimensions
-        self.screen = pygame.display.set_mode(dimensions)
+    def __init__(self,width = None):
+
+        self.hack_dimensions = (512,256)
+        if width is None:
+            self.ratio = 0
+            self.dimensions = self.hack_dimensions
+        else:
+            self.ratio = width/self.hack_dimensions[0]
+            self.dimensions = width, round(self.hack_dimensions[1]*self.ratio)
+
+        self.screen = pygame.display.set_mode(self.dimensions)
         self.memoryaccess = MemoryAccess()
 
 
@@ -78,6 +86,9 @@ class Rendered:
         screen = numpy.array(screen)
         surface = pygame.surfarray.make_surface(screen)
         surface = pygame.transform.rotate(surface,-90)
+        if self.ratio:
+            surface = pygame.transform.scale_by(surface,self.ratio)
+
         self.screen.blit(surface,(0,0))
 
     def get_image(self):
@@ -88,5 +99,5 @@ class Rendered:
 
 
 
-Rendered((1080,720))
+Rendered(1920)
 
