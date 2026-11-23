@@ -21,7 +21,7 @@ class MemoryAccess:
 
     def compile(self):
         commands = [
-            "python3 VMTranslator/Translator.py VMTranslator/code2/ a.c c",
+            "python3 VMTranslator/Translator.py VMTranslator/code/ a.c c",
             "gcc -shared -fPIC -g a.c -o vm.so"
         ]
         for command in commands:
@@ -164,5 +164,5 @@ class Rendered:
             pygame.display.flip()
         time.sleep(1)
 
-Rendered(1080)
+Rendered(1920)
 
