@@ -1,0 +1,19 @@
+function Main.main 0
+push constant 2
+pop this 0
+label Label1
+push this 0
+push constant 1
+gt
+not
+if-goto Label2
+push constant 0
+push constant 0
+push constant 30
+push constant 30
+call Screen.drawRectangle 4
+pop temp 0
+goto Label1
+label Label2
+push constant 0
+return

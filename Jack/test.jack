@@ -1,0 +1,6 @@
+class Salut{
+	field int b;
+	method void bidule(){
+		return b;
+	}
+}

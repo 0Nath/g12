@@ -1,0 +1,8 @@
+function main.main 0
+push argument 0
+pop pointer 0
+push this 0
+call Salut.bidule 1
+pop this 1
+push this 1
+return

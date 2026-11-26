@@ -1,0 +1,10 @@
+class Main{
+	field int a;
+	function void main(){
+		let a = 2;
+		while (a>1){
+			do Screen.drawRectangle(0,0,30,30);
+		}
+		return;
+	}
+}

@@ -1,0 +1,8 @@
+class main{
+	field Salut m;
+	field int a;
+	method int main(){
+		let a = m.bidule();
+		return a;
+	}
+}

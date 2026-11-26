@@ -1,7 +1,7 @@
 import time
-from threading import Thread
 
 import pygame
+from pygame import K_z, K_q, K_s, K_d, K_LCTRL, K_SPACE, K_LSHIFT,K_LEFT,K_RIGHT, K_f, K_1
 import subprocess
 import ctypes, threading
 import numpy
@@ -21,13 +21,18 @@ class MemoryAccess:
 
     def compile(self):
         commands = [
-            "python3 VMTranslator/Translator.py VMTranslator/code/ a.c c",
+            "python3 Jack/Translator.py Game/",
+            "python3 Jack/Translator.py Jack/exemples/Os/",
+            "rm VMTranslator/Game/*",
+            "mv *.vm VMTranslator/Game/" ,
+            "python3 VMTranslator/Translator.py VMTranslator/code2/ a.c c",
             "gcc -shared -fPIC -g a.c -o vm.so"
         ]
         for command in commands:
             p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,text=True,stderr=subprocess.STDOUT,bufsize=1,)
             for line in p.stdout:
                 self.logs.append(line)
+                print(line)
         self.vm = ctypes.CDLL("./vm.so")
         self.ram = (Data * 1000000).in_dll(self.vm, "RAM")
         self.compiled = True
@@ -69,8 +74,9 @@ class MemoryAccess:
     def getSP(self):
         return self.ram[0]
 class Rendered:
-    def __init__(self,width = None):
-
+    def __init__(self,width = None, newmode = False):
+        self.mode = newmode
+        self.keys_dict = {K_z:1, K_q:2, K_s:4, K_d:8, K_LCTRL:16, K_SPACE:32, K_LSHIFT:64,K_LEFT:128,K_RIGHT:256, K_f:512, K_1:1024 }
         self.hack_dimensions = (512,256)
         if width is None:
             self.ratio = 0
@@ -102,27 +108,32 @@ class Rendered:
             self.clock.tick()
 
     def handle_events(self):
+        total = 0
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
-
             elif event.type == pygame.KEYDOWN:
-                match event.key:
-                    case pygame.K_LEFT:
-                        self.memoryaccess.send_key(130)
-                    case pygame.K_UP:
-                        self.memoryaccess.send_key(131)
-                    case pygame.K_RIGHT:
-                        self.memoryaccess.send_key(132)
-                    case pygame.K_DOWN:
-                        self.memoryaccess.send_key(133)
-                    case _:
-                        if event.unicode:
-                            self.memoryaccess.send_key(ord(event.unicode[0]))
+                if self.mode:
+                    if event.key in self.keys_dict.keys():
+                        total += self.keys_dict[event.key]
+                else:
+                    match event.key:
+                        case pygame.K_LEFT:
+                            self.memoryaccess.send_key(130)
+                        case pygame.K_UP:
+                            self.memoryaccess.send_key(131)
+                        case pygame.K_RIGHT:
+                            self.memoryaccess.send_key(132)
+                        case pygame.K_DOWN:
+                            self.memoryaccess.send_key(133)
+                        case _:
+                            if event.unicode:
+                                self.memoryaccess.send_key(ord(event.unicode[0]))
 
             elif event.type == pygame.KEYUP:
                 self.memoryaccess.send_key(0)
-
+        if total:
+            self.memoryaccess.send_key(total)
 
 
 
@@ -162,7 +173,6 @@ class Rendered:
                 else:
                     self.screen.blit(text, (10,  (len(self.memoryaccess.logs)-  index )* self.font_size))
             pygame.display.flip()
-        time.sleep(1)
 
-Rendered(1920)
+Rendered(1080, False)
 
