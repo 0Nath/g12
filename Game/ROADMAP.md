@@ -25,7 +25,7 @@ vitesse
 pv
 
 ## Map
-liste de liste avec des murs . Ex:
+liste de liste avec des murs . Ex: 
 [[0,1,0]
 [0,1,0]
 [0,0,0]]
@@ -54,4 +54,6 @@ vitesse
 # A coder:
 une fonction pour scale une image
 
-
+# Niveau de gris
+arguments : x, y, niveau (0=blanc, 1=gris clair, 2=gris moyen, 3=gris foncé, 4=noir)
+dessine directement la couleure
