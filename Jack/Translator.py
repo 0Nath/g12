@@ -23,6 +23,7 @@ class Translator:
 
     def _translateonefile(self, file):
         """No comment"""
+        print(f"Compiling {file}...")
         generator = Generator.Generator(file)
         generator.jackclass()
 

@@ -1,9 +1,35 @@
-class Main{
-	field int a;
-	function void main(){
-		let a = 2;
-		while (a>1){
-			do Screen.drawRectangle(0,0,30,30);
+class Main {
+	function void main() {
+		var int a, b, color;
+
+		do ColorScreen.init();
+		do ColorScreen.clearScreen();
+
+		let a = 0;
+		while (a < 512) {
+			let color = 0;
+			if (a < 400) { let color = 16; }
+			if (a < 375) { let color = 15; }
+			if (a < 350) { let color = 14; }
+			if (a < 325) { let color = 13; }
+			if (a < 300) { let color = 12; }
+			if (a < 275) { let color = 11; }
+			if (a < 250) { let color = 10; }
+			if (a < 225) { let color = 9; }
+			if (a < 200) { let color = 8; }
+			if (a < 175) { let color = 7; }
+			if (a < 150) { let color = 6; }
+			if (a < 125) { let color = 5; }
+			if (a < 100) { let color = 4; }
+			if (a < 75)  { let color = 3; }
+			if (a < 50)  { let color = 2; }
+			if (a < 25)  { let color = 1; }
+			let b = 0;
+			while (b < 256) {
+				do ColorScreen.drawPixel(a, b, color);
+				let b = b + 1;
+			}
+			let a = a + 1;
 		}
 		return;
 	}

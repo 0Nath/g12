@@ -92,18 +92,18 @@ label Label5
 label Label6
 push argument 1
 push constant 32
-call Math.multiply 2
+mult
 push argument 0
 push constant 16
-call Math.divide 2
+div
 add
 push static 1
 push argument 0
 push constant 16
 push argument 0
 push constant 16
-call Math.divide 2
-call Math.multiply 2
+div
+mult
 sub
 add
 pop pointer 1
@@ -252,10 +252,10 @@ label Label21
 label Label22
 push argument 0
 push constant 16
-call Math.divide 2
+div
 push argument 1
 push constant 32
-call Math.multiply 2
+mult
 add
 pop local 0
 push static 1
@@ -263,8 +263,8 @@ push argument 0
 push constant 16
 push argument 0
 push constant 16
-call Math.divide 2
-call Math.multiply 2
+div
+mult
 sub
 add
 pop pointer 1
@@ -344,18 +344,18 @@ label Label31
 label Label32
 push argument 2
 push constant 32
-call Math.multiply 2
+mult
 pop local 0
 push local 0
 push argument 0
 push constant 16
-call Math.divide 2
+div
 add
 pop local 1
 push local 0
 push argument 1
 push constant 16
-call Math.divide 2
+div
 add
 pop local 2
 push local 1
@@ -396,8 +396,8 @@ push argument 0
 push constant 16
 push argument 0
 push constant 16
-call Math.divide 2
-call Math.multiply 2
+div
+mult
 sub
 pop local 4
 goto Label38
@@ -412,8 +412,8 @@ push argument 1
 push constant 16
 push argument 1
 push constant 16
-call Math.divide 2
-call Math.multiply 2
+div
+mult
 sub
 pop local 5
 goto Label40
@@ -543,7 +543,7 @@ pop local 2
 push local 5
 push local 1
 push local 4
-call Math.multiply 2
+mult
 add
 pop local 5
 goto Label50
@@ -616,7 +616,7 @@ push constant 1
 pop local 2
 push argument 2
 push argument 2
-call Math.multiply 2
+mult
 pop local 1
 label Label55
 push local 2
@@ -628,7 +628,7 @@ if-goto Label56
 push local 1
 push local 2
 push local 2
-call Math.multiply 2
+mult
 sub
 call Math.sqrt 1
 pop local 0

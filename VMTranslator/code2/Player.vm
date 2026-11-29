@@ -2187,7 +2187,7 @@ push argument 1
 pop static 6
 push argument 2
 push constant 8
-call Math.multiply 2
+mult
 pop static 7
 push argument 2
 pop static 8
@@ -2213,20 +2213,20 @@ pop local 5
 push static 6
 push static 13
 push argument 0
-call Math.multiply 2
+mult
 add
 pop local 3
 push static 9
 push static 14
 push argument 0
-call Math.multiply 2
+mult
 add
 pop local 6
 push static 5
 push static 7
 add
 push constant 4
-call Math.multiply 2
+mult
 pop local 0
 push constant 0
 not

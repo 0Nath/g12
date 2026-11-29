@@ -96,7 +96,7 @@ class Lexer:
             (?P<pushpop>push|pop) |
             (?P<segment>local|argument|static|constant|this|that|pointer|temp) |
             (?P<branching>label|goto|if-goto) |
-            (?P<arithmetic>add|sub|neg|eq|gt|lt|and|or|not) |
+            (?P<arithmetic>add|sub|neg|eq|gt|lt|and|or|not|div|mult) |
             (?P<function>Function|Call|function|call) |
             (?P<return>return) |
             (?P<string>[a-zA-Z][a-zA-Z0-9._]*) | # label et nom de fonction

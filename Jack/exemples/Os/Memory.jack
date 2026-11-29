@@ -19,7 +19,7 @@ class Memory {
         
         // Set the current pointer for the freeList to the start of the heap
         let freeList = 2048;
-        
+
         // Set the next segment and block sizes
         let freeList[0] = null;
         let freeList[1] = 14334; // (data_memory_size - heap_base - overhead) = (16384 - 2048 - 2)

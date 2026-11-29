@@ -215,7 +215,7 @@ not
 if-goto Label19
 push local 2
 push constant 10
-call Math.multiply 2
+mult
 push local 3
 push constant 48
 sub
@@ -340,7 +340,7 @@ push constant 10
 push argument 0
 push constant 10
 call Math.divide 2
-call Math.multiply 2
+mult
 sub
 push constant 48
 add

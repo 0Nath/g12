@@ -1262,12 +1262,12 @@ return
 function Output.printCharMap 5
 push static 3
 push constant 11
-call Math.multiply 2
+mult
 push constant 32
-call Math.multiply 2
+mult
 push static 4
 push constant 2
-call Math.divide 2
+div
 add
 pop local 0
 push static 4
@@ -1313,7 +1313,7 @@ push constant 255
 and
 push local 3
 push constant 256
-call Math.multiply 2
+mult
 or
 pop local 4
 label Label14

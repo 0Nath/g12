@@ -33770,31 +33770,9 @@
         	//push constant 10
         RAM[*SP].i=10;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrStringMathpmultiply4;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrStringMathpmultiply4:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push local 3
         RAM[*SP].i=RAM[(*LCL) + 3].i;
         *SP+=1;
@@ -33946,7 +33924,7 @@
         *SP+=1;
         	//CALL StringpposInt2String
         
-        RAM[*SP].ptr=&&returnaddrStringStringpposInt2String5;
+        RAM[*SP].ptr=&&returnaddrStringStringpposInt2String4;
         *SP+=1;
         
         
@@ -33968,7 +33946,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&StringpposInt2String);
-        returnaddrStringStringpposInt2String5:
+        returnaddrStringStringpposInt2String4:
         	//pop local 1
         *SP-=1;
         RAM[*LCL + 1].i =RAM[*SP].i;//poplatt
@@ -33977,7 +33955,7 @@
         *SP+=1;
         	//CALL Stringplength
         
-        RAM[*SP].ptr=&&returnaddrStringStringplength6;
+        RAM[*SP].ptr=&&returnaddrStringStringplength5;
         *SP+=1;
         
         
@@ -33999,7 +33977,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Stringplength);
-        returnaddrStringStringplength6:
+        returnaddrStringStringplength5:
         	//pop local 2
         *SP-=1;
         RAM[*LCL + 2].i =RAM[*SP].i;//poplatt
@@ -34026,7 +34004,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrStringArraypdispose7;
+        RAM[*SP].ptr=&&returnaddrStringArraypdispose6;
         *SP+=1;
         
         
@@ -34048,7 +34026,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrStringArraypdispose7:
+        returnaddrStringArraypdispose6:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -34057,7 +34035,7 @@
         *SP+=1;
         	//CALL Arraypnew
         
-        RAM[*SP].ptr=&&returnaddrStringArraypnew8;
+        RAM[*SP].ptr=&&returnaddrStringArraypnew7;
         *SP+=1;
         
         
@@ -34079,7 +34057,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypnew);
-        returnaddrStringArraypnew8:
+        returnaddrStringArraypnew7:
         	//pop this 0
         *SP-=1;
         RAM[*THIS + 0].i =RAM[*SP].i;//poplatt
@@ -34099,7 +34077,7 @@
         *SP+=1;
         	//CALL StringpappendChar
         
-        RAM[*SP].ptr=&&returnaddrStringStringpappendChar9;
+        RAM[*SP].ptr=&&returnaddrStringStringpappendChar8;
         *SP+=1;
         
         
@@ -34121,7 +34099,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&StringpappendChar);
-        returnaddrStringStringpappendChar9:
+        returnaddrStringStringpappendChar8:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -34159,7 +34137,7 @@
         *SP+=1;
         	//CALL StringpcharAt
         
-        RAM[*SP].ptr=&&returnaddrStringStringpcharAt10;
+        RAM[*SP].ptr=&&returnaddrStringStringpcharAt9;
         *SP+=1;
         
         
@@ -34181,10 +34159,10 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&StringpcharAt);
-        returnaddrStringStringpcharAt10:
+        returnaddrStringStringpcharAt9:
         	//CALL StringpappendChar
         
-        RAM[*SP].ptr=&&returnaddrStringStringpappendChar11;
+        RAM[*SP].ptr=&&returnaddrStringStringpappendChar10;
         *SP+=1;
         
         
@@ -34206,7 +34184,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&StringpappendChar);
-        returnaddrStringStringpappendChar11:
+        returnaddrStringStringpappendChar10:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -34229,7 +34207,7 @@
         *SP+=1;
         	//CALL Stringpdispose
         
-        RAM[*SP].ptr=&&returnaddrStringStringpdispose12;
+        RAM[*SP].ptr=&&returnaddrStringStringpdispose11;
         *SP+=1;
         
         
@@ -34251,7 +34229,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Stringpdispose);
-        returnaddrStringStringpdispose12:
+        returnaddrStringStringpdispose11:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -34337,7 +34315,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrStringMathpdivide13;
+        RAM[*SP].ptr=&&returnaddrStringMathpdivide12;
         *SP+=1;
         
         
@@ -34359,32 +34337,10 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrStringMathpdivide13:
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrStringMathpmultiply14;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrStringMathpmultiply14:
+        returnaddrStringMathpdivide12:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//sub
         RAM[*SP-2].i=RAM[*SP-2].i - RAM[*SP-1].i;
         *SP-=1;
@@ -34415,7 +34371,7 @@
         *SP+=1;
         	//CALL Stringpnew
         
-        RAM[*SP].ptr=&&returnaddrStringStringpnew15;
+        RAM[*SP].ptr=&&returnaddrStringStringpnew13;
         *SP+=1;
         
         
@@ -34437,7 +34393,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Stringpnew);
-        returnaddrStringStringpnew15:
+        returnaddrStringStringpnew13:
         	//pop local 0
         *SP-=1;
         RAM[*LCL + 0].i =RAM[*SP].i;//poplatt
@@ -34449,7 +34405,7 @@
         *SP+=1;
         	//CALL StringpappendChar
         
-        RAM[*SP].ptr=&&returnaddrStringStringpappendChar16;
+        RAM[*SP].ptr=&&returnaddrStringStringpappendChar14;
         *SP+=1;
         
         
@@ -34471,7 +34427,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&StringpappendChar);
-        returnaddrStringStringpappendChar16:
+        returnaddrStringStringpappendChar14:
         	//RETURN {'line': 359, 'col': 1, 'type': 'return'}
         ptr = RAM[*LCL-5].ptr;
         RAM[*ARG].i = RAM[*SP-1].i;
@@ -34492,7 +34448,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrStringMathpdivide17;
+        RAM[*SP].ptr=&&returnaddrStringMathpdivide15;
         *SP+=1;
         
         
@@ -34514,10 +34470,10 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrStringMathpdivide17:
+        returnaddrStringMathpdivide15:
         	//CALL StringpposInt2String
         
-        RAM[*SP].ptr=&&returnaddrStringStringpposInt2String18;
+        RAM[*SP].ptr=&&returnaddrStringStringpposInt2String16;
         *SP+=1;
         
         
@@ -34539,7 +34495,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&StringpposInt2String);
-        returnaddrStringStringpposInt2String18:
+        returnaddrStringStringpposInt2String16:
         	//pop local 0
         *SP-=1;
         RAM[*LCL + 0].i =RAM[*SP].i;//poplatt
@@ -34551,7 +34507,7 @@
         *SP+=1;
         	//CALL StringpappendChar
         
-        RAM[*SP].ptr=&&returnaddrStringStringpappendChar19;
+        RAM[*SP].ptr=&&returnaddrStringStringpappendChar17;
         *SP+=1;
         
         
@@ -34573,7 +34529,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&StringpappendChar);
-        returnaddrStringStringpappendChar19:
+        returnaddrStringStringpappendChar17:
         	//RETURN {'line': 371, 'col': 1, 'type': 'return'}
         ptr = RAM[*LCL-5].ptr;
         RAM[*ARG].i = RAM[*SP-1].i;
@@ -46795,31 +46751,9 @@
         	//push constant 64
         RAM[*SP].i=64;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply5;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply5:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 6
         *SP-=1;
         RAM[*LCL + 6].i =RAM[*SP].i;//poplatt
@@ -46865,31 +46799,9 @@
         	//push constant 64
         RAM[*SP].i=64;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply6;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply6:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push local 1
         RAM[*SP].i=RAM[(*LCL) + 1].i;
         *SP+=1;
@@ -46905,31 +46817,9 @@
         	//push constant 64
         RAM[*SP].i=64;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply7;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply7:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
@@ -47392,31 +47282,9 @@
         	//push constant 8
         RAM[*SP].i=8;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply8;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply8:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 25
         *SP-=1;
         RAM[*LCL + 25].i =RAM[*SP].i;//poplatt
@@ -47452,31 +47320,9 @@
         	//push constant 8
         RAM[*SP].i=8;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply9;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply9:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 25
         *SP-=1;
         RAM[*LCL + 25].i =RAM[*SP].i;//poplatt
@@ -47487,31 +47333,9 @@
         	//push constant 8
         RAM[*SP].i=8;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply10;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply10:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 23
         *SP-=1;
         RAM[*LCL + 23].i =RAM[*SP].i;//poplatt
@@ -47559,37 +47383,15 @@
         	//push local 21
         RAM[*SP].i=RAM[(*LCL) + 21].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply11;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply11:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push constant 64
         RAM[*SP].i=64;
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide12;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide5;
         *SP+=1;
         
         
@@ -47611,7 +47413,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide12:
+        returnaddrWallsMathpdivide5:
         	//pop local 22
         *SP-=1;
         RAM[*LCL + 22].i =RAM[*SP].i;//poplatt
@@ -47661,7 +47463,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide13;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide6;
         *SP+=1;
         
         
@@ -47683,7 +47485,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide13:
+        returnaddrWallsMathpdivide6:
         	//pop local 29
         *SP-=1;
         RAM[*LCL + 29].i =RAM[*SP].i;//poplatt
@@ -47870,7 +47672,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide14;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide7;
         *SP+=1;
         
         
@@ -47892,7 +47694,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide14:
+        returnaddrWallsMathpdivide7:
         	//pop local 29
         *SP-=1;
         RAM[*LCL + 29].i =RAM[*SP].i;//poplatt
@@ -48002,62 +47804,18 @@
         	//push local 21
         RAM[*SP].i=RAM[(*LCL) + 21].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply15;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply15:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push local 11
         RAM[*SP].i=RAM[(*LCL) + 11].i;
         *SP+=1;
         	//push local 22
         RAM[*SP].i=RAM[(*LCL) + 22].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply16;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply16:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//add
         RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
         *SP-=1;
@@ -48066,7 +47824,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide17;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide8;
         *SP+=1;
         
         
@@ -48088,7 +47846,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide17:
+        returnaddrWallsMathpdivide8:
         	//pop local 31
         *SP-=1;
         RAM[*LCL + 31].i =RAM[*SP].i;//poplatt
@@ -48128,7 +47886,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide18;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide9;
         *SP+=1;
         
         
@@ -48150,7 +47908,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide18:
+        returnaddrWallsMathpdivide9:
         	//pop local 32
         *SP-=1;
         RAM[*LCL + 32].i =RAM[*SP].i;//poplatt
@@ -48223,31 +47981,9 @@
         	//push constant 8
         RAM[*SP].i=8;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply19;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply19:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 26
         *SP-=1;
         RAM[*LCL + 26].i =RAM[*SP].i;//poplatt
@@ -48283,31 +48019,9 @@
         	//push constant 8
         RAM[*SP].i=8;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply20;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply20:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 26
         *SP-=1;
         RAM[*LCL + 26].i =RAM[*SP].i;//poplatt
@@ -48318,31 +48032,9 @@
         	//push constant 8
         RAM[*SP].i=8;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply21;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply21:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 24
         *SP-=1;
         RAM[*LCL + 24].i =RAM[*SP].i;//poplatt
@@ -48390,37 +48082,15 @@
         	//push local 22
         RAM[*SP].i=RAM[(*LCL) + 22].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply22;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply22:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push constant 64
         RAM[*SP].i=64;
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide23;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide10;
         *SP+=1;
         
         
@@ -48442,7 +48112,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide23:
+        returnaddrWallsMathpdivide10:
         	//pop local 21
         *SP-=1;
         RAM[*LCL + 21].i =RAM[*SP].i;//poplatt
@@ -48492,7 +48162,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide24;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide11;
         *SP+=1;
         
         
@@ -48514,7 +48184,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide24:
+        returnaddrWallsMathpdivide11:
         	//pop local 34
         *SP-=1;
         RAM[*LCL + 34].i =RAM[*SP].i;//poplatt
@@ -48701,7 +48371,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide25;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide12;
         *SP+=1;
         
         
@@ -48723,7 +48393,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide25:
+        returnaddrWallsMathpdivide12:
         	//pop local 34
         *SP-=1;
         RAM[*LCL + 34].i =RAM[*SP].i;//poplatt
@@ -48833,62 +48503,18 @@
         	//push local 21
         RAM[*SP].i=RAM[(*LCL) + 21].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply26;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply26:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push local 11
         RAM[*SP].i=RAM[(*LCL) + 11].i;
         *SP+=1;
         	//push local 22
         RAM[*SP].i=RAM[(*LCL) + 22].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply27;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply27:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//add
         RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
         *SP-=1;
@@ -48897,7 +48523,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide28;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide13;
         *SP+=1;
         
         
@@ -48919,7 +48545,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide28:
+        returnaddrWallsMathpdivide13:
         	//pop local 36
         *SP-=1;
         RAM[*LCL + 36].i =RAM[*SP].i;//poplatt
@@ -48959,7 +48585,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrWallsMathpdivide29;
+        RAM[*SP].ptr=&&returnaddrWallsMathpdivide14;
         *SP+=1;
         
         
@@ -48981,7 +48607,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrWallsMathpdivide29:
+        returnaddrWallsMathpdivide14:
         	//pop local 37
         *SP-=1;
         RAM[*LCL + 37].i =RAM[*SP].i;//poplatt
@@ -49070,31 +48696,9 @@
         	//push constant 16
         RAM[*SP].i=16;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply30;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply30:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push local 32
         RAM[*SP].i=RAM[(*LCL) + 32].i;
         *SP+=1;
@@ -49148,31 +48752,9 @@
         	//push constant 16
         RAM[*SP].i=16;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply31;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply31:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push local 32
         RAM[*SP].i=RAM[(*LCL) + 32].i;
         *SP+=1;
@@ -49337,31 +48919,9 @@
         	//push constant 16
         RAM[*SP].i=16;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply32;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply32:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push local 37
         RAM[*SP].i=RAM[(*LCL) + 37].i;
         *SP+=1;
@@ -49415,31 +48975,9 @@
         	//push constant 16
         RAM[*SP].i=16;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrWallsMathpmultiply33;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrWallsMathpmultiply33:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push local 37
         RAM[*SP].i=RAM[(*LCL) + 37].i;
         *SP+=1;
@@ -49761,7 +49299,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypdispose34;
+        RAM[*SP].ptr=&&returnaddrWallsArraypdispose15;
         *SP+=1;
         
         
@@ -49783,7 +49321,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrWallsArraypdispose34:
+        returnaddrWallsArraypdispose15:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -49792,7 +49330,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypdispose35;
+        RAM[*SP].ptr=&&returnaddrWallsArraypdispose16;
         *SP+=1;
         
         
@@ -49814,7 +49352,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrWallsArraypdispose35:
+        returnaddrWallsArraypdispose16:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -49823,7 +49361,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypdispose36;
+        RAM[*SP].ptr=&&returnaddrWallsArraypdispose17;
         *SP+=1;
         
         
@@ -49845,7 +49383,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrWallsArraypdispose36:
+        returnaddrWallsArraypdispose17:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -49854,7 +49392,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypdispose37;
+        RAM[*SP].ptr=&&returnaddrWallsArraypdispose18;
         *SP+=1;
         
         
@@ -49876,7 +49414,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrWallsArraypdispose37:
+        returnaddrWallsArraypdispose18:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -49885,7 +49423,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypdispose38;
+        RAM[*SP].ptr=&&returnaddrWallsArraypdispose19;
         *SP+=1;
         
         
@@ -49907,7 +49445,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrWallsArraypdispose38:
+        returnaddrWallsArraypdispose19:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -49916,7 +49454,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypdispose39;
+        RAM[*SP].ptr=&&returnaddrWallsArraypdispose20;
         *SP+=1;
         
         
@@ -49938,7 +49476,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrWallsArraypdispose39:
+        returnaddrWallsArraypdispose20:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -49947,7 +49485,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypdispose40;
+        RAM[*SP].ptr=&&returnaddrWallsArraypdispose21;
         *SP+=1;
         
         
@@ -49969,7 +49507,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrWallsArraypdispose40:
+        returnaddrWallsArraypdispose21:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -49995,7 +49533,7 @@
         *SP+=1;
         	//CALL Arraypnew
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypnew41;
+        RAM[*SP].ptr=&&returnaddrWallsArraypnew22;
         *SP+=1;
         
         
@@ -50017,7 +49555,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypnew);
-        returnaddrWallsArraypnew41:
+        returnaddrWallsArraypnew22:
         	//pop static 8
         *SP-=1;
         RAM[86].i=RAM[*SP].i;
@@ -74626,7 +74164,7 @@
         *SP+=1;
         	//CALL Arraypnew
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypnew42;
+        RAM[*SP].ptr=&&returnaddrWallsArraypnew23;
         *SP+=1;
         
         
@@ -74648,7 +74186,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypnew);
-        returnaddrWallsArraypnew42:
+        returnaddrWallsArraypnew23:
         	//pop static 10
         *SP-=1;
         RAM[87].i=RAM[*SP].i;
@@ -76625,7 +76163,7 @@
         *SP+=1;
         	//CALL Arraypnew
         
-        RAM[*SP].ptr=&&returnaddrWallsArraypnew43;
+        RAM[*SP].ptr=&&returnaddrWallsArraypnew24;
         *SP+=1;
         
         
@@ -76647,7 +76185,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypnew);
-        returnaddrWallsArraypnew43:
+        returnaddrWallsArraypnew24:
         	//pop static 9
         *SP-=1;
         RAM[85].i=RAM[*SP].i;
@@ -89602,31 +89140,9 @@
         	//push constant 8
         RAM[*SP].i=8;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrPlayerMathpmultiply4;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrPlayerMathpmultiply4:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop static 7
         *SP-=1;
         RAM[97].i=RAM[*SP].i;
@@ -89653,7 +89169,7 @@
         *SP+=1;
         	//CALL PlayerpreOrient
         
-        RAM[*SP].ptr=&&returnaddrPlayerPlayerpreOrient5;
+        RAM[*SP].ptr=&&returnaddrPlayerPlayerpreOrient4;
         *SP+=1;
         
         
@@ -89675,7 +89191,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&PlayerpreOrient);
-        returnaddrPlayerPlayerpreOrient5:
+        returnaddrPlayerPlayerpreOrient4:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -89684,7 +89200,7 @@
         *SP+=1;
         	//CALL PlayerpreLocate
         
-        RAM[*SP].ptr=&&returnaddrPlayerPlayerpreLocate6;
+        RAM[*SP].ptr=&&returnaddrPlayerPlayerpreLocate5;
         *SP+=1;
         
         
@@ -89706,7 +89222,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&PlayerpreLocate);
-        returnaddrPlayerPlayerpreLocate6:
+        returnaddrPlayerPlayerpreLocate5:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -89754,31 +89270,9 @@
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrPlayerMathpmultiply7;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrPlayerMathpmultiply7:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//add
         RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
         *SP-=1;
@@ -89794,31 +89288,9 @@
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrPlayerMathpmultiply8;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrPlayerMathpmultiply8:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//add
         RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
         *SP-=1;
@@ -89837,31 +89309,9 @@
         	//push constant 4
         RAM[*SP].i=4;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrPlayerMathpmultiply9;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrPlayerMathpmultiply9:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 0
         *SP-=1;
         RAM[*LCL + 0].i =RAM[*SP].i;//poplatt
@@ -90633,7 +90083,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrPlayerArraypdispose10;
+        RAM[*SP].ptr=&&returnaddrPlayerArraypdispose6;
         *SP+=1;
         
         
@@ -90655,7 +90105,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrPlayerArraypdispose10:
+        returnaddrPlayerArraypdispose6:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -90664,7 +90114,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrPlayerArraypdispose11;
+        RAM[*SP].ptr=&&returnaddrPlayerArraypdispose7;
         *SP+=1;
         
         
@@ -90686,7 +90136,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrPlayerArraypdispose11:
+        returnaddrPlayerArraypdispose7:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -90695,7 +90145,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrPlayerArraypdispose12;
+        RAM[*SP].ptr=&&returnaddrPlayerArraypdispose8;
         *SP+=1;
         
         
@@ -90717,7 +90167,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrPlayerArraypdispose12:
+        returnaddrPlayerArraypdispose8:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -90726,7 +90176,7 @@
         *SP+=1;
         	//CALL Arraypdispose
         
-        RAM[*SP].ptr=&&returnaddrPlayerArraypdispose13;
+        RAM[*SP].ptr=&&returnaddrPlayerArraypdispose9;
         *SP+=1;
         
         
@@ -90748,7 +90198,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypdispose);
-        returnaddrPlayerArraypdispose13:
+        returnaddrPlayerArraypdispose9:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -93238,31 +92688,9 @@
         	//push argument 1
         RAM[*SP].i=RAM[(*ARG) + 1].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrMathMathpmultiply6;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrMathMathpmultiply6:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//sub
         RAM[*SP-2].i=RAM[*SP-2].i - RAM[*SP-1].i;
         *SP-=1;
@@ -93372,31 +92800,9 @@
         	//push local 2
         RAM[*SP].i=RAM[(*LCL) + 2].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrMathMathpmultiply7;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrMathMathpmultiply7:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 3
         *SP-=1;
         RAM[*LCL + 3].i =RAM[*SP].i;//poplatt
@@ -97374,9 +96780,18 @@
         	//push constant 32
         RAM[*SP].i=32;
         *SP+=1;
-        	//CALL Mathpmultiply
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
+        	//push argument 0
+        RAM[*SP].i=RAM[(*ARG) + 0].i;
+        *SP+=1;
+        	//push constant 16
+        RAM[*SP].i=16;
+        *SP+=1;
+        	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply1;
+        RAM[*SP].ptr=&&returnaddrScreenMathpdivide1;
         *SP+=1;
         
         
@@ -97397,8 +96812,20 @@
         
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply1:
+        goto *(&&Mathpdivide);
+        returnaddrScreenMathpdivide1:
+        	//add
+        RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
+        *SP-=1;
+        	//push static 1
+        RAM[*SP].i=RAM[111].i;
+        *SP+=1;
+        	//push argument 0
+        RAM[*SP].i=RAM[(*ARG) + 0].i;
+        *SP+=1;
+        	//push constant 16
+        RAM[*SP].i=16;
+        *SP+=1;
         	//push argument 0
         RAM[*SP].i=RAM[(*ARG) + 0].i;
         *SP+=1;
@@ -97430,74 +96857,9 @@
         *LCL = *SP;
         goto *(&&Mathpdivide);
         returnaddrScreenMathpdivide2:
-        	//add
-        RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
         *SP-=1;
-        	//push static 1
-        RAM[*SP].i=RAM[111].i;
-        *SP+=1;
-        	//push argument 0
-        RAM[*SP].i=RAM[(*ARG) + 0].i;
-        *SP+=1;
-        	//push constant 16
-        RAM[*SP].i=16;
-        *SP+=1;
-        	//push argument 0
-        RAM[*SP].i=RAM[(*ARG) + 0].i;
-        *SP+=1;
-        	//push constant 16
-        RAM[*SP].i=16;
-        *SP+=1;
-        	//CALL Mathpdivide
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpdivide3;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpdivide);
-        returnaddrScreenMathpdivide3:
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply4;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply4:
         	//sub
         RAM[*SP-2].i=RAM[*SP-2].i - RAM[*SP-1].i;
         *SP-=1;
@@ -97512,7 +96874,7 @@
         *SP+=1;
         	//CALL ScreenpdrawIndexMask
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawIndexMask5;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawIndexMask3;
         *SP+=1;
         
         
@@ -97534,7 +96896,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawIndexMask);
-        returnaddrScreenScreenpdrawIndexMask5:
+        returnaddrScreenScreenpdrawIndexMask3:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -97683,7 +97045,7 @@
         *SP+=1;
         	//CALL ScreenpdrawPixel
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawPixel6;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawPixel4;
         *SP+=1;
         
         
@@ -97705,7 +97067,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawPixel);
-        returnaddrScreenScreenpdrawPixel6:
+        returnaddrScreenScreenpdrawPixel4:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -97748,7 +97110,7 @@
         *SP+=1;
         	//CALL ScreenpdrawVerticalLine
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawVerticalLine7;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawVerticalLine5;
         *SP+=1;
         
         
@@ -97770,7 +97132,7 @@
         *ARG = *SP - 3 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawVerticalLine);
-        returnaddrScreenScreenpdrawVerticalLine7:
+        returnaddrScreenScreenpdrawVerticalLine5:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -97813,7 +97175,7 @@
         *SP+=1;
         	//CALL ScreenpdrawHorizontalLine
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine8;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine6;
         *SP+=1;
         
         
@@ -97835,7 +97197,7 @@
         *ARG = *SP - 3 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawHorizontalLine);
-        returnaddrScreenScreenpdrawHorizontalLine8:
+        returnaddrScreenScreenpdrawHorizontalLine6:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -97868,7 +97230,7 @@
         *SP+=1;
         	//CALL ScreenpdrawDiagonalLine
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawDiagonalLine9;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawDiagonalLine7;
         *SP+=1;
         
         
@@ -97890,7 +97252,7 @@
         *ARG = *SP - 4 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawDiagonalLine);
-        returnaddrScreenScreenpdrawDiagonalLine9:
+        returnaddrScreenScreenpdrawDiagonalLine7:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -98036,7 +97398,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrScreenMathpdivide10;
+        RAM[*SP].ptr=&&returnaddrScreenMathpdivide8;
         *SP+=1;
         
         
@@ -98058,38 +97420,16 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrScreenMathpdivide10:
+        returnaddrScreenMathpdivide8:
         	//push argument 1
         RAM[*SP].i=RAM[(*ARG) + 1].i;
         *SP+=1;
         	//push constant 32
         RAM[*SP].i=32;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply11;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply11:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//add
         RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
         *SP-=1;
@@ -98113,7 +97453,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrScreenMathpdivide12;
+        RAM[*SP].ptr=&&returnaddrScreenMathpdivide9;
         *SP+=1;
         
         
@@ -98135,32 +97475,10 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrScreenMathpdivide12:
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply13;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply13:
+        returnaddrScreenMathpdivide9:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//sub
         RAM[*SP-2].i=RAM[*SP-2].i - RAM[*SP-1].i;
         *SP-=1;
@@ -98200,7 +97518,7 @@
         *SP+=1;
         	//CALL ScreenpdrawIndexMask
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawIndexMask14;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawIndexMask10;
         *SP+=1;
         
         
@@ -98222,7 +97540,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawIndexMask);
-        returnaddrScreenScreenpdrawIndexMask14:
+        returnaddrScreenScreenpdrawIndexMask10:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -98392,31 +97710,9 @@
         	//push constant 32
         RAM[*SP].i=32;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply15;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply15:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 0
         *SP-=1;
         RAM[*LCL + 0].i =RAM[*SP].i;//poplatt
@@ -98431,7 +97727,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrScreenMathpdivide16;
+        RAM[*SP].ptr=&&returnaddrScreenMathpdivide11;
         *SP+=1;
         
         
@@ -98453,7 +97749,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrScreenMathpdivide16:
+        returnaddrScreenMathpdivide11:
         	//add
         RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
         *SP-=1;
@@ -98471,7 +97767,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrScreenMathpdivide17;
+        RAM[*SP].ptr=&&returnaddrScreenMathpdivide12;
         *SP+=1;
         
         
@@ -98493,7 +97789,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrScreenMathpdivide17:
+        returnaddrScreenMathpdivide12:
         	//add
         RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
         *SP-=1;
@@ -98601,7 +97897,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrScreenMathpdivide18;
+        RAM[*SP].ptr=&&returnaddrScreenMathpdivide13;
         *SP+=1;
         
         
@@ -98623,32 +97919,10 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrScreenMathpdivide18:
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply19;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply19:
+        returnaddrScreenMathpdivide13:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//sub
         RAM[*SP-2].i=RAM[*SP-2].i - RAM[*SP-1].i;
         *SP-=1;
@@ -98685,7 +97959,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrScreenMathpdivide20;
+        RAM[*SP].ptr=&&returnaddrScreenMathpdivide14;
         *SP+=1;
         
         
@@ -98707,32 +97981,10 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrScreenMathpdivide20:
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply21;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply21:
+        returnaddrScreenMathpdivide14:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//sub
         RAM[*SP-2].i=RAM[*SP-2].i - RAM[*SP-1].i;
         *SP-=1;
@@ -98805,7 +98057,7 @@
         *SP+=1;
         	//CALL ScreenpdrawIndexMask
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawIndexMask22;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawIndexMask15;
         *SP+=1;
         
         
@@ -98827,7 +98079,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawIndexMask);
-        returnaddrScreenScreenpdrawIndexMask22:
+        returnaddrScreenScreenpdrawIndexMask15:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -99060,7 +98312,7 @@
         *SP-=1;
         	//CALL ScreenpdrawPixel
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawPixel23;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawPixel16;
         *SP+=1;
         
         
@@ -99082,7 +98334,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawPixel);
-        returnaddrScreenScreenpdrawPixel23:
+        returnaddrScreenScreenpdrawPixel16:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -99120,31 +98372,9 @@
         	//push local 4
         RAM[*SP].i=RAM[(*LCL) + 4].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply24;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply24:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//add
         RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
         *SP-=1;
@@ -99276,7 +98506,7 @@
         *SP+=1;
         	//CALL ScreenpdrawHorizontalLine
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine25;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine17;
         *SP+=1;
         
         
@@ -99298,7 +98528,7 @@
         *ARG = *SP - 3 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawHorizontalLine);
-        returnaddrScreenScreenpdrawHorizontalLine25:
+        returnaddrScreenScreenpdrawHorizontalLine17:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -99356,7 +98586,7 @@
         *SP+=1;
         	//CALL ScreenpdrawHorizontalLine
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine26;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine18;
         *SP+=1;
         
         
@@ -99378,7 +98608,7 @@
         *ARG = *SP - 3 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawHorizontalLine);
-        returnaddrScreenScreenpdrawHorizontalLine26:
+        returnaddrScreenScreenpdrawHorizontalLine18:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -99394,31 +98624,9 @@
         	//push argument 2
         RAM[*SP].i=RAM[(*ARG) + 2].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply27;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply27:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//pop local 1
         *SP-=1;
         RAM[*LCL + 1].i =RAM[*SP].i;//poplatt
@@ -99447,37 +98655,15 @@
         	//push local 2
         RAM[*SP].i=RAM[(*LCL) + 2].i;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrScreenMathpmultiply28;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrScreenMathpmultiply28:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//sub
         RAM[*SP-2].i=RAM[*SP-2].i - RAM[*SP-1].i;
         *SP-=1;
         	//CALL Mathpsqrt
         
-        RAM[*SP].ptr=&&returnaddrScreenMathpsqrt29;
+        RAM[*SP].ptr=&&returnaddrScreenMathpsqrt19;
         *SP+=1;
         
         
@@ -99499,7 +98685,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Mathpsqrt);
-        returnaddrScreenMathpsqrt29:
+        returnaddrScreenMathpsqrt19:
         	//pop local 0
         *SP-=1;
         RAM[*LCL + 0].i =RAM[*SP].i;//poplatt
@@ -99544,7 +98730,7 @@
         *SP-=1;
         	//CALL ScreenpdrawHorizontalLine
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine30;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine20;
         *SP+=1;
         
         
@@ -99566,7 +98752,7 @@
         *ARG = *SP - 3 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawHorizontalLine);
-        returnaddrScreenScreenpdrawHorizontalLine30:
+        returnaddrScreenScreenpdrawHorizontalLine20:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -99587,7 +98773,7 @@
         *SP-=1;
         	//CALL ScreenpdrawHorizontalLine
         
-        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine31;
+        RAM[*SP].ptr=&&returnaddrScreenScreenpdrawHorizontalLine21;
         *SP+=1;
         
         
@@ -99609,7 +98795,7 @@
         *ARG = *SP - 3 - 5;
         *LCL = *SP;
         goto *(&&ScreenpdrawHorizontalLine);
-        returnaddrScreenScreenpdrawHorizontalLine31:
+        returnaddrScreenScreenpdrawHorizontalLine21:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -105596,59 +104782,15 @@
         	//push constant 11
         RAM[*SP].i=11;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrOutputMathpmultiply99;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrOutputMathpmultiply99:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push constant 32
         RAM[*SP].i=32;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrOutputMathpmultiply100;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrOutputMathpmultiply100:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//push static 4
         RAM[*SP].i=RAM[114].i;
         *SP+=1;
@@ -105657,7 +104799,7 @@
         *SP+=1;
         	//CALL Mathpdivide
         
-        RAM[*SP].ptr=&&returnaddrOutputMathpdivide101;
+        RAM[*SP].ptr=&&returnaddrOutputMathpdivide99;
         *SP+=1;
         
         
@@ -105679,7 +104821,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&Mathpdivide);
-        returnaddrOutputMathpdivide101:
+        returnaddrOutputMathpdivide99:
         	//add
         RAM[*SP-2].i=RAM[*SP-2].i + RAM[*SP-1].i;
         *SP-=1;
@@ -105804,31 +104946,9 @@
         	//push constant 256
         RAM[*SP].i=256;
         *SP+=1;
-        	//CALL Mathpmultiply
-        
-        RAM[*SP].ptr=&&returnaddrOutputMathpmultiply102;
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(LCL);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(ARG);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THIS);
-        *SP+=1;
-        
-        
-        RAM[*SP].i=*(THAT);
-        *SP+=1;
-        
-        *ARG = *SP - 2 - 5;
-        *LCL = *SP;
-        goto *(&&Mathpmultiply);
-        returnaddrOutputMathpmultiply102:
+        	//mult
+        RAM[*SP-2].i=RAM[*SP-2].i * RAM[*SP-1].i;
+        *SP-=1;
         	//or
         RAM[*SP-2].i=RAM[*SP-2].i | RAM[*SP-1].i;
         *SP-=1;
@@ -105914,7 +105034,7 @@
         *SP+=1;
         	//CALL Stringplength
         
-        RAM[*SP].ptr=&&returnaddrOutputStringplength103;
+        RAM[*SP].ptr=&&returnaddrOutputStringplength100;
         *SP+=1;
         
         
@@ -105936,7 +105056,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Stringplength);
-        returnaddrOutputStringplength103:
+        returnaddrOutputStringplength100:
         	//pop local 1
         *SP-=1;
         RAM[*LCL + 1].i =RAM[*SP].i;//poplatt
@@ -105962,7 +105082,7 @@
         *SP+=1;
         	//CALL StringpcharAt
         
-        RAM[*SP].ptr=&&returnaddrOutputStringpcharAt104;
+        RAM[*SP].ptr=&&returnaddrOutputStringpcharAt101;
         *SP+=1;
         
         
@@ -105984,10 +105104,10 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&StringpcharAt);
-        returnaddrOutputStringpcharAt104:
+        returnaddrOutputStringpcharAt101:
         	//CALL OutputpprintChar
         
-        RAM[*SP].ptr=&&returnaddrOutputOutputpprintChar105;
+        RAM[*SP].ptr=&&returnaddrOutputOutputpprintChar102;
         *SP+=1;
         
         
@@ -106009,7 +105129,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&OutputpprintChar);
-        returnaddrOutputOutputpprintChar105:
+        returnaddrOutputOutputpprintChar102:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -106049,7 +105169,7 @@
         *SP+=1;
         	//CALL Stringpnew
         
-        RAM[*SP].ptr=&&returnaddrOutputStringpnew106;
+        RAM[*SP].ptr=&&returnaddrOutputStringpnew103;
         *SP+=1;
         
         
@@ -106071,7 +105191,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Stringpnew);
-        returnaddrOutputStringpnew106:
+        returnaddrOutputStringpnew103:
         	//pop local 0
         *SP-=1;
         RAM[*LCL + 0].i =RAM[*SP].i;//poplatt
@@ -106083,7 +105203,7 @@
         *SP+=1;
         	//CALL StringpsetInt
         
-        RAM[*SP].ptr=&&returnaddrOutputStringpsetInt107;
+        RAM[*SP].ptr=&&returnaddrOutputStringpsetInt104;
         *SP+=1;
         
         
@@ -106105,7 +105225,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&StringpsetInt);
-        returnaddrOutputStringpsetInt107:
+        returnaddrOutputStringpsetInt104:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -106114,7 +105234,7 @@
         *SP+=1;
         	//CALL OutputpprintString
         
-        RAM[*SP].ptr=&&returnaddrOutputOutputpprintString108;
+        RAM[*SP].ptr=&&returnaddrOutputOutputpprintString105;
         *SP+=1;
         
         
@@ -106136,7 +105256,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&OutputpprintString);
-        returnaddrOutputOutputpprintString108:
+        returnaddrOutputOutputpprintString105:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -106171,7 +105291,7 @@
         *SP+=1;
         	//CALL OutputpmoveCursor
         
-        RAM[*SP].ptr=&&returnaddrOutputOutputpmoveCursor109;
+        RAM[*SP].ptr=&&returnaddrOutputOutputpmoveCursor106;
         *SP+=1;
         
         
@@ -106193,7 +105313,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&OutputpmoveCursor);
-        returnaddrOutputOutputpmoveCursor109:
+        returnaddrOutputOutputpmoveCursor106:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -106228,7 +105348,7 @@
         *SP-=1;
         	//CALL OutputpmoveCursor
         
-        RAM[*SP].ptr=&&returnaddrOutputOutputpmoveCursor110;
+        RAM[*SP].ptr=&&returnaddrOutputOutputpmoveCursor107;
         *SP+=1;
         
         
@@ -106250,7 +105370,7 @@
         *ARG = *SP - 2 - 5;
         *LCL = *SP;
         goto *(&&OutputpmoveCursor);
-        returnaddrOutputOutputpmoveCursor110:
+        returnaddrOutputOutputpmoveCursor107:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -106271,7 +105391,7 @@
         *SP+=1;
         	//CALL OutputpprintCharMap
         
-        RAM[*SP].ptr=&&returnaddrOutputOutputpprintCharMap111;
+        RAM[*SP].ptr=&&returnaddrOutputOutputpprintCharMap108;
         *SP+=1;
         
         
@@ -106293,7 +105413,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&OutputpprintCharMap);
-        returnaddrOutputOutputpprintCharMap111:
+        returnaddrOutputOutputpprintCharMap108:
         	//pop temp 0
         *SP-=1;
         RAM[5 + 0].i =RAM[*SP].i;//poptemp
@@ -106319,7 +105439,7 @@
         *SP+=1;
         	//CALL Arraypnew
         
-        RAM[*SP].ptr=&&returnaddrOutputArraypnew112;
+        RAM[*SP].ptr=&&returnaddrOutputArraypnew109;
         *SP+=1;
         
         
@@ -106341,7 +105461,7 @@
         *ARG = *SP - 1 - 5;
         *LCL = *SP;
         goto *(&&Arraypnew);
-        returnaddrOutputArraypnew112:
+        returnaddrOutputArraypnew109:
         	//pop local 0
         *SP-=1;
         RAM[*LCL + 0].i =RAM[*SP].i;//poplatt

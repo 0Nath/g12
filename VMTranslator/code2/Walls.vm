@@ -4097,7 +4097,7 @@ add
 pop pointer 1
 push that 0
 push constant 64
-call Math.multiply 2
+mult
 pop local 6
 push argument 0
 push constant 5
@@ -4113,13 +4113,13 @@ push that 0
 pop local 10
 push local 0
 push constant 64
-call Math.multiply 2
+mult
 push local 1
 add
 pop local 2
 push local 3
 push constant 64
-call Math.multiply 2
+mult
 push local 4
 add
 pop local 5
@@ -4299,7 +4299,7 @@ push local 0
 push constant 1
 add
 push constant 8
-call Math.multiply 2
+mult
 pop local 25
 goto Label20
 label Label19
@@ -4314,12 +4314,12 @@ neg
 pop local 15
 push local 0
 push constant 8
-call Math.multiply 2
+mult
 pop local 25
 label Label20
 push local 25
 push constant 8
-call Math.multiply 2
+mult
 pop local 23
 push local 23
 push local 2
@@ -4337,7 +4337,7 @@ not
 if-goto Label21
 push local 14
 push local 21
-call Math.multiply 2
+mult
 push constant 64
 call Math.divide 2
 pop local 22
@@ -4469,10 +4469,10 @@ not
 if-goto Label29
 push local 10
 push local 21
-call Math.multiply 2
+mult
 push local 11
 push local 22
-call Math.multiply 2
+mult
 add
 push constant 32
 call Math.divide 2
@@ -4519,7 +4519,7 @@ push local 3
 push constant 1
 add
 push constant 8
-call Math.multiply 2
+mult
 pop local 26
 goto Label34
 label Label33
@@ -4534,12 +4534,12 @@ neg
 pop local 13
 push local 3
 push constant 8
-call Math.multiply 2
+mult
 pop local 26
 label Label34
 push local 26
 push constant 8
-call Math.multiply 2
+mult
 pop local 24
 push local 24
 push local 5
@@ -4557,7 +4557,7 @@ not
 if-goto Label35
 push local 12
 push local 22
-call Math.multiply 2
+mult
 push constant 64
 call Math.divide 2
 pop local 21
@@ -4689,10 +4689,10 @@ not
 if-goto Label43
 push local 10
 push local 21
-call Math.multiply 2
+mult
 push local 11
 push local 22
-call Math.multiply 2
+mult
 add
 push constant 32
 call Math.divide 2
@@ -4745,7 +4745,7 @@ push static 4
 push local 28
 neg
 push constant 16
-call Math.multiply 2
+mult
 push local 32
 push constant 1
 add
@@ -4765,7 +4765,7 @@ add
 push static 4
 push local 28
 push constant 16
-call Math.multiply 2
+mult
 push local 32
 push constant 16
 sub
@@ -4830,7 +4830,7 @@ push static 4
 push local 33
 neg
 push constant 16
-call Math.multiply 2
+mult
 push local 37
 push constant 1
 add
@@ -4850,7 +4850,7 @@ add
 push static 4
 push local 33
 push constant 16
-call Math.multiply 2
+mult
 push local 37
 push constant 16
 sub

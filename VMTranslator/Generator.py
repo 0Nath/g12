@@ -53,7 +53,7 @@ class Generator:
 
             match type:
                 # Faire une fonction par type de commande
-                case 'add' | 'sub' | 'neg' | 'eq' | 'gt' | 'lt' | 'and' | 'or' | 'not':
+                case 'add' | 'sub' | 'neg' | 'eq' | 'gt' | 'lt' | 'and' | 'or' | 'not' | 'mult' | 'div':
                     return self.arith.asm(command)
                 case 'push'|'pop':
                     return self.pushpop.asm(command)

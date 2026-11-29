@@ -11,7 +11,7 @@ class Arithmetic:
         type = command['type']
 
         match type:
-            case 'add'|'sub'|'or'|'and': return self._commandadd(command)
+            case 'add'|'sub'|'or'|'and' | 'div' | 'mult': return self._commandadd(command)
             case 'neg'|'not': return self._commandneg(command)
             case 'eq'|'neq'|'lt'|'gt': return self._commandeq(command)
             case _:
@@ -28,6 +28,12 @@ class Arithmetic:
                 operation="&"
             case "or":
                 operation="|"
+            case "div":
+                operation="/"
+            case "mult":
+                operation="*"
+            case _:
+                raise Exception("Invalid operation")
         return f"""\t//{command['type']}
         RAM[*SP-2].i=RAM[*SP-2].i {operation} RAM[*SP-1].i;
         *SP-=1;
@@ -44,8 +50,6 @@ class Arithmetic:
         """
 
     def _commandeq(self,command):
-        etiquette=self.nextEtiquette()
-        etiquette2=self.nextEtiquette()
         match  command['type']:
             case "eq":
                 operation="=="
@@ -58,4 +62,3 @@ class Arithmetic:
         return (f"""\t//{command['type']}
         if (RAM[*SP-2].i {operation} RAM[*SP-1].i) """ + "{RAM[*SP-2].i=-1;} else {RAM[*SP-2].i=0;}\n*SP-=1;")
     
-

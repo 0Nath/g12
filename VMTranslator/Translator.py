@@ -80,6 +80,7 @@ class Translator:
 
     def _translateonefile(self, file):
         self.asm.write(f"""\n//code de {file}\n""")
+        print(f"Compiling {file}...")
         generator = Generator.Generator(file,self.mode)
         for command in generator:
             self.asm.write(command)

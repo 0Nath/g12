@@ -1,0 +1,9 @@
+class Tools{
+	function int modulo(int x,int y){
+		var int divresult, mod;
+		let divresult = Math.divide(x,y);
+		let mod = x - (divresult * y);
+		return mod;
+	}
+}
+

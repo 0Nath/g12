@@ -1,5 +1,3 @@
-import time
-
 import pygame
 from pygame import K_z, K_q, K_s, K_d, K_LCTRL, K_SPACE, K_LSHIFT,K_LEFT,K_RIGHT, K_f, K_1
 import subprocess
@@ -34,7 +32,7 @@ class MemoryAccess:
                 self.logs.append(line)
                 print(line)
         self.vm = ctypes.CDLL("./vm.so")
-        self.ram = (Data * 1000000).in_dll(self.vm, "RAM")
+        self.ram = (Data * 33000).in_dll(self.vm, "RAM")
         self.compiled = True
 
     def run(self):
@@ -174,5 +172,5 @@ class Rendered:
                     self.screen.blit(text, (10,  (len(self.memoryaccess.logs)-  index )* self.font_size))
             pygame.display.flip()
 
-Rendered(1080, False)
+Rendered(1024, False)
 

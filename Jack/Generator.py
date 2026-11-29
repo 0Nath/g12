@@ -191,7 +191,7 @@ class Generator:
         """
         ops = {'+': 'add', '-': 'sub', '&': 'and', '|': 'or',
                '<': 'lt', '>': 'gt', '=': 'eq',
-               '*': 'call Math.multiply 2', '/': 'call Math.divide 2'}
+               '*': 'mult', '/': 'div'}
         content = exp['content']
         self.term(content[0])
         for i in range(1, len(content), 2):

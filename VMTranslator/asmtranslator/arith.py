@@ -14,6 +14,7 @@ class Arithmetic:
             case 'add'|'sub'|'or'|'and': return self._commandadd(command)
             case 'neg'|'not': return self._commandneg(command)
             case 'eq'|'neq'|'lt'|'gt': return self._commandeq(command)
+            case 'mult': return self._commandmult(command)
             case _:
                 print(f'SyntaxError : {command}')
                 exit()
@@ -80,3 +81,15 @@ class Arithmetic:
         ({etiquette2})
 """
 
+    def _commandmult(self, command):
+        return f"""//x*y
+            @SP
+            AM=M-1
+
+            (debut
+            A=A-1
+            D=M  //on prend x
+            M=M+D result = x+x
+            A=A+1
+            M=M-1 // y = y-1
+"""
