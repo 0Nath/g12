@@ -1,3 +1,6 @@
+from urllib.parse import unquote_to_bytes
+
+import numpy as np
 import pygame
 from pygame import K_z, K_q, K_s, K_d, K_LCTRL, K_SPACE, K_LSHIFT,K_LEFT,K_RIGHT, K_f, K_1
 import subprocess
@@ -17,6 +20,8 @@ class MemoryAccess:
         self.screen = 16384
         self.kbd = 24576
 
+        self.mask = (numpy.arange(512*5) % 80) < 16
+
     def compile(self):
         commands = [
             "python3 Jack/Translator.py Game/",
@@ -26,11 +31,11 @@ class MemoryAccess:
             "python3 VMTranslator/Translator.py VMTranslator/code2/ a.c c",
             "gcc -shared -fPIC -g a.c -o vm.so"
         ]
-        for command in commands:
+        """for command in commands:
             p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,text=True,stderr=subprocess.STDOUT,bufsize=1,)
             for line in p.stdout:
                 self.logs.append(line)
-                print(line)
+                print(line)"""
         self.vm = ctypes.CDLL("./vm.so")
         self.ram = (Data * 33000).in_dll(self.vm, "RAM")
         self.compiled = True
@@ -39,11 +44,11 @@ class MemoryAccess:
         self.thread = threading.Thread(target=self.vm.run, daemon=True)
         self.thread.start()
 
-    def readcontent(self, adress):
-        return self.ram[adress].i
+    def readcontent(self, address):
+        return self.ram[address].i
 
-    def writecontent(self, adress, content: int):
-        self.ram[adress].i = content
+    def writecontent(self, address, content: int):
+        self.ram[address].i = content
 
     def send_key(self,key:int ):
         #print(key)
@@ -51,9 +56,17 @@ class MemoryAccess:
 
     def getscreen(self):
         # 512x256
+        screen = numpy.frombuffer(self.ram,dtype=numpy.uint16)[ self.screen*4 : self.kbd*4:4] #16+64 = 5*64
+        screen = numpy.ascontiguousarray(screen).view(numpy.uint8)
+        screen = numpy.unpackbits(screen, bitorder='little')
+        screen = numpy.flip(screen.reshape(256, 512),1)
+        screen = np.where(screen==1,0x000000,0xFFFFFF)
+        return screen
+
+
+        return
         screen = self.ram[self.screen:self.kbd]
         screenlist = []
-
         for i in range(256):
             ligne = []
             offset = 32 * i
@@ -70,7 +83,9 @@ class MemoryAccess:
         return screenlist
 
     def getSP(self):
-        return self.ram[0]
+        return self.ram[0].i
+    def get_free_ram(self):
+        return self.ram[2049].i
 class Rendered:
     def __init__(self,width = None, newmode = False):
         self.mode = newmode
@@ -85,28 +100,31 @@ class Rendered:
 
         pygame.init()
         pygame.font.init()
-        self.font_size = 10
+        self.font_size = 15
         self.screen = pygame.display.set_mode(self.dimensions)
+        pygame.display.set_caption("Salut")
         self.font = pygame.font.SysFont("Hack",self.font_size)
 
 
         self.memoryaccess = MemoryAccess()
+        self.debug = True
 
 
         self.running = True
         self.compile()
-
-        self.memoryaccess.run()
-        self.clock = pygame.time.Clock()
+        if self.running:
+            self.memoryaccess.run()
+            self.clock = pygame.time.Clock()
 
         while self.running:
             self.handle_events()
             self.blit_image()
-            #print(self.clock.get_fps(),self.memoryaccess.getSP())
+            self.show_stats()
             self.clock.tick()
 
     def handle_events(self):
         total = 0
+        compiled = self.memoryaccess.compiled
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
@@ -114,7 +132,7 @@ class Rendered:
                 if self.mode:
                     if event.key in self.keys_dict.keys():
                         total += self.keys_dict[event.key]
-                else:
+                elif compiled:
                     match event.key:
                         case pygame.K_LEFT:
                             self.memoryaccess.send_key(130)
@@ -128,12 +146,10 @@ class Rendered:
                             if event.unicode:
                                 self.memoryaccess.send_key(ord(event.unicode[0]))
 
-            elif event.type == pygame.KEYUP:
+            elif event.type == pygame.KEYUP and compiled:
                 self.memoryaccess.send_key(0)
-        if total:
+        if total and compiled:
             self.memoryaccess.send_key(total)
-
-
 
     def blit_image(self):
 
@@ -141,7 +157,6 @@ class Rendered:
         self.screen.fill((0,0,0))
 
         screen = self.memoryaccess.getscreen()
-        screen = numpy.array(screen)
         surface = pygame.surfarray.make_surface(screen)
         surface = pygame.transform.rotate(surface,-90)
         if self.ratio:
@@ -149,24 +164,29 @@ class Rendered:
 
         self.screen.blit(surface,(0,0))
 
-    def get_image(self):
-        return
+    def show_stats(self):
+        if not self.debug:
+            return
 
-    def senf_key(self,key):
-        return
+        ram_size = 14334
+
+
+        text = self.font.render(f"FPS: {round(self.clock.get_fps())} | STACK: {self.memoryaccess.getSP()} | FREE RAM: {self.memoryaccess.get_free_ram()}"
+                                ,True,(255,100,100))
+        self.screen.blit(text,(5,5))
 
     def compile(self):
         self.screen.fill((0,0,0))
         text = self.font.render('Compilation', True, (255, 255, 255))
         self.screen.blit(text,(10,10))
         pygame.display.flip()
-        threading.Thread(target=self.memoryaccess.compile).start()
+        threading.Thread(target=self.memoryaccess.compile,daemon=True).start()
         while (not self.memoryaccess.compiled) and self.running:
             self.handle_events()
             self.screen.fill((0,0,0))
             for index,line in enumerate(reversed(self.memoryaccess.logs)):
                 text = self.font.render(line, True, (255, 255, 255))
-                if len(self.memoryaccess.logs)> self.dimensions[0] / self.font_size:
+                if len(self.memoryaccess.logs) * self.font_size> self.dimensions[1]:
                     self.screen.blit(text, (10, self.dimensions[1]-index*self.font_size))
                 else:
                     self.screen.blit(text, (10,  (len(self.memoryaccess.logs)-  index )* self.font_size))
