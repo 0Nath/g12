@@ -1,5 +1,3 @@
-from urllib.parse import unquote_to_bytes
-
 import numpy as np
 import pygame
 from pygame import K_z, K_q, K_s, K_d, K_LCTRL, K_SPACE, K_LSHIFT,K_LEFT,K_RIGHT, K_f, K_1
@@ -63,25 +61,6 @@ class MemoryAccess:
         screen = np.where(screen==1,0x000000,0xFFFFFF)
         return screen
 
-
-        return
-        screen = self.ram[self.screen:self.kbd]
-        screenlist = []
-        for i in range(256):
-            ligne = []
-            offset = 32 * i
-
-            for j in range(32):
-                word = screen[offset + j].i
-                for k in range(16):
-                    bit = (word >> k) & 1
-                    if not bit:
-                        ligne.insert(0, (255, 255, 255))
-                    else:
-                        ligne.insert(0, (0, 0, 0))
-            screenlist.append(ligne)
-        return screenlist
-
     def getSP(self):
         return self.ram[0].i
     def get_free_ram(self):
@@ -104,7 +83,11 @@ class Rendered:
         self.screen = pygame.display.set_mode(self.dimensions)
         pygame.display.set_caption("Salut")
         self.font = pygame.font.SysFont("Hack",self.font_size)
+        pygame.mouse.set_visible(False)
 
+        self.sensitivity = 10
+        self.last_moved = False
+        self.mouse_movement = 0
 
         self.memoryaccess = MemoryAccess()
         self.debug = True
@@ -125,10 +108,33 @@ class Rendered:
     def handle_events(self):
         total = 0
         compiled = self.memoryaccess.compiled
+        pygame.mouse.set_pos((self.dimensions[0]//2,self.dimensions[1]//2))
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+
+            elif event.type == pygame.MOUSEMOTION:
+                self.mouse_movement += event.rel[0]
+                if self.mouse_movement < -self.sensitivity:
+
+                    if compiled:
+                        if self.mode:
+                            self.memoryaccess.send_key(self.keys_dict[pygame.K_LEFT])
+                        else:
+                            self.memoryaccess.send_key(130)
+                        self.mouse_movement = 0
+                        self.last_moved = True
+                elif self.mouse_movement > self.sensitivity:
+                    if compiled:
+                        if self.mode:
+                            self.memoryaccess.send_key(self.keys_dict[pygame.K_RIGHT])
+                        else:
+                            self.memoryaccess.send_key(132)
+                        self.mouse_movement = 0
+                        self.last_moved = True
             elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    self.running = False
                 if self.mode:
                     if event.key in self.keys_dict.keys():
                         total += self.keys_dict[event.key]
@@ -150,6 +156,10 @@ class Rendered:
                 self.memoryaccess.send_key(0)
         if total and compiled:
             self.memoryaccess.send_key(total)
+
+        if self.last_moved:
+            self.last_moved = False
+            self.memoryaccess.send_key(0)
 
     def blit_image(self):
 
