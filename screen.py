@@ -6,10 +6,7 @@ import ctypes, threading
 import numpy
 
 class Data(ctypes.Union):
-    _fields_ = [
-        ("i", ctypes.c_int16),
-        ("ptr", ctypes.c_void_p)
-    ]
+    _fields_ = [("i", ctypes.c_int16),("ptr", ctypes.c_void_p)]
 
 class MemoryAccess:
     def __init__(self):
@@ -29,11 +26,13 @@ class MemoryAccess:
             "python3 VMTranslator/Translator.py VMTranslator/code2/ a.c c",
             "gcc -shared -fPIC -g a.c -o vm.so"
         ]
-        """for command in commands:
+
+        for command in commands:
             p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,text=True,stderr=subprocess.STDOUT,bufsize=1,)
             for line in p.stdout:
                 self.logs.append(line)
-                print(line)"""
+                print(line)
+
         self.vm = ctypes.CDLL("./vm.so")
         self.ram = (Data * 33000).in_dll(self.vm, "RAM")
         self.compiled = True
@@ -49,7 +48,6 @@ class MemoryAccess:
         self.ram[address].i = content
 
     def send_key(self,key:int ):
-        #print(key)
         self.writecontent(self.kbd,key)
 
     def getscreen(self):
@@ -63,13 +61,16 @@ class MemoryAccess:
 
     def getSP(self):
         return self.ram[0].i
+
     def get_free_ram(self):
         return self.ram[2049].i
+
 class Rendered:
     def __init__(self,width = None, newmode = False):
         self.mode = newmode
         self.keys_dict = {K_z:1, K_q:2, K_s:4, K_d:8, K_LCTRL:16, K_SPACE:32, K_LSHIFT:64,K_LEFT:128,K_RIGHT:256, K_f:512, K_1:1024 }
         self.hack_dimensions = (512,256)
+
         if width is None:
             self.ratio = 0
             self.dimensions = self.hack_dimensions
@@ -95,6 +96,7 @@ class Rendered:
 
         self.running = True
         self.compile()
+
         if self.running:
             self.memoryaccess.run()
             self.clock = pygame.time.Clock()
@@ -109,14 +111,15 @@ class Rendered:
         total = 0
         compiled = self.memoryaccess.compiled
         pygame.mouse.set_pos((self.dimensions[0]//2,self.dimensions[1]//2))
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
 
+
             elif event.type == pygame.MOUSEMOTION:
                 self.mouse_movement += event.rel[0]
                 if self.mouse_movement < -self.sensitivity:
-
                     if compiled:
                         if self.mode:
                             self.memoryaccess.send_key(self.keys_dict[pygame.K_LEFT])
@@ -124,6 +127,7 @@ class Rendered:
                             self.memoryaccess.send_key(130)
                         self.mouse_movement = 0
                         self.last_moved = True
+
                 elif self.mouse_movement > self.sensitivity:
                     if compiled:
                         if self.mode:
@@ -132,12 +136,17 @@ class Rendered:
                             self.memoryaccess.send_key(132)
                         self.mouse_movement = 0
                         self.last_moved = True
+
+
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     self.running = False
+                elif event.key == pygame.K_F3:
+                    self.debug = not self.debug
                 if self.mode:
                     if event.key in self.keys_dict.keys():
                         total += self.keys_dict[event.key]
+
                 elif compiled:
                     match event.key:
                         case pygame.K_LEFT:
@@ -154,6 +163,7 @@ class Rendered:
 
             elif event.type == pygame.KEYUP and compiled:
                 self.memoryaccess.send_key(0)
+
         if total and compiled:
             self.memoryaccess.send_key(total)
 
@@ -179,9 +189,7 @@ class Rendered:
             return
 
         ram_size = 14334
-
-
-        text = self.font.render(f"FPS: {round(self.clock.get_fps())} | STACK: {self.memoryaccess.getSP()} | FREE RAM: {self.memoryaccess.get_free_ram()}"
+        text = self.font.render(f"FPS: {round(self.clock.get_fps())} | STACK: {self.memoryaccess.getSP()} | FREE RAM: {self.memoryaccess.get_free_ram()}/{ram_size} ({round(self.memoryaccess.get_free_ram()*100/ram_size)}% free)"
                                 ,True,(255,100,100))
         self.screen.blit(text,(5,5))
 
