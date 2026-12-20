@@ -4,38 +4,46 @@ from pygame import K_z, K_q, K_s, K_d, K_LCTRL, K_SPACE, K_LSHIFT,K_LEFT,K_RIGHT
 import subprocess
 import ctypes, threading
 import numpy
+import time
 
 class Data(ctypes.Union):
     _fields_ = [("i", ctypes.c_int16),("ptr", ctypes.c_void_p)]
 
 class MemoryAccess:
-    def __init__(self):
+    def __init__(self,docompilation = True):
         self.logs = []
         self.compiled = False
         self.screen = 16384
         self.kbd = 24576
+        self.docompilation = docompilation
 
         self.mask = (numpy.arange(512*5) % 80) < 16
 
     def compile(self):
-        commands = [
-            "python3 Jack/Translator.py Game/",
-            "python3 Jack/Translator.py Jack/exemples/Os/",
-            "rm VMTranslator/Game/*",
-            "mv *.vm VMTranslator/Game/" ,
-            "python3 VMTranslator/Translator.py VMTranslator/code2/ a.c c",
-            "gcc -shared -fPIC -g a.c -o vm.so"
-        ]
+        t = time.time()
+        if self.docompilation:
+            commands = [
+                "python3 Jack/Translator.py Game/",
+                "python3 Jack/Translator.py Jack/exemples/Os/",
+                "rm VMTranslator/Game/*",
+                "mv *.vm VMTranslator/Game/" ,
+                "cp compiledvideo/*.vm VMTranslator/Game/" ,
+                "python3 VMTranslator/Translator.py VMTranslator/Game/ a.c c",
+                "/usr/local/bin/tcc -shared a.c -o vm.so"#"gcc -O0 -shared -fPIC a.c -o vm.so"
+            ]
 
-        for command in commands:
-            p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,text=True,stderr=subprocess.STDOUT,bufsize=1,)
-            for line in p.stdout:
-                self.logs.append(line)
-                print(line)
+            for command in commands:
+                p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,text=True,stderr=subprocess.STDOUT,bufsize=1,)
+                for line in p.stdout:
+                    self.logs.append(line)
+                    print(line,end="")
 
         self.vm = ctypes.CDLL("./vm.so")
         self.ram = (Data * 33000).in_dll(self.vm, "RAM")
         self.compiled = True
+
+        t2 = time.time()
+        print(f"Compiled in {t2-t}s, or {(t2-t)/60}min")
 
     def run(self):
         self.thread = threading.Thread(target=self.vm.run, daemon=True)
@@ -66,7 +74,7 @@ class MemoryAccess:
         return self.ram[2049].i
 
 class Rendered:
-    def __init__(self,width = None, newmode = False):
+    def __init__(self,width = None, newmode = False,docompilation = True):
         self.mode = newmode
         self.keys_dict = {K_z:1, K_q:2, K_s:4, K_d:8, K_LCTRL:16, K_SPACE:32, K_LSHIFT:64,K_LEFT:128,K_RIGHT:256, K_f:512, K_1:1024 }
         self.hack_dimensions = (512,256)
@@ -90,7 +98,7 @@ class Rendered:
         self.last_moved = False
         self.mouse_movement = 0
 
-        self.memoryaccess = MemoryAccess()
+        self.memoryaccess = MemoryAccess(docompilation = docompilation)
         self.debug = True
 
 
@@ -210,5 +218,5 @@ class Rendered:
                     self.screen.blit(text, (10,  (len(self.memoryaccess.logs)-  index )* self.font_size))
             pygame.display.flip()
 
-Rendered(1024, False)
+Rendered(512, False,docompilation = True)
 
