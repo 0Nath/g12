@@ -1,0 +1,745 @@
+function ColorScreen.init 2
+push constant 16384
+pop static 0
+push constant 0
+not
+pop static 2
+push constant 0
+pop local 0
+push constant 16
+call Array.new 1
+pop static 1
+push constant 1
+pop local 1
+label Label1
+push local 0
+push constant 16
+lt
+not
+if-goto Label2
+push static 1
+push local 0
+add
+push local 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 1
+push local 1
+add
+pop local 1
+push local 0
+push constant 1
+add
+pop local 0
+goto Label1
+label Label2
+push constant 0
+return
+function ColorScreen.clearScreen 1
+push constant 0
+pop local 0
+label Label3
+push local 0
+push constant 8193
+lt
+not
+if-goto Label4
+push static 0
+push local 0
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 1
+add
+pop local 0
+goto Label3
+label Label4
+push constant 0
+return
+function ColorScreen.setColor 0
+push argument 0
+pop static 2
+push constant 0
+return
+function ColorScreen.drawPixel 0
+push argument 0
+push constant 0
+lt
+push argument 0
+push constant 511
+gt
+or
+push argument 1
+push constant 0
+lt
+or
+push argument 1
+push constant 255
+gt
+or
+not
+if-goto Label5
+push constant 0
+return
+goto Label6
+label Label5
+label Label6
+push argument 2
+push constant 0
+eq
+not
+if-goto Label7
+push constant 0
+call ColorScreen.setColor 1
+pop temp 0
+goto Label8
+label Label7
+push argument 2
+push constant 16
+eq
+not
+if-goto Label9
+push constant 0
+not
+call ColorScreen.setColor 1
+pop temp 0
+goto Label10
+label Label9
+push argument 2
+push constant 9
+lt
+not
+if-goto Label11
+push argument 0
+push argument 2
+call Tools.modulo 2
+push constant 0
+eq
+push argument 1
+push argument 2
+call Tools.modulo 2
+push constant 0
+eq
+and
+not
+if-goto Label13
+push constant 0
+not
+call ColorScreen.setColor 1
+pop temp 0
+goto Label14
+label Label13
+push constant 0
+call ColorScreen.setColor 1
+pop temp 0
+label Label14
+goto Label12
+label Label11
+push argument 0
+push argument 2
+push constant 8
+sub
+call Tools.modulo 2
+push constant 0
+eq
+push argument 1
+push argument 2
+push constant 8
+sub
+call Tools.modulo 2
+push constant 0
+eq
+and
+not
+if-goto Label15
+push constant 0
+call ColorScreen.setColor 1
+pop temp 0
+goto Label16
+label Label15
+push constant 0
+not
+call ColorScreen.setColor 1
+pop temp 0
+label Label16
+label Label12
+label Label10
+label Label8
+push argument 1
+push constant 32
+mult
+push argument 0
+push constant 16
+div
+add
+push static 1
+push argument 0
+push constant 16
+push argument 0
+push constant 16
+div
+mult
+sub
+add
+pop pointer 1
+push that 0
+call ColorScreen.drawIndexMask 2
+pop temp 0
+push constant 0
+return
+function ColorScreen.drawIndexMask 1
+push static 0
+push argument 0
+add
+pop pointer 1
+push that 0
+pop local 0
+push static 2
+not
+if-goto Label17
+push local 0
+push argument 1
+or
+pop local 0
+goto Label18
+label Label17
+push local 0
+push argument 1
+not
+and
+pop local 0
+label Label18
+push static 0
+push argument 0
+add
+push local 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push constant 0
+return
+function ColorScreen.drawLine 0
+push argument 0
+push argument 2
+eq
+push argument 1
+push argument 3
+eq
+and
+not
+if-goto Label19
+push argument 0
+push argument 1
+call ColorScreen.drawPixel 2
+pop temp 0
+push constant 0
+return
+goto Label20
+label Label19
+label Label20
+push argument 0
+push argument 2
+eq
+not
+if-goto Label21
+push argument 0
+push argument 1
+push argument 3
+call ColorScreen.drawVerticalLine 3
+pop temp 0
+push constant 0
+return
+goto Label22
+label Label21
+label Label22
+push argument 1
+push argument 3
+eq
+not
+if-goto Label23
+push argument 0
+push argument 2
+push argument 1
+call ColorScreen.drawHorizontalLine 3
+pop temp 0
+push constant 0
+return
+goto Label24
+label Label23
+label Label24
+push argument 0
+push argument 1
+push argument 2
+push argument 3
+call ColorScreen.drawDiagonalLine 4
+pop temp 0
+push constant 0
+return
+function ColorScreen.drawVerticalLine 2
+push argument 0
+push constant 0
+lt
+push argument 0
+push constant 511
+gt
+or
+not
+if-goto Label25
+push constant 0
+return
+goto Label26
+label Label25
+label Label26
+push argument 2
+push argument 1
+lt
+not
+if-goto Label27
+push argument 1
+pop local 1
+push argument 2
+pop argument 1
+push local 1
+pop argument 2
+goto Label28
+label Label27
+label Label28
+push argument 1
+push constant 0
+lt
+not
+if-goto Label29
+push constant 0
+pop argument 1
+goto Label30
+label Label29
+label Label30
+push argument 2
+push constant 255
+gt
+not
+if-goto Label31
+push constant 255
+pop argument 2
+goto Label32
+label Label31
+label Label32
+push argument 0
+push constant 16
+div
+push argument 1
+push constant 32
+mult
+add
+pop local 0
+push static 1
+push argument 0
+push constant 16
+push argument 0
+push constant 16
+div
+mult
+sub
+add
+pop pointer 1
+push that 0
+pop local 1
+label Label33
+push argument 1
+push argument 2
+gt
+not
+not
+if-goto Label34
+push local 0
+push local 1
+call ColorScreen.drawIndexMask 2
+pop temp 0
+push argument 1
+push constant 1
+add
+pop argument 1
+push local 0
+push constant 32
+add
+pop local 0
+goto Label33
+label Label34
+push constant 0
+return
+function ColorScreen.drawHorizontalLine 6
+push argument 2
+push constant 0
+lt
+push argument 2
+push constant 255
+gt
+or
+not
+if-goto Label35
+push constant 0
+return
+goto Label36
+label Label35
+label Label36
+push argument 1
+push argument 0
+lt
+not
+if-goto Label37
+push argument 0
+pop local 3
+push argument 1
+pop argument 0
+push local 3
+pop argument 1
+goto Label38
+label Label37
+label Label38
+push argument 0
+push constant 0
+lt
+not
+if-goto Label39
+push constant 0
+pop argument 0
+goto Label40
+label Label39
+label Label40
+push argument 1
+push constant 511
+gt
+not
+if-goto Label41
+push constant 511
+pop argument 1
+goto Label42
+label Label41
+label Label42
+push argument 2
+push constant 32
+mult
+pop local 0
+push local 0
+push argument 0
+push constant 16
+div
+add
+pop local 1
+push local 0
+push argument 1
+push constant 16
+div
+add
+pop local 2
+push local 1
+pop local 0
+label Label43
+push local 0
+push local 2
+gt
+not
+not
+if-goto Label44
+push local 0
+push local 1
+gt
+push local 0
+push local 2
+lt
+and
+not
+if-goto Label45
+push constant 1
+neg
+pop local 3
+goto Label46
+label Label45
+push constant 0
+pop local 3
+push constant 0
+pop local 4
+push constant 15
+pop local 5
+push local 0
+push local 1
+eq
+not
+if-goto Label47
+push argument 0
+push constant 16
+push argument 0
+push constant 16
+div
+mult
+sub
+pop local 4
+goto Label48
+label Label47
+label Label48
+push local 0
+push local 2
+eq
+not
+if-goto Label49
+push argument 1
+push constant 16
+push argument 1
+push constant 16
+div
+mult
+sub
+pop local 5
+goto Label50
+label Label49
+label Label50
+label Label51
+push local 4
+push local 5
+gt
+not
+not
+if-goto Label52
+push local 3
+push static 1
+push local 4
+add
+pop pointer 1
+push that 0
+add
+pop local 3
+push local 4
+push constant 1
+add
+pop local 4
+goto Label51
+label Label52
+label Label46
+push local 0
+push local 3
+call ColorScreen.drawIndexMask 2
+pop temp 0
+push local 0
+push constant 1
+add
+pop local 0
+goto Label43
+label Label44
+push constant 0
+return
+function ColorScreen.drawDiagonalLine 6
+push argument 2
+push argument 0
+lt
+not
+if-goto Label53
+push argument 0
+pop local 5
+push argument 2
+pop argument 0
+push local 5
+pop argument 2
+push argument 1
+pop local 5
+push argument 3
+pop argument 1
+push local 5
+pop argument 3
+goto Label54
+label Label53
+label Label54
+push argument 2
+push argument 0
+sub
+pop local 0
+push argument 3
+push argument 1
+sub
+pop local 1
+push constant 1
+pop local 4
+push local 1
+push constant 0
+lt
+not
+if-goto Label55
+push constant 1
+neg
+pop local 4
+goto Label56
+label Label55
+label Label56
+push constant 0
+pop local 5
+label Label57
+push local 2
+push local 0
+gt
+not
+push local 4
+push constant 1
+eq
+push local 3
+push local 1
+gt
+not
+and
+push local 4
+push constant 1
+neg
+eq
+push local 3
+push local 1
+lt
+not
+and
+or
+and
+not
+if-goto Label58
+push argument 0
+push local 2
+add
+push argument 1
+push local 3
+add
+call ColorScreen.drawPixel 2
+pop temp 0
+push local 5
+push constant 0
+lt
+not
+if-goto Label59
+push local 2
+push constant 1
+add
+pop local 2
+push local 5
+push local 1
+push local 4
+mult
+add
+pop local 5
+goto Label60
+label Label59
+push local 3
+push local 4
+add
+pop local 3
+push local 5
+push local 0
+sub
+pop local 5
+label Label60
+goto Label57
+label Label58
+push constant 0
+return
+function ColorScreen.drawRectangle 1
+push argument 3
+push argument 1
+lt
+not
+if-goto Label61
+push argument 1
+pop local 0
+push argument 3
+pop argument 1
+push local 0
+pop argument 3
+push argument 0
+pop local 0
+push argument 2
+pop argument 0
+push local 0
+pop argument 2
+goto Label62
+label Label61
+label Label62
+label Label63
+push argument 1
+push argument 3
+gt
+not
+not
+if-goto Label64
+push argument 0
+push argument 2
+push argument 1
+call ColorScreen.drawHorizontalLine 3
+pop temp 0
+push argument 1
+push constant 1
+add
+pop argument 1
+goto Label63
+label Label64
+push constant 0
+return
+function ColorScreen.drawCircle 5
+push argument 0
+push argument 2
+sub
+push argument 0
+push argument 2
+add
+push argument 1
+call ColorScreen.drawHorizontalLine 3
+pop temp 0
+push constant 1
+pop local 2
+push argument 2
+push argument 2
+mult
+pop local 1
+label Label65
+push local 2
+push argument 2
+gt
+not
+not
+if-goto Label66
+push local 1
+push local 2
+push local 2
+mult
+sub
+call Math.sqrt 1
+pop local 0
+push argument 0
+push local 0
+sub
+pop local 3
+push argument 0
+push local 0
+add
+pop local 4
+push local 3
+push local 4
+push argument 1
+push local 2
+add
+call ColorScreen.drawHorizontalLine 3
+pop temp 0
+push local 3
+push local 4
+push argument 1
+push local 2
+sub
+call ColorScreen.drawHorizontalLine 3
+pop temp 0
+push local 2
+push constant 1
+add
+pop local 2
+goto Label65
+label Label66
+push constant 0
+return

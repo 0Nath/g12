@@ -5,4 +5,7 @@ VMTranslator/ctranslator/__pycache__/
 .idea/
 *.dot
 *.xml
-
+*.c
+*.so
+*.gif
+*.mp4

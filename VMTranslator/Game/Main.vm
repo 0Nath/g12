@@ -1,202 +1,33 @@
-function Main.main 3
-call ColorScreen.init 0
-pop temp 0
-call ColorScreen.clearScreen 0
-pop temp 0
-push constant 0
-pop local 0
+function Main.main 0
 label Label1
-push local 0
-push constant 512
-lt
+push constant 0
+not
 not
 if-goto Label2
 push constant 0
-pop local 2
-push local 0
-push constant 400
-lt
-not
-if-goto Label3
-push constant 16
-pop local 2
-goto Label4
+pop this 0
 label Label3
-label Label4
-push local 0
-push constant 375
-lt
-not
-if-goto Label5
-push constant 15
-pop local 2
-goto Label6
-label Label5
-label Label6
-push local 0
-push constant 350
-lt
-not
-if-goto Label7
-push constant 14
-pop local 2
-goto Label8
-label Label7
-label Label8
-push local 0
-push constant 325
-lt
-not
-if-goto Label9
-push constant 13
-pop local 2
-goto Label10
-label Label9
-label Label10
-push local 0
-push constant 300
-lt
-not
-if-goto Label11
-push constant 12
-pop local 2
-goto Label12
-label Label11
-label Label12
-push local 0
-push constant 275
-lt
-not
-if-goto Label13
-push constant 11
-pop local 2
-goto Label14
-label Label13
-label Label14
-push local 0
-push constant 250
-lt
-not
-if-goto Label15
-push constant 10
-pop local 2
-goto Label16
-label Label15
-label Label16
-push local 0
-push constant 225
-lt
-not
-if-goto Label17
-push constant 9
-pop local 2
-goto Label18
-label Label17
-label Label18
-push local 0
-push constant 200
-lt
-not
-if-goto Label19
-push constant 8
-pop local 2
-goto Label20
-label Label19
-label Label20
-push local 0
-push constant 175
-lt
-not
-if-goto Label21
-push constant 7
-pop local 2
-goto Label22
-label Label21
-label Label22
-push local 0
-push constant 150
-lt
-not
-if-goto Label23
-push constant 6
-pop local 2
-goto Label24
-label Label23
-label Label24
-push local 0
-push constant 125
-lt
-not
-if-goto Label25
-push constant 5
-pop local 2
-goto Label26
-label Label25
-label Label26
-push local 0
+push this 0
 push constant 100
 lt
 not
-if-goto Label27
-push constant 4
-pop local 2
-goto Label28
-label Label27
-label Label28
-push local 0
-push constant 75
-lt
-not
-if-goto Label29
-push constant 3
-pop local 2
-goto Label30
-label Label29
-label Label30
-push local 0
-push constant 50
-lt
-not
-if-goto Label31
-push constant 2
-pop local 2
-goto Label32
-label Label31
-label Label32
-push local 0
-push constant 25
-lt
-not
-if-goto Label33
-push constant 1
-pop local 2
-goto Label34
-label Label33
-label Label34
-push constant 0
-pop local 1
-label Label35
-push local 1
-push constant 256
-lt
-not
-if-goto Label36
-push local 0
-push local 1
-push local 2
-call ColorScreen.drawPixel 3
+if-goto Label4
+call Screen.clearScreen 0
 pop temp 0
-push local 1
+push this 0
+call Badapple.playframe 1
+pop temp 0
+push this 0
+call grosBadapple.playframe 1
+pop temp 0
+push constant 10000
+call Sys.wait 1
+pop temp 0
+push this 0
 push constant 1
 add
-pop local 1
-goto Label35
-label Label36
-push local 0
-push constant 1
-add
-pop local 0
+pop this 0
+goto Label3
+label Label4
 goto Label1
 label Label2
-push constant 0
-return
