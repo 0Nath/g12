@@ -57,3 +57,55 @@ une fonction pour scale une image
 # Niveau de gris
 arguments : x, y, niveau (0=blanc, 1=gris clair, 2=gris moyen, 3=gris foncé, 4=noir)
 dessine directement la couleure
+
+
+
+
+
+# A IMPLEMENTER:
+1 = 512
+
+rayon = x,y,angle
+
+variable static:
+
+fov,
+
+render distance
+
+## maths:
+
+    cos(x)->y Ethan
+
+    sin(x)->y Ethan 
+
+## tableau->vecteur:
+
+    generer vecteurs(position)->tab de rayons Ethan
+
+    verfier case on touche (x,y,tableau) -> bool Ethan
+
+    verfier case rayon touche (tableau,rayon) -> x,y (coordonnées tableau) Ethan
+
+    generer vecteurs pour une case (coordonnées tableau) -> 4 vecteurs Ethan
+
+    intersection 2 vecteurs (2 vecteurs) -> a,b entre 0 et 512 Robin
+
+    calculer taille de bande avec distance (distance) -> taille Robin (taille*distance focal) /distance
+
+## textures
+
+    decouper texture (tab,n)->col Nathan FAIT
+
+    changer taille d'une ligne (texture,taille) -> texture Nathan FAIT
+
+        avoir texture FAIT
+
+    l'afficher Nathan FAIT
+
+    afficher image / videos - Nathan FAIT
+
+
+
+## mob
+    ia

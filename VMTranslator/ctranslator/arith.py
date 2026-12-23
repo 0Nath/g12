@@ -29,7 +29,13 @@ class Arithmetic:
             case "or":
                 operation="|"
             case "div":
-                operation="/"
+                return """\t//{command['type']}
+        if (RAM[*SP-1].i != 0){
+        RAM[*SP-2].i=RAM[*SP-2].i / RAM[*SP-1].i;}
+        else{RAM[*SP-2].i=0;
+        }
+        *SP-=1;
+        """
             case "mult":
                 operation="*"
             case _:

@@ -1,0 +1,98 @@
+class Image{
+    function void blit(int imagecol,int screencol, int multiplier,int offset){
+        var int colsize;
+        var int startpixel;
+        var int n;
+        var int pixel;
+        var int modifiedscreencol;
+        var int address;
+        var int selectedline;
+        var int word;
+        var int bit;
+
+        let colsize = multiplier/16; // la taille a l'ecran d'une colonne (32*multiplier)/16
+        let startpixel = (128 - (colsize/2) + offset) * 32; // a quel y on doit commencer a ecrire la colonne si la colonne fait 0, on commence a 256. si elle fait 20px on commence a 246 etc
+
+        let word = screencol / 16;// a quel colonne on doit ecrire?
+        let bit = 15 - (screencol & 15);// a quel pixel de la colonne,
+
+
+
+
+        // On va agrandire l'image et l'afficher a l'ecran
+
+        let n = 0;
+        while (n<colsize){
+
+            let selectedline = Memory.peek(24577+((n*16)/(colsize/2))); // On prend la ligne horizontal avec le pixel qu'on veut
+
+            if (imagecol = 15){let pixel = (selectedline) & 1;}// On divise pour que la bonne colone soit a droite (pas de << ou >>)
+            if (imagecol = 14){let pixel = (selectedline / 2) & 1;}
+            if (imagecol = 13){let pixel = (selectedline / 4) & 1;}
+            if (imagecol = 12){let pixel = (selectedline / 8) & 1;}
+            if (imagecol = 11){let pixel = (selectedline / 16) & 1;}
+            if (imagecol = 10){let pixel = (selectedline / 32) & 1;}
+            if (imagecol = 9){let pixel = (selectedline / 64) & 1;}
+            if (imagecol = 8){let pixel = (selectedline / 128) & 1;}
+            if (imagecol = 7){let pixel = (selectedline / 256) & 1;}
+            if (imagecol = 6){let pixel = (selectedline / 512) & 1;}
+            if (imagecol = 5){let pixel = (selectedline / 1024) & 1;}
+            if (imagecol = 4){let pixel = (selectedline / 2048) & 1;}
+            if (imagecol = 3){let pixel = (selectedline / 4096) & 1;}
+            if (imagecol = 2){let pixel = (selectedline / 8192) & 1;}
+            if (imagecol = 1){let pixel = (selectedline / 16384) & 1;}
+            if (imagecol = 0){let pixel = (selectedline / 32768) & 1;}
+
+
+
+            let address = word + (n*32) + 16384 + startpixel;
+            if ((16383<address) & (address<24576)){
+                if (pixel = 0){
+
+                    if (bit = 15){ let pixel = (Memory.peek(address) | 1);}
+                    if (bit = 14){ let pixel = (Memory.peek(address) | 2);}
+                    if (bit = 13){ let pixel = (Memory.peek(address) | 4);}
+                    if (bit = 12){ let pixel = (Memory.peek(address) | 8);}
+                    if (bit = 11){ let pixel = (Memory.peek(address) | 16);}
+                    if (bit = 10){ let pixel = (Memory.peek(address) | 32);}
+                    if (bit = 9){ let pixel = (Memory.peek(address) | 64);}
+                    if (bit = 8){ let pixel = (Memory.peek(address) | 128);}
+                    if (bit = 7){ let pixel = (Memory.peek(address) | 256);}
+                    if (bit = 6){ let pixel = (Memory.peek(address) | 512);}
+                    if (bit = 5){ let pixel = (Memory.peek(address) | 1024);}
+                    if (bit = 4){ let pixel = (Memory.peek(address) | 2048);}
+                    if (bit = 3){ let pixel = (Memory.peek(address) | 4096);}
+                    if (bit = 2){ let pixel = (Memory.peek(address) | 8192);}
+                    if (bit = 1){ let pixel = (Memory.peek(address) | 16384);}
+                    if (bit = 0){ let pixel = (Memory.peek(address) | 32768);}
+                }
+                else {
+
+                    if (bit = 15){ let pixel = (Memory.peek(address) & ~1);}
+                    if (bit = 14){ let pixel = (Memory.peek(address) & ~2);}
+                    if (bit = 13){ let pixel = (Memory.peek(address) & ~4);}
+                    if (bit = 12){ let pixel = (Memory.peek(address) & ~8);}
+                    if (bit = 11){ let pixel = (Memory.peek(address) & ~16);}
+                    if (bit = 10){ let pixel = (Memory.peek(address) & ~32);}
+                    if (bit = 9){ let pixel = (Memory.peek(address) & ~64);}
+                    if (bit = 8){ let pixel = (Memory.peek(address) & ~128);}
+                    if (bit = 7){ let pixel = (Memory.peek(address) & ~256);}
+                    if (bit = 6){ let pixel = (Memory.peek(address) & ~512);}
+                    if (bit = 5){ let pixel = (Memory.peek(address) & ~1024);}
+                    if (bit = 4){ let pixel = (Memory.peek(address) & ~2048);}
+                    if (bit = 3){ let pixel = (Memory.peek(address) & ~4096);}
+                    if (bit = 2){ let pixel = (Memory.peek(address) & ~8192);}
+                    if (bit = 1){ let pixel = (Memory.peek(address) & ~16384);}
+                    if (bit = 0){ let pixel = (Memory.peek(address) & ~32768);}
+                }
+            do Memory.poke(address,pixel);
+            }
+            let n = n + 1;
+
+        }
+
+
+
+
+    }
+}

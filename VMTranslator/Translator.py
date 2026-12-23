@@ -44,7 +44,7 @@ class Translator:
                 int16_t i;
                 void* ptr;
                 } Data;
-            volatile Data RAM[1000000];
+            volatile Data RAM[32769];
             
             void run(){
             void* LABEL = malloc(sizeof(void*)*10000);

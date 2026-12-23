@@ -162,5 +162,6 @@ pop that {int(address)}
 if __name__ == '__main__':
     file = sys.argv[1]
     name = file.split("/")[-1].split(".")[0]
+
     l = mp4_to_list(file)
     list_to_commands(l, name)

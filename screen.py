@@ -1,10 +1,7 @@
-import numpy as np
-import pygame
+import pygame, subprocess, ctypes, threading, numpy, time
 from pygame import K_z, K_q, K_s, K_d, K_LCTRL, K_SPACE, K_LSHIFT,K_LEFT,K_RIGHT, K_f, K_1
-import subprocess
-import ctypes, threading
-import numpy
-import time
+from textureencoder import generate_textures
+
 
 class Data(ctypes.Union):
     _fields_ = [("i", ctypes.c_int16),("ptr", ctypes.c_void_p)]
@@ -19,17 +16,20 @@ class MemoryAccess:
 
         self.mask = (numpy.arange(512*5) % 80) < 16
 
+        self.fps = 0
+
     def compile(self):
         t = time.time()
         if self.docompilation:
+            generate_textures()
             commands = [
                 "python3 Jack/Translator.py Game/",
                 "python3 Jack/Translator.py Jack/exemples/Os/",
                 "rm VMTranslator/Game/*",
                 "mv *.vm VMTranslator/Game/" ,
-                "cp compiledvideo/*.vm VMTranslator/Game/" ,
+                "cp compiledtextures/*.vm VMTranslator/Game/" ,
                 "python3 VMTranslator/Translator.py VMTranslator/Game/ a.c c",
-                "/usr/local/bin/tcc -shared a.c -o vm.so"#"gcc -O0 -shared -fPIC a.c -o vm.so"
+                "outils/tcc -shared a.c -o vm.so"#"gcc -O0 -shared -fPIC a.c -o vm.so"
             ]
 
             for command in commands:
@@ -38,11 +38,13 @@ class MemoryAccess:
                     self.logs.append(line)
                     print(line,end="")
 
+
         self.vm = ctypes.CDLL("./vm.so")
         self.ram = (Data * 33000).in_dll(self.vm, "RAM")
         self.compiled = True
 
         t2 = time.time()
+        threading.Thread(target=self.monitor_fps, daemon=True).start()
         print(f"Compiled in {t2-t}s, or {(t2-t)/60}min")
 
     def run(self):
@@ -64,7 +66,7 @@ class MemoryAccess:
         screen = numpy.ascontiguousarray(screen).view(numpy.uint8)
         screen = numpy.unpackbits(screen, bitorder='little')
         screen = numpy.flip(screen.reshape(256, 512),1)
-        screen = np.where(screen==1,0x000000,0xFFFFFF)
+        screen = numpy.where(screen==1,0x000000,0xFFFFFF)
         return screen
 
     def getSP(self):
@@ -72,6 +74,23 @@ class MemoryAccess:
 
     def get_free_ram(self):
         return self.ram[2049].i
+
+    def monitor_fps(self):
+        fpscpt = 0
+        t = time.time()
+        wait_time = 1/120
+        while True:
+            while self.readcontent(32767) == 0:
+                time.sleep(wait_time)
+            self.writecontent(32767,0)
+            fpscpt += 1
+            t2 = time.time()
+            if t2 - t >= 1:
+                t = t2
+                self.fps = fpscpt
+                fpscpt = 0
+
+
 
 class Rendered:
     def __init__(self,width = None, newmode = False,docompilation = True):
@@ -108,12 +127,12 @@ class Rendered:
         if self.running:
             self.memoryaccess.run()
             self.clock = pygame.time.Clock()
-
+            threading.Thread(target=self.live_ram_explorer,daemon=True).start()
         while self.running:
             self.handle_events()
             self.blit_image()
             self.show_stats()
-            self.clock.tick()
+            self.clock.tick(120)
 
     def handle_events(self):
         total = 0
@@ -197,7 +216,7 @@ class Rendered:
             return
 
         ram_size = 14334
-        text = self.font.render(f"FPS: {round(self.clock.get_fps())} | STACK: {self.memoryaccess.getSP()} | FREE RAM: {self.memoryaccess.get_free_ram()}/{ram_size} ({round(self.memoryaccess.get_free_ram()*100/ram_size)}% free)"
+        text = self.font.render(f"FPS: {round(self.clock.get_fps())} | Game FPS: {self.memoryaccess.fps} | STACK: {self.memoryaccess.getSP()} | FREE RAM: {self.memoryaccess.get_free_ram()}/{ram_size} ({round(self.memoryaccess.get_free_ram()*100/ram_size)}% free)"
                                 ,True,(255,100,100))
         self.screen.blit(text,(5,5))
 
@@ -218,5 +237,37 @@ class Rendered:
                     self.screen.blit(text, (10,  (len(self.memoryaccess.logs)-  index )* self.font_size))
             pygame.display.flip()
 
-Rendered(512, False,docompilation = True)
+    def live_ram_explorer(self):
+
+        def show_memory(address,stop):
+            while not stop.is_set() and self.running:
+                    print("\x1Bc")
+                    size = min(32767,address + 10)
+                    print(size)
+                    tab = [ self.memoryaccess.readcontent(i) for i in range(address,size)]
+                    tab2 = [i for i in range(address,size)]
+                    for i,j in zip(tab2,tab):
+                        print(f"{i}: {j}")
+                    #time.sleep(0.1)
+
+        while self.running:
+            try:
+                address = int(input("Address: "))
+            except:
+                print("Invalid address")
+                address = None
+
+            if address is not None:
+                stop = threading.Event()
+                t = threading.Thread(target=show_memory,args=(address,stop))
+                t.start()
+                input()
+                stop.set()
+
+
+
+
+
+
+Rendered(512*3, False,docompilation = True)
 
