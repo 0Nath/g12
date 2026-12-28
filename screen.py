@@ -40,7 +40,7 @@ class MemoryAccess:
 
 
         self.vm = ctypes.CDLL("./vm.so")
-        self.ram = (Data * 33000).in_dll(self.vm, "RAM")
+        self.ram = (Data * 32769).in_dll(self.vm, "RAM")
         self.compiled = True
 
         t2 = time.time()
@@ -242,7 +242,7 @@ class Rendered:
         def show_memory(address,stop):
             while not stop.is_set() and self.running:
                     print("\x1Bc")
-                    size = min(32767,address + 10)
+                    size = min(32768,address + 10)
                     print(size)
                     tab = [ self.memoryaccess.readcontent(i) for i in range(address,size)]
                     tab2 = [i for i in range(address,size)]
