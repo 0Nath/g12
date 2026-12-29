@@ -9,19 +9,27 @@ class Tools{
 	function int pow(int x,int n){
 	    var int temp;
 	    var int i;
-
 	    if (n=0){
 	        return 1;
 	    }
-
 	    let i = 1;
 	    while (i<n){
-
-
 	        let temp = Math.multiply(temp,x);
 	        let i = i+1;
 	    }
 	    return temp;
 	}
+	function int cos(int x){	
+		return Math.divide(Math.multiply(1024,32400 - Math.multiply(4,Math.power(x,2))),32400 + Math.power(x,2));
+	}
+	function int sin (int x){
+		var int y;
+		let y = 90-x;
+		if (y<0){
+		     let y = y+360;
+		}
+		return Math.cos(y);
+    }
+
 }
 
