@@ -6,7 +6,7 @@ class Segment {
         let y1=b1;
         let x2=a2;
         let y2=b2;
-        return;
+        return this;
     }
 
     method Array getVecteur(){     //renvoie un Array de taille 2 qui donne un vecteur associé au Segment
@@ -33,14 +33,15 @@ class Segment {
     }
 
 
-    method Array Intersection(Segment s){
+    method Array intersection(Segment s){
         /**
         *Renvoie un Array de taille 2 qui correspond au pourcentage des segments auquel se trouve le point d'intersection (1er int = pourcentage du segment sur lequel on applique cette méthode)
+        *Renvoie un int négatif s'il y a une erreur :
+        *si nbr renvoyé = -1 : les segments ne se croisent pas (parallèles)
+        *si nbr renvoyé = -2 : les segments sont colinéaires
+        *si nbr renvoyé = -3 : les segments n'ont pas d'intersection et ne sont pas colinéaires
         *512=100%
         *on part du point de départ du segment pour savoir dans quel sens se lit le pourcentage
-        *si nbr renvoyé = -1 : les segments ne se croisent pas (parallèles)
-        *si nbr renvoyé = -2 : les segment sont colinéaires
-        *si nbr > 512 : les segments se croisent après leur fin (si result[1]=1024, le point d'intersection est deux fois plus loin que la fin du segment sur lequel on applique la méthode)
         *pour le fonctionnement de la fonction : https://www.youtube.com/watch?v=bvlIYX9cgls
         */
         var int a,b,c;
@@ -56,6 +57,9 @@ class Segment {
                 return -2;
             }
             return -1;
+        }
+        if(a>b)|(c>b){
+            return -3;
         }
         let result = Array.new(2);
         let result[0] = Math.divide(a*512, b);

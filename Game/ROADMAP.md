@@ -89,7 +89,7 @@ render distance
 
     generer vecteurs pour une case (coordonnées tableau) -> 4 vecteurs Ethan
 
-    intersection 2 vecteurs (2 vecteurs) -> a,b entre 0 et 512 Robin
+    intersection 2 vecteurs (2 vecteurs) -> a,b entre 0 et 512 Robin FAIT
 
     calculer taille de bande avec distance (distance) -> taille Robin (taille*distance focal) /distance
 

@@ -3,7 +3,7 @@ class Main {
 	function void main() {
 	    var int x1,x2,y1,y2,a1,a2,b1,b2;
         var Segment s1,s2;
-        var Array resultat;
+        var Array result;
         let x1 = 1;
         let x2 = 2;
         let y1 = 1;
@@ -16,9 +16,9 @@ class Main {
         let s1 = Segment.new(x1,y1,x2,y2);
         let s2 = Segment.new(a1,b1,a2,b2);
 
-        let result = s1.getVecteur();
-        do Memory.poke(15000, result[0]);
-        do Memory.poke(15001, result[1]);
+        let result = s1.intersection(s2);
+        do Memory.poke(32000, result[0]);
+        do Memory.poke(32001, result[1]);
 
 
 	}
