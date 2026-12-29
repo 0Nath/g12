@@ -1,0 +1,65 @@
+class Segment {
+    field int x1,y1,x2,y2;
+    
+    constructor void new(int a1, int b1, int a2, int b2) {     //On définit un Segment par son point de départ et son point d'arrivée
+        let x1=a1;
+        let y1=b1;
+        let x2=a2;
+        let y2=b2;
+        return;
+    }
+
+    method Array getVecteur(){     //renvoie un Array de taille 2 qui donne un vecteur associé au Segment
+        var Array result;
+        
+        let result = Array.new(2);
+        let result[0] = x2-x1;
+        let result[1] = y2-y1;
+
+        return result;
+    }
+
+    method int getX1(){
+        return x1;
+    }
+    method int getX2(){
+        return x2;
+    }
+    method int getY1(){
+        return y1;
+    }
+    method int getY2(){
+        return y2;
+    }
+
+
+    method Array Intersection(Segment s){
+        /**
+        *Renvoie un Array de taille 2 qui correspond au pourcentage des segments auquel se trouve le point d'intersection (1er int = pourcentage du segment sur lequel on applique cette méthode)
+        *512=100%
+        *on part du point de départ du segment pour savoir dans quel sens se lit le pourcentage
+        *si nbr renvoyé = -1 : les segments ne se croisent pas (parallèles)
+        *si nbr renvoyé = -2 : les segment sont colinéaires
+        *si nbr > 512 : les segments se croisent après leur fin (si result[1]=1024, le point d'intersection est deux fois plus loin que la fin du segment sur lequel on applique la méthode)
+        *pour le fonctionnement de la fonction : https://www.youtube.com/watch?v=bvlIYX9cgls
+        */
+        var int a,b,c;
+        var Array result;
+        
+        let a = ((s.getX2()-s.getX1())*(s.getY1()-y1))-((s.getY2()-s.getY1())*(s.getX1()-x1));
+        let b = ((s.getX2()-s.getX1())*(y2-y1))-((s.getY2()-s.getY1())*(x2-x1));
+        let c = ((x2-x1)*(s.getY1()-y1))-((y2-y1)*(s.getX1()-x1));
+
+
+        if(b=0){
+            if(a=0){
+                return -2;
+            }
+            return -1;
+        }
+        let result = Array.new(2);
+        let result[0] = Math.divide(a*512, b);
+        let result[1] = Math.divide(c*512, b);
+        return result;
+    }
+}
