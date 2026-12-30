@@ -1,24 +1,30 @@
 class Main {
 
-	function void main() {
-	    var int x1,x2,y1,y2,a1,a2,b1,b2;
-        var Segment s1,s2;
-        var Array result;
-        let x1 = 1;
-        let x2 = 2;
-        let y1 = 1;
-        let y2 = 2;
-        let a1 = 1;
-        let a2 = 2;
-        let b1 = 2;
-        let b2 = 1;
 
-        let s1 = Segment.new(x1,y1,x2,y2);
-        let s2 = Segment.new(a1,b1,a2,b2);
 
-        let result = s1.intersection(s2);
-        do Memory.poke(32000, result[0]);
-        do Memory.poke(32001, result[1]);
+    function void main() {
+        var int n, i;
+	    while (true){
+	    let i = 0;
+
+	        while (i<3024){
+                let n = 0;
+                do Memory.poke(32000,i);
+                do Screen.clearScreen();
+                do scale.load();
+                while (n<16){
+
+                    do Image.blit(n,n,i,0);
+
+                    let n = n+1;
+                }
+                do Sys.wait(500);
+                let i = i+2;
+                do Memory.poke(32767,1);
+        }
+
+
+        }
 
 
 	}

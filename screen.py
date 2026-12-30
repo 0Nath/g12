@@ -275,5 +275,5 @@ class Rendered:
 
 
 
-Rendered(512, False,docompilation = True)
+Rendered(512*3, False,docompilation = True)
 
