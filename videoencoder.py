@@ -24,8 +24,9 @@ def mp4_to_list(path):
     return images
 
 
-def list_to_commands(l, name,waittime = 10000):
-    with open(f"compiledvideo/{name}.vm", "w") as f:
+def list_to_commands(l, name):
+
+    with open(f"compiledtextures/{name}.vm", "w") as f:
         f.write(f"function {name}.playframe 0\n")
         size = len(l) / 100
 
@@ -40,7 +41,7 @@ def list_to_commands(l, name,waittime = 10000):
 
         for n, frame in enumerate(l):
 
-            print("Compilation...", n / size, "%", end="\r")
+            print("Compilation...", round(n / size), "%", end="\r")
             function = frame_to_command(frame, n, name)
             f.write(function)
         f.write(f"label {name}end\nreturn\n")

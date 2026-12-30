@@ -1,0 +1,68 @@
+class Newkeyboard {
+    function int z(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return (tmp & 1);
+    }
+    function int q(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/2) & 1);
+    }
+    function int s(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/4) & 1);
+    }
+    function int d(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/8) & 1);
+    }
+    function int ctrl(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/16) & 1);
+    }
+    function int space(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/32) & 1);
+    }
+    function int shift(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/64) & 1);
+    }
+    function int left(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/128) & 1);
+    }
+    function int right(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/256) & 1);
+    }
+    function int f(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/512) & 1);
+    }
+        function int one(){
+        var int tmp,kbd;
+        let kbd = 24576;
+        let tmp = kbd[0];
+        return ((tmp/1024) & 1);
+    }
+}

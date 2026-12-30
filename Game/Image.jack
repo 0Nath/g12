@@ -161,9 +161,9 @@ let slinegreen = slinegreen & 32767;
 
 
             if (~(greypixel = 0)){
-                if (pixel = 0){#gris clair
+                if (pixel = 0){//gris clair
                     let pixel = ((n & 1) = 0) & ((screencol & 1) = 0);
-                } else {# gris foncé
+                } else {// gris foncé
                     let pixel = ((n & 1) = 0) | ((screencol & 1) = 0);
                 }
             }

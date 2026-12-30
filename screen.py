@@ -1,7 +1,9 @@
 import pygame, subprocess, ctypes, threading, numpy, time
 from pygame import K_z, K_q, K_s, K_d, K_LCTRL, K_SPACE, K_LSHIFT,K_LEFT,K_RIGHT, K_f, K_1
-from textureencoder import generate_textures
 
+import maps
+from textureencoder import generate_textures
+from maps import map1
 
 class Data(ctypes.Union):
     _fields_ = [("i", ctypes.c_int16),("ptr", ctypes.c_void_p)]
@@ -22,8 +24,11 @@ class MemoryAccess:
         t = time.time()
         if self.docompilation:
             generate_textures()
+            maps.compile(map1)
             commands = [
                 "python3 Jack/Translator.py Game/",
+                "python3 Jack/Translator.py ./",
+                "rm *.jack",
                 "python3 Jack/Translator.py Jack/exemples/Os/",
                 "rm VMTranslator/Game/*",
                 "mv *.vm VMTranslator/Game/" ,
@@ -141,11 +146,11 @@ class Rendered:
             self.clock.tick(120)
 
     def handle_events(self):
-        total = 0
         compiled = self.memoryaccess.compiled
         pygame.mouse.set_pos((self.dimensions[0]//2,self.dimensions[1]//2))
 
-        for event in pygame.event.get():
+        events = pygame.event.get()
+        for event in events:
             if event.type == pygame.QUIT:
                 self.running = False
 
@@ -170,39 +175,41 @@ class Rendered:
                         self.mouse_movement = 0
                         self.last_moved = True
 
+        if self.mode:
+            total = 0
+            keys = pygame.key.get_pressed()
 
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_ESCAPE:
-                    self.running = False
-                elif event.key == pygame.K_F3:
-                    self.debug = not self.debug
-                if self.mode:
-                    if event.key in self.keys_dict.keys():
-                        total += self.keys_dict[event.key]
+            for key in self.keys_dict.keys():
+                if keys[key]:
+                    total+=self.keys_dict[key]
 
-                elif compiled:
-                    match event.key:
-                        case pygame.K_LEFT:
-                            self.memoryaccess.send_key(130)
-                        case pygame.K_UP:
-                            self.memoryaccess.send_key(131)
-                        case pygame.K_RIGHT:
-                            self.memoryaccess.send_key(132)
-                        case pygame.K_DOWN:
-                            self.memoryaccess.send_key(133)
-                        case _:
-                            if event.unicode:
-                                self.memoryaccess.send_key(ord(event.unicode[0]))
+            if compiled:
+                self.memoryaccess.send_key(total)
 
-            elif event.type == pygame.KEYUP and compiled:
-                self.memoryaccess.send_key(0)
+        else:
+            for event in events:
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_ESCAPE:
+                        self.running = False
+                    elif event.key == pygame.K_F3:
+                        self.debug = not self.debug
 
-        if total and compiled:
-            self.memoryaccess.send_key(total)
+                    elif compiled:
+                        match event.key:
+                            case pygame.K_LEFT:
+                                self.memoryaccess.send_key(130)
+                            case pygame.K_UP:
+                                self.memoryaccess.send_key(131)
+                            case pygame.K_RIGHT:
+                                self.memoryaccess.send_key(132)
+                            case pygame.K_DOWN:
+                                self.memoryaccess.send_key(133)
+                            case _:
+                                if event.unicode:
+                                    self.memoryaccess.send_key(ord(event.unicode[0]))
 
-        if self.last_moved:
-            self.last_moved = False
-            self.memoryaccess.send_key(0)
+                elif event.type == pygame.KEYUP and compiled:
+                    self.memoryaccess.send_key(0)
 
     def blit_image(self):
 
@@ -275,5 +282,5 @@ class Rendered:
 
 
 
-Rendered(512*3, False,docompilation = True)
+Rendered(512, True,docompilation = True)
 

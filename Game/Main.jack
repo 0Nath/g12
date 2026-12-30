@@ -5,26 +5,15 @@ class Main {
     function void main() {
         var int n, i;
 	    while (true){
-	    let i = 0;
+	        while (n<390){
+	            do scp.playframe(n);
+	            if ((Newkeyboard.z() = 1)&(Newkeyboard.q() = 1)){
+	                let n = n + 1;}
+	            do Sys.wait(5000);
+	        }
+	        let n = 0;
 
-	        while (i<3024){
-                let n = 0;
-                do Memory.poke(32000,i);
-                do Screen.clearScreen();
-                do scale.load();
-                while (n<16){
-
-                    do Image.blit(n,n,i,0);
-
-                    let n = n+1;
-                }
-                do Sys.wait(500);
-                let i = i+2;
-                do Memory.poke(32767,1);
-        }
-
-
-        }
+	    }
 
 
 	}

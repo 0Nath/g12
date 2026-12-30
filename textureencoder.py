@@ -12,7 +12,6 @@ def get_pixels_list(path):
             r,g,b,a = image.get_at((x,y))
             if r<50 and g<50 and b<50:
                 pixel_list[y][x] = 0
-                print("aA")
             elif r>205 and g>205 and b>205:
                 pixel_list[y][x] = 1
             elif r>127 and g>127 and b>127:
@@ -35,7 +34,6 @@ def list_to_vm(p,name):
     output = f"function {name}.load 0\npush constant {image_address}\npop pointer 1\n"
 
     for y, line in enumerate(pixel_list):
-        print(graylist[y],line)
         number = int(
             "".join([str(i) for i in line]),2
         )
