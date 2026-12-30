@@ -8,6 +8,7 @@ class Parser:
 
     def __init__(self, file):
         self.lexer = Lexer.Lexer(file)
+        self.filename =file
 
     def jackclass(self):
         """
@@ -378,7 +379,7 @@ class Parser:
         if token is None:
             raise(Exception("Syntax error: end of file"))
         else:
-            raise(Exception(f"SyntaxError (line={token['line']}, col={token['col']}): {token['token']}"))
+            raise(Exception(f"SyntaxError (line={token['line']}, col={token['col']}): {token['token']} in file {self.filename}"))
 
 
 

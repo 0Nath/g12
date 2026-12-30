@@ -33,10 +33,17 @@ class MemoryAccess:
             ]
 
             for command in commands:
-                p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,text=True,stderr=subprocess.STDOUT,bufsize=1,)
+                p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,bufsize=1,)
                 for line in p.stdout:
                     self.logs.append(line)
                     print(line,end="")
+                    if p.stderr:
+                        for lineerr in p.stderr:
+                            self.logs.append(lineerr)
+                            print(lineerr,end="")
+                        self.logs.append("ERREUR ERREUR ")
+                    raise RuntimeError("ERREUR ERREUR ")
+
 
 
         self.vm = ctypes.CDLL("./vm.so")
@@ -248,7 +255,7 @@ class Rendered:
                     tab2 = [i for i in range(address,size)]
                     for i,j in zip(tab2,tab):
                         print(f"{i}: {j}")
-                    #time.sleep(0.1)
+                    time.sleep(0.1)
 
         while self.running:
             try:
@@ -269,5 +276,5 @@ class Rendered:
 
 
 
-Rendered(512*3, False,docompilation = True)
+Rendered(512, False,docompilation = True)
 
