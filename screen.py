@@ -27,21 +27,20 @@ class MemoryAccess:
                 "python3 Jack/Translator.py Jack/exemples/Os/",
                 "rm VMTranslator/Game/*",
                 "mv *.vm VMTranslator/Game/" ,
-                "cp compiledtextures/*.vm VMTranslator/Game/" ,
+                "cp compiledtextures/*.vm VMTranslator/Game/ || echo 'Rien a copier'" ,
                 "python3 VMTranslator/Translator.py VMTranslator/Game/ a.c c",
                 "outils/tcc -shared a.c -o vm.so"#"gcc -O0 -shared -fPIC a.c -o vm.so"
             ]
 
             for command in commands:
-                p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,bufsize=1,)
+                p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,)
                 for line in p.stdout:
                     self.logs.append(line)
                     print(line,end="")
-                    if p.stderr:
-                        for lineerr in p.stderr:
-                            self.logs.append(lineerr)
-                            print(lineerr,end="")
-                        self.logs.append("ERREUR ERREUR ")
+
+                p.wait()
+                if p.returncode != 0:
+                    self.logs.append("ERREUR ERREUR ")
                     raise RuntimeError("ERREUR ERREUR ")
 
 
