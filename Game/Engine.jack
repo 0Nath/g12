@@ -1,0 +1,162 @@
+class Engine{
+    field int playerx,playery,playerz;
+    field int playerangle;
+    field int playerspeed;
+    field int fov,focallength;
+    field int renderdistance;
+    field int running;
+
+    method void run(Array map){
+        let playerx = 0;
+        let playery = 0
+        let playerz = 0
+        let playerangle = 0
+
+
+        let fov = 90;
+        let focallength = 20;
+
+
+
+
+
+
+
+
+
+        let running = true;
+
+        while (running){
+            do handleevents();// Gestion du clavier
+            do drawwalls(); //affichage des murs
+            //do drawEntity(); //affichage des mobs
+        }
+        return;
+    }
+
+    method void handleevents(){
+        if (Newkeyboard.z()){
+            let playerx = playerx - Tools.cos(playerangle);
+            let playery = playery - Tools.sin(playerangle);
+        }
+
+        if (Newkeyboard.s()){
+            let playerx = playerx + Tools.cos(playerangle);
+            let playery = playery + Tools.sin(playerangle);
+        }
+        if (Newkeyboard.d()){
+            let playerx = playerx + Tools.sin(playerangle);
+            let playery = playery - Tools.cos(playerangle);
+        }
+        if (Newkeyboard.q()){
+            let playerx = playerx - Tools.sin(playerangle);
+            let playery = playery + Tools.cos(playerangle);
+        }
+
+        if (Newkeyboard.right()){
+            let playerangle = playerangle + 20;
+        }
+        if (Newkeyboard.left()){
+            let playerangle = playerangle - 20;
+        }
+        return;
+    }
+
+
+    method int getsize(int size,int distance){
+        return (size*focallength)/distance;
+    }
+
+    method Array createlines(){
+        var int nboflines;
+        var int offset;
+        var int lineoffset;
+        var int raycpt;
+        var int angle;
+        var int x2,y2;
+        var Segment currentray;
+        var Array lines;
+
+
+
+
+        let nboflines = 512;
+        let lines = Array.new(512);
+        let offset = fov/2;
+
+
+        let raycpt = 0;
+        while (raycpt<512){
+
+            let angle = playerangle + (i * line_offset) - offset;
+            let x2 = playerx + (renderdistance * Tools.cos(angle));
+            let y2 = playery + (renderdistance * Tools.sin(angle));
+
+            let currentray = Segment.new(playerx,playery,x2,y2);
+
+            let lines[raycpt] = currentray;
+
+            let raycpt = raycpt+1;
+        }
+
+        return lines;
+    }
+
+    method void drawwalls(){
+        var Array lines;
+        var int linecpt;
+        var int x2,y2;
+        var int i,line_offset, currentray;
+        var int texture,smallestdistance,texturecol;
+        var Array mapcoordinates;
+        var Array touchedsegments;
+        var Array intersection ,result;
+        var Segment currentline,currentsegment,segmenttokeep;
+        var int tmp;
+
+
+
+        let lines = createlines();
+        let linecpt = 0;
+
+        while (linecpt<512){
+            let currentline = lines[linecpt];
+            let x2 = currentline.getX2();
+            let y2 = currentline.getY2();
+
+
+            let mapcoordinates = currentline.findrays(map);
+            let touchedsegments = Segments.getvector(map,playerx,playery);
+
+            let tmp = map[mapcoordinates[0]];
+            let texture = tmp[mapcoordinates[1]];
+            let i = 0;
+            let smallestdistance = renderdistance;
+
+
+            while (i<4){
+                let currentsegment = touchedsegments[i];
+
+                let tmp = currentline.intersection(currentray);
+
+                if ((tmp[0]<smallestdistance) | (tmp[0]<0)){
+                    let segmenttokeep = currentray;
+                    let smallestdistance = tmp[0];
+                }
+                do blit(texture,smallestdistance,tmp[0]/32,tmp[1]);
+                let i = i + 1;
+            }
+            let linecpt = linecpt+1;
+        }
+        return;
+    }
+
+
+    method void blit(int texture,int distance,int col,int texturecol){
+        if (texture = 1){
+            do Textureone.load();}
+
+        do Image.blit(texturecol,col,getsize(32,distance),playerz);
+        return;
+    }
+}

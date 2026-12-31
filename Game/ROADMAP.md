@@ -81,13 +81,13 @@ render distance
 
 ## tableau->vecteur:
 
-    generer vecteurs(position)->tab de rayons Ethan
+    generer vecteurs(position)->tab de rayons Nathan FAIT
 
     verfier case on touche (x,y,tableau) -> bool Ethan
 
-    verfier case rayon touche (tableau,rayon) -> x,y (coordonnées tableau) Ethan
+    verfier case rayon touche s.findrays(map) -> x,y (coordonnées tableau) Ethan
 
-    generer vecteurs pour une case (coordonnées tableau) -> 4 vecteurs Ethan
+    generer vecteurs pour une case Segment.getvectors(map,x,y) -> 4 vecteurs Ethan
 
     intersection 2 vecteurs (2 vecteurs) -> a,b entre 0 et 512 Robin FAIT
 

@@ -1,20 +1,5 @@
 class Main {
-
-
-
     function void main() {
-        var int n, i;
-	    while (true){
-	        while (n<390){
-	            do scp.playframe(n);
-	            if ((Newkeyboard.z() = 1)&(Newkeyboard.q() = 1)){
-	                let n = n + 1;}
-	            do Sys.wait(5000);
-	        }
-	        let n = 0;
-
-	    }
-
-
+        do Engine.run();
 	}
 }
