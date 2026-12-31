@@ -35,6 +35,14 @@ class Translator:
             #include <stdio.h>
             #include <stdint.h>
             
+            
+            #ifdef _WIN32
+            #define EXPORT __declspec(dllexport)
+            #else
+            #define EXPORT
+            #endif
+            
+            
             int main(){
                 return 1;
             }
@@ -44,9 +52,9 @@ class Translator:
                 int16_t i;
                 void* ptr;
                 } Data;
-            volatile Data RAM[32769];
+            EXPORT volatile Data RAM[32769];
             
-            void run(){
+            EXPORT void run(){
             void* LABEL = malloc(sizeof(void*)*10000);
             int size_lbl = 0;
             int16_t* SP = &(RAM[0].i);

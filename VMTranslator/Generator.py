@@ -1,6 +1,6 @@
 import sys
 import Parser
-
+import os
 import asmtranslator.arith
 import asmtranslator.branching
 import asmtranslator.function
@@ -14,7 +14,7 @@ class Generator:
 
         if file is not None:
             self.mode = mode
-            nomClass = file.split('/')[-1][0:-3]
+            nomClass = os.path.splitext(os.path.basename(file))[0]
             if mode == 'asm':
                 self.pushpop = asmtranslator.pushpop.Pushpop(nomClass)
                 self.arith = asmtranslator.arith.Arithmetic(nomClass)

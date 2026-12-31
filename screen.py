@@ -1,9 +1,10 @@
 import pygame, subprocess, ctypes, threading, numpy, time
 from pygame import K_z, K_q, K_s, K_d, K_LCTRL, K_SPACE, K_LSHIFT,K_LEFT,K_RIGHT, K_f, K_1
-
 import maps
 from textureencoder import generate_textures
 from maps import map1
+from sys import platform
+
 
 class Data(ctypes.Union):
     _fields_ = [("i", ctypes.c_int16),("ptr", ctypes.c_void_p)]
@@ -25,17 +26,30 @@ class MemoryAccess:
         if self.docompilation:
             generate_textures()
             maps.compile(map1)
-            commands = [
-                "python3 Jack/Translator.py Game/",
-                "python3 Jack/Translator.py ./",
-                "rm *.jack",
-                "python3 Jack/Translator.py Jack/exemples/Os/",
-                "rm VMTranslator/Game/*",
-                "mv *.vm VMTranslator/Game/" ,
-                "cp compiledtextures/*.vm VMTranslator/Game/ || echo 'Rien a copier'" ,
-                "python3 VMTranslator/Translator.py VMTranslator/Game/ a.c c",
-                "outils/tcc -shared a.c -o vm.so"#"gcc -O0 -shared -fPIC a.c -o vm.so"
-            ]
+            if platform == "win32":
+                commands = [
+                    "py Jack/Translator.py Game/",
+                    "py Jack/Translator.py ./",
+                    r"del *.jack",
+                    "py Jack/Translator.py Jack/exemples/Os/",
+                    r"del /Q VMTranslator\Game\* || echo Rien a supprimer",
+                    r"move /Y *.vm VMTranslator\Game",
+                    r"copy /Y compiledtextures\*.vm VMTranslator\Game || echo Rien a copier",
+                    "py VMTranslator/Translator.py VMTranslator/Game/ a.c c",
+                    r'outils\tcc\tcc.exe -shared a.c -o vm.so'
+                ]
+            else:
+                commands = [
+                    "python3 Jack/Translator.py Game/",
+                    "python3 Jack/Translator.py ./",
+                    "rm *.jack",
+                    "python3 Jack/Translator.py Jack/exemples/Os/",
+                    "rm VMTranslator/Game/*",
+                    "mv *.vm VMTranslator/Game/" ,
+                    "cp compiledtextures/*.vm VMTranslator/Game/ || echo 'Rien a copier'" ,
+                    "python3 VMTranslator/Translator.py VMTranslator/Game/ a.c c",
+                    "tcc -shared a.c -o vm.so"#"gcc -O0 -shared -fPIC a.c -o vm.so"
+                ]
 
             for command in commands:
                 p = subprocess.Popen(command, shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,)
