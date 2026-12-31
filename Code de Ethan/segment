@@ -13,7 +13,7 @@
                 let result = intersection(Segment.new(X,Y,X+512,Y));
             }
             else {
-                let result = intersection(Segment.new(X,Y+512,X+512,Y+512));
+                let result = intersection(Segment.new(X+512,Y+512,X,Y+512));
             }
             if (result < 0 ){ // si le rayon ne passe pas par la case au dessus
                 if (theta < 90 | theta > 270){ // cas où le rayon va vers la droite
@@ -24,7 +24,7 @@
                 }
                 else { // cas où le rayon va vers la gauche
                     if (map[Math.divide(Y,512)][Math.divide(X,512)-1] = 1){
-                        return intersection(Segment.new(X,Y,X,Y+512));
+                        return intersection(Segment.new(X,Y+512,X,Y));
                     }
                     let X = X-512;
                 }
@@ -32,13 +32,13 @@
             else {
                 if (theta < 180){
                     if (map[Math.divide(Y,512)+1][Math.divide(X,512)] = 1){
-                        return intersection(Segment.new(X,Y,X+512,Y));
+                        return result;
                     }
                     let Y = Y-512;
                 }
                 else {
                     if (map[Math.divide(Y,512)-1][Math.divide(X,512)] = 1){
-                        return intersection(Segment.new(X,Y+512,X+512,Y+512));
+                        return result;
                     }
                     let Y = Y+512;
                 }
