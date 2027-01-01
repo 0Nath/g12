@@ -1,7 +1,7 @@
-    method Array rayDetection(int theta){
+    method Array rayDetection(int theta, Array map){
         // Vérifie les cases traversées par le rayon et renvoie l'intersection avec le premier mur rencontré, vérifie uniquement dans un quart de la map en fonction de l'angle du rayon
         var int X, Y;
-        var Array result;
+        var Array result, line;
 
         // (X,Y) correspond aux coordonnées du coin haut-gauche de la case où se trouve le joueur
         let X = x1 - Tools.modulo(x1,512);
@@ -18,12 +18,14 @@
             if (result < 0 ){ // si le rayon ne passe pas par la case au dessus ou en dessous
                 if (theta < 90 | theta > 270){ // cas où le rayon va vers la droite
                     let X = X+512;
-                    if (map[Math.divide(Y,512)][Math.divide(X,512)] = 1){ // verif si la case est un mur
+		    let line = map[Math.divide(Y,512)];
+                    if (line[Math.divide(X,512)] = 1){ // verif si la case est un mur
                         return intersection(Segment.new(X,Y,X,Y+512));
                     }
                 }
                 else { // cas où le rayon va vers la gauche
-                    if (map[Math.divide(Y,512)][Math.divide(X,512)-1] = 1){ // verif si la case est un mur
+		    let line = map[Math.divide(Y,512)];
+                    if (line[Math.divide(X,512)-1] = 1){ // verif si la case est un mur
                         return intersection(Segment.new(X,Y+512,X,Y));
                     }
                     let X = X-512;
@@ -32,13 +34,15 @@
             
             else { // si le rayon passe d'abord par la case au dessus ou en dessous
                 if (theta < 180){ // cas où le rayon monte
-                    if (map[Math.divide(Y,512)+1][Math.divide(X,512)] = 1){ // verif si la case est un mur
-                        return result;
+		    let line = map[Math.divide(Y,512)+1];
+                    if (line[Math.divide(X,512)] = 1){ // verif si la case est un mur
+			return result;
                     }
                     let Y = Y-512;
                 }
                 else { // cas où le rayon descend
-                    if (map[Math.divide(Y,512)-1][Math.divide(X,512)] = 1){ // verif si la case est un mur
+		    let line = map[Math.divide(Y,512)-1];
+                    if (line[Math.divide(X,512)] = 1){ // verif si la case est un mur
                         return result;
                     }
                     let Y = Y+512;
@@ -46,3 +50,5 @@
             }
         }
     }
+
+}
