@@ -5,12 +5,21 @@ class Engine{
     field int fov,focallength;
     field int renderdistance;
     field int running;
+    field Array map;
 
-    method void run(Array map){
-        let playerx = 0;
-        let playery = 0
-        let playerz = 0
-        let playerangle = 0
+    constructor Engine new(){
+        return this;
+    }
+
+
+    method void run(Array maparg){
+        let playerx = 48;
+        let playery = 48;
+        let playerz = 0;
+        let playerangle = 0;
+        let map = maparg;
+        let renderdistance = 100;
+        let playerspeed = 2;
 
 
         let fov = 90;
@@ -36,21 +45,23 @@ class Engine{
 
     method void handleevents(){
         if (Newkeyboard.z()){
-            let playerx = playerx - Tools.cos(playerangle);
-            let playery = playery - Tools.sin(playerangle);
+            let playerx = playerx + ((Tools.cos(playerangle) * playerspeed) / 512);
+            let playery = playery + ((Tools.sin(playerangle) * playerspeed) / 512);
         }
 
         if (Newkeyboard.s()){
-            let playerx = playerx + Tools.cos(playerangle);
-            let playery = playery + Tools.sin(playerangle);
+            let playerx = playerx - ((Tools.cos(playerangle) * playerspeed) / 512);
+            let playery = playery - ((Tools.sin(playerangle) * playerspeed) / 512);
         }
+
         if (Newkeyboard.d()){
-            let playerx = playerx + Tools.sin(playerangle);
-            let playery = playery - Tools.cos(playerangle);
+            let playerx = playerx + ((Tools.sin(playerangle) * playerspeed) / 512);
+            let playery = playery - ((Tools.cos(playerangle) * playerspeed) / 512);
         }
+
         if (Newkeyboard.q()){
-            let playerx = playerx - Tools.sin(playerangle);
-            let playery = playery + Tools.cos(playerangle);
+            let playerx = playerx - ((Tools.sin(playerangle) * playerspeed) / 512);
+            let playery = playery + ((Tools.cos(playerangle) * playerspeed) / 512);
         }
 
         if (Newkeyboard.right()){
@@ -59,18 +70,20 @@ class Engine{
         if (Newkeyboard.left()){
             let playerangle = playerangle - 20;
         }
+        if (playerangle < 0){ let playerangle = playerangle + 360; }
+        if (playerangle > 359){ let playerangle = playerangle - 360; }
+
         return;
     }
 
 
     method int getsize(int size,int distance){
+        if (distance < 1){ return size*focallength; }
         return (size*focallength)/distance;
     }
 
     method Array createlines(){
-        var int nboflines;
         var int offset;
-        var int lineoffset;
         var int raycpt;
         var int angle;
         var int x2,y2;
@@ -78,9 +91,6 @@ class Engine{
         var Array lines;
 
 
-
-
-        let nboflines = 512;
         let lines = Array.new(512);
         let offset = fov/2;
 
@@ -88,9 +98,13 @@ class Engine{
         let raycpt = 0;
         while (raycpt<512){
 
-            let angle = playerangle + (i * line_offset) - offset;
-            let x2 = playerx + (renderdistance * Tools.cos(angle));
-            let y2 = playery + (renderdistance * Tools.sin(angle));
+            let angle = (playerangle - offset) + ((raycpt * offset) / 256);
+
+            if (angle < 0){ let angle = angle + 360; }
+            if (angle > 359){ let angle = angle - 360; }
+
+            let x2 = playerx + ((Tools.cos(angle) * 25) / 128);
+            let y2 = playery + ((Tools.sin(angle) * 25) / 128);
 
             let currentray = Segment.new(playerx,playery,x2,y2);
 
@@ -103,10 +117,11 @@ class Engine{
     }
 
     method void drawwalls(){
+        var int candidateDistance;
         var Array lines;
         var int linecpt;
         var int x2,y2;
-        var int i,line_offset, currentray;
+        var int i, currentray;
         var int texture,smallestdistance,texturecol;
         var Array mapcoordinates;
         var Array touchedsegments;
@@ -119,35 +134,44 @@ class Engine{
         let lines = createlines();
         let linecpt = 0;
 
-        while (linecpt<512){
-            let currentline = lines[linecpt];
-            let x2 = currentline.getX2();
-            let y2 = currentline.getY2();
+while (linecpt < 512){
+    let currentline = lines[linecpt];
+    let mapcoordinates = currentline.findrays(map);
 
+    if (~(mapcoordinates = 0)){
+        let tmp = map[mapcoordinates[0]];
+        let texture = tmp[mapcoordinates[1]];
+        let touchedsegments = Segment.getvector(mapcoordinates[0], mapcoordinates[1]);
+        let smallestdistance = renderdistance;
+        let texturecol = 0;
+        let i = 0;
 
-            let mapcoordinates = currentline.findrays(map);
-            let touchedsegments = Segments.getvector(map,playerx,playery);
+        while (i < 4){
+            let currentsegment = touchedsegments[i];
+let intersection = currentline.intersection(currentsegment);
 
-            let tmp = map[mapcoordinates[0]];
-            let texture = tmp[mapcoordinates[1]];
-            let i = 0;
-            let smallestdistance = renderdistance;
+if (intersection > 0) {
 
+    let candidateDistance = Math.divide(intersection[0] * 25, 128);
 
-            while (i<4){
-                let currentsegment = touchedsegments[i];
+    if (candidateDistance < smallestdistance) {
+        let smallestdistance = candidateDistance;
+        let texturecol = intersection[1] / 2;
+    }
 
-                let tmp = currentline.intersection(currentray);
-
-                if ((tmp[0]<smallestdistance) | (tmp[0]<0)){
-                    let segmenttokeep = currentray;
-                    let smallestdistance = tmp[0];
-                }
-                do blit(texture,smallestdistance,tmp[0]/32,tmp[1]);
-                let i = i + 1;
-            }
-            let linecpt = linecpt+1;
+    do intersection.dispose();
+}
+            do currentsegment.dispose();
+            let i = i + 1;
         }
+        do blit(texture, smallestdistance, linecpt, texturecol);
+        do touchedsegments.dispose();
+        do mapcoordinates.dispose();
+    }
+    do currentline.dispose();
+    let linecpt = linecpt + 1;
+}
+        do lines.dispose();
         return;
     }
 

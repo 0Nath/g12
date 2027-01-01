@@ -1,17 +1,21 @@
 class Segment {
     field int x1,y1,x2,y2;
-    
-    constructor void new(int a1, int b1, int a2, int b2) {     //On définit un Segment par son point de départ et son point d'arrivée
+
+    constructor Segment new(int a1, int b1, int a2, int b2) {     //On définit un Segment par son point de départ et son point d'arrivée
         let x1=a1;
         let y1=b1;
         let x2=a2;
         let y2=b2;
         return this;
     }
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
 
     method Array getVecteur(){     //renvoie un Array de taille 2 qui donne un vecteur associé au Segment
         var Array result;
-        
+
         let result = Array.new(2);
         let result[0] = x2-x1;
         let result[1] = y2-y1;
@@ -46,19 +50,18 @@ class Segment {
         */
         var int a,b,c;
         var Array result;
-        
+
         let a = ((s.getX2()-s.getX1())*(s.getY1()-y1))-((s.getY2()-s.getY1())*(s.getX1()-x1));
         let b = ((s.getX2()-s.getX1())*(y2-y1))-((s.getY2()-s.getY1())*(x2-x1));
         let c = ((x2-x1)*(s.getY1()-y1))-((y2-y1)*(s.getX1()-x1));
 
 
-        if(b=0){
-            if(a=0){
-                return -2;
-            }
-            return -1;
+        if (b < 0) {
+            let a = -a;
+            let b = -b;
+            let c = -c;
         }
-        if((a>b)|(c>b)){
+        if ((a < 0) | (c < 0) | (a > b) | (c > b)) {
             return -3;
         }
         let result = Array.new(2);
